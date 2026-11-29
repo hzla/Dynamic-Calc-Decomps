@@ -60,6 +60,10 @@ function withDexGameContext(path, options) {
 	if (settings.layout) {
 		params.set('layout', settings.layout);
 	}
+	// The embedded dex uses the same look as the calc (Gen 5 UI on or off).
+	if (!params.has('gen5ui')) {
+		params.set('gen5ui', document.documentElement.classList.contains('gen5ui') ? '1' : '0');
+	}
 
 	const query = params.toString();
 	if (!routePath) {
