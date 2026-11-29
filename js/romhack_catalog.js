@@ -404,6 +404,21 @@
                 }
             ]
         },
+        "meissa-moon": {
+            id: "meissa-moon",
+            title: "Meissa Moon",
+            coverImage: "",
+            description: "",
+            sourceTitle: "Meissa Moon",
+            variants: [
+                {
+                    label: "Meissa Moon",
+                    source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=meissamoon&dmgGen=7&gen=7&types=6",
+                    coverImage: "",
+                    description: ""
+                }
+            ]
+        },
         "photonic-sun-prismatic-moon": {
             id: "photonic-sun-prismatic-moon",
             title: "Photonic Sun/Prismatic Moon",
@@ -853,6 +868,7 @@
                 "little-emerald",
                 "luminescent-platinum",
                 "maximum-platinum",
+                "meissa-moon",
                 "navy-sapphire",
                 "pitch-black-2",
                 "pokemon-colors",

@@ -29,6 +29,7 @@ backupFiles = {
 	"Cascade White": "casc",
 	"Cascade White Dev": "casc2",
 	"Photonic Sun/Prismatic Moon": "pspm",
+	"Meissa Moon": "meissamoon",
 	"Pitch Black 2": "pitch",
 	"Fire Red Omega": "fro",
 	"FireRed ω": "frol",

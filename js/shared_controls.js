@@ -854,9 +854,9 @@ function getHealingChipDamage(poke, maxHp) {
 function getBerryHealingGenNum() {
 	var genNum = getChipDamageGenNum();
 	var mechanicsGen = typeof gameGen === "undefined" ? genNum : Number(gameGen);
-	// gen789 profiles use modern berries except the two Photonic Gen 7 games.
+	// gen789 profiles use modern berries unless the hack uses Gen 7 recovery.
 	if (mechanicsGen >= 7) {
-		return typeof TITLE === "string" && ["Photonic Sun/Prismatic Moon", "Photonic Sun Rebalanced"].includes(TITLE) ? 7 : 8;
+		return typeof TITLE === "string" && ["Photonic Sun/Prismatic Moon", "Photonic Sun Rebalanced", MEISSA_MOON_TITLE].includes(TITLE) ? 7 : 8;
 	}
 	return genNum;
 }

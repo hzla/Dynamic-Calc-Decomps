@@ -71,6 +71,7 @@ const PLATINUM_REDUX_TYPE_CHART_STORAGE_KEY = "platinumReduxTypeChart";
 const AETHER_WHITE_2_TITLE = "Aether White 2";
 const WISHY_WASHY_WHITE_2_TITLE = "Wishy Washy White 2";
 const WISHY_WASHY_WHITE_2_REDUX_TITLE = "Wishy Washy White 2 Redux";
+const MEISSA_MOON_TITLE = "Meissa Moon";
 const FIRE_RED_OMEGA_SYMBOL_TITLE = "FireRed ω";
 const POKEMON_COLORS_NORMAL_TITLE = "Pokemon Colors Normal";
 const POKEMON_COLORS_CLASSIC_TITLE = "Pokemon Colors Classic";
@@ -1407,7 +1408,7 @@ function setGameSettings(title) {
     showDex = title === WISHY_WASHY_WHITE_2_REDUX_TITLE;
     showAI = true;
     $('label[for="snow"]').hide()
-  } else if (title == "Photonic Sun/Prismatic Moon" || title == "Photonic Sun Rebalanced") {
+  } else if (title == "Photonic Sun/Prismatic Moon" || title == "Photonic Sun Rebalanced" || title === MEISSA_MOON_TITLE) {
     gameGen = 7
     settings.gen = 7
     settings.damageGen = 7
@@ -1418,7 +1419,7 @@ function setGameSettings(title) {
     settings.typeChart = 6;
     settings.critGen = 7;
     save_expansion = false
-    showDex = true;
+    showDex = title !== MEISSA_MOON_TITLE;
     showAI = false;
     $('label[for="snow"]').hide()
   } else if (title == "Black/White" || title == "Black 2/White 2" || title == "Blaze Black/Volt White" || title == "Brutal Black") {
@@ -1799,7 +1800,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?sel-revert1';
+  script.src= './js/shared_controls.js?meissamoon1';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);
