@@ -2809,7 +2809,6 @@ $('#p1 .boost, #statusL1, #p1 .percent-hp').blur(function() {
 
 
 $(".set-selector").change(function () {
-	noteSetSelectorChange(this);
 	// lock this event from firing multiple times from one action
 	if (changingSets && !initializing) {
 		// console.log("prevented")
@@ -4410,20 +4409,6 @@ function getSelectOptions(arr, sort, defaultOption) {
 	}
 	return r;
 }
-// The side whose Pokémon just changed, with the move that was selected before, for the calculation that follows
-// (performCalculations in index_randoms_controls.js decides there what to select). It lapses after a few seconds in
-// case no calculation follows.
-var pendingSetChange = null;
-function noteSetSelectorChange(input) {
-	if (typeof initializing !== "undefined" && initializing) return;
-	var side = $(input).closest("#p1, #p2").attr("id");
-	if (!side) return;
-	if (!pendingSetChange || pendingSetChange.clearing || Date.now() - pendingSetChange.at > 3000) {
-		pendingSetChange = { sides: {}, selected: $(".result-move:checked").attr("id") || null, at: Date.now() };
-	}
-	pendingSetChange.sides[side] = true;
-}
-
 var stickyMoves = (function () {
 	var lastClicked = 'resultMoveL1';
 	$(".result-move").click(function () {
