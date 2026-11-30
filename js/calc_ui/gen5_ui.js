@@ -398,7 +398,8 @@
                         cell.appendChild(chance);
                     }
                     cell.classList.toggle("g5-zero", !!percents && Number(percents[1]) === 0);
-                    cell.title = range ? range + (ko ? ", " + ko : "") : "";
+                    // The damage tooltip (below) shows the KO chance and the rolls the moment the pointer is on it.
+                    cell.removeAttribute("title");
                 }
                 // Move Highlighting (a setting): the calc marks the foe's moves that can knock your Pokémon out, or
                 // can with a critical hit, on its results; the row shows the same.
@@ -416,9 +417,8 @@
             }
             var value = percents ? Number(percents[sideIndex]) : NaN;
             var text = percents ? (value >= 100 ? String(Math.floor(value)) : percents[sideIndex]) + "%" : "";
-            var title = percents ? (sideIndex === 0 ? "Lowest roll: " : "Highest roll: ") + text + " of the target's HP" : "";
             if (cell.textContent !== text) cell.textContent = text;
-            if (cell.title !== title) cell.title = title;
+            if (cell.hasAttribute("title")) cell.removeAttribute("title");
         }
     }
 
@@ -431,6 +431,134 @@
         } catch (error) {
             return "";
         }
+    }
+
+
+    // ---------- Damage tooltip ----------
+    // Pointing at a move's damage (beside the move, or in the results bar) shows at once what the results box shows for
+    // it: the KO chance and every damage roll. It is read from the calc's results when it opens, so it is never stale.
+    var TIP_TARGETS = "#p1 .g5-move-dmg, #p2 .g5-move-dmg, #calculator-view .move-result-group .resultDamage";
+    var tip = null;
+    var tipTarget = null;
+
+    function tipSlot(element) {
+        var match = /^resultDamage([LR])([1-4])$/.exec(element.id || "");
+        if (match) return { side: match[1] === "L" ? 0 : 1, slot: Number(match[2]) };
+        var panel = element.closest("#p1, #p2");
+        var row = element.closest(MOVE_ROWS);
+        var slot = row && /\bmove([1-4])\b/.exec(row.className);
+        return panel && slot ? { side: panel.id === "p1" ? 0 : 1, slot: Number(slot[1]) } : null;
+    }
+
+    function escapeText(value) {
+        return String(value).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+
+    // The KO chance as the results box words it ("guaranteed OHKO after Leftovers recovery"), else the plain chance.
+    function tipChance(result) {
+        try {
+            var desc = result.fullDesc(typeof notation !== "undefined" ? notation : "%", false);
+            if (typeof correctImpossibleMultihitOHKOText === "function") desc = correctImpossibleMultihitOHKOText(result, desc);
+            var at = desc.indexOf(" -- ");
+            if (at >= 0) return desc.slice(at + 4).trim();
+        } catch (error) { /* no description for this result */ }
+        return koText(result);
+    }
+
+    // One line per hit, as the results box lists them, with the roll the AI uses marked.
+    function tipRolls(result) {
+        if (typeof displayDamageHits !== "function") return [];
+        try {
+            var damage = typeof normalizeDamageForDisplay === "function" ? normalizeDamageForDisplay(result) : result.damage;
+            var labels = typeof getBeatUpHitLabels === "function" ? getBeatUpHitLabels(result) : [];
+            return String(displayDamageHits(damage, labels)).split("\n").map(function (line) {
+                var parts = line.split(/(<span id='dmg-median'[^>]*>\d+<\/span>)/);
+                return parts.map(function (part) {
+                    var ai = /^<span id='dmg-median'[^>]*>(\d+)<\/span>$/.exec(part);
+                    return ai ? '<b class="g5-tip-ai">' + ai[1] + "</b>" : escapeText(part);
+                }).join("");
+            });
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function tipHtml(place) {
+        var results = window.damageResults && window.damageResults[place.side];
+        var result = results && results[place.slot - 1];
+        var percents = result ? damagePercents(result) : null;
+        if (!result || !percents || Number(percents[1]) === 0) return "";
+        var chance = tipChance(result);
+        var rolls = tipRolls(result);
+        return (chance ? '<div class="g5-tip-ko">' + escapeText(chance) + "</div>" : "")
+            + rolls.map(function (line) { return '<div class="g5-tip-rolls">' + line + "</div>"; }).join("");
+    }
+
+    // The box around a damage figure's text itself, not the cell it sits in (the cell can be much wider).
+    function tipTextBox(target) {
+        var text = target.querySelector(":scope > b") || target;
+        var range = document.createRange();
+        range.selectNodeContents(text);
+        var box = range.getBoundingClientRect();
+        return box.width && box.height ? box : null;
+    }
+
+    function overText(target, x, y) {
+        var box = tipTextBox(target);
+        return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    }
+
+    function hideTip() {
+        tipTarget = null;
+        if (tip) tip.hidden = true;
+    }
+
+    function showTip(target) {
+        var place = tipSlot(target);
+        var html = place ? tipHtml(place) : "";
+        var box = html ? tipTextBox(target) : null;
+        if (!box) { hideTip(); return; }
+        if (!tip) {
+            tip = document.createElement("div");
+            tip.className = "g5-tip";
+            tip.setAttribute("role", "tooltip");
+            document.body.appendChild(tip);
+        }
+        tipTarget = target;
+        tip.innerHTML = html;
+        tip.hidden = false;
+        // Above the figure, centred on it; below it when there is no room above; always inside the window.
+        var width = tip.offsetWidth;
+        var height = tip.offsetHeight;
+        var left = Math.min(Math.max(8, box.left + box.width / 2 - width / 2), document.documentElement.clientWidth - width - 8);
+        var top = box.top - height - 8;
+        if (top < 8) top = box.bottom + 8;
+        tip.style.left = Math.round(left + window.scrollX) + "px";
+        tip.style.top = Math.round(top + window.scrollY) + "px";
+    }
+
+    // Shown only while the pointer is on the figure's text.
+    var pointer = null;
+    document.addEventListener("pointermove", function (event) {
+        if (!enabled() || event.pointerType === "touch" || !event.target.closest) return;
+        pointer = { x: event.clientX, y: event.clientY };
+        var target = event.target.closest(TIP_TARGETS);
+        if (target && !overText(target, event.clientX, event.clientY)) target = null;
+        if (target === tipTarget) return;
+        if (target) showTip(target); else hideTip();
+    });
+    document.addEventListener("pointerout", function (event) {
+        if (tipTarget && !event.relatedTarget) hideTip();
+    });
+    window.addEventListener("scroll", hideTip, true);
+    window.addEventListener("blur", hideTip);
+
+    // A recalculation while the tooltip is open (a changed EV, a toggled crit) updates it in place.
+    function refreshTip() {
+        if (!tipTarget) return;
+        if (tipTarget.isConnected && pointer && overText(tipTarget, pointer.x, pointer.y)) showTip(tipTarget); else hideTip();
     }
 
     function removeMoveDamage() {
@@ -466,6 +594,7 @@
             paintPickers();
             tagSwitchInfo();
             refreshBand();
+            refreshTip();
         });
     }
 

@@ -2424,6 +2424,40 @@ html.gen5ui #calculator-view .g5-pick-forme .g5-pick-text {
   white-space: nowrap;
 }
 
+/* The damage tooltip: a move's KO chance and rolls, shown the moment the pointer is on its damage (gen5_ui.js). */
+html.gen5ui .g5-tip {
+  position: absolute;
+  z-index: 1100;
+  box-sizing: border-box;
+  max-width: min(520px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 2px solid var(--g5-menu-edge);
+  background: var(--g5-black);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+  color: var(--g5-text);
+  font: 400 14px/1.45 var(--g5-font);
+  pointer-events: none;
+}
+
+html.gen5ui .g5-tip[hidden] {
+  display: none;
+}
+
+html.gen5ui .g5-tip-ko {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+html.gen5ui .g5-tip-rolls {
+  overflow-wrap: anywhere;
+}
+
+html.gen5ui .g5-tip-ai {
+  color: var(--g5-selected);
+  font-weight: 700;
+}
+
 /* The box of choices. */
 html.gen5ui .g5-pop {
   position: absolute;
