@@ -22,6 +22,33 @@ function result(name = "Bite", options = {}) {
 const base = (name, options) => result(name, options).rawDesc.g4Phase2BaseDamage;
 const score = (name, options) => result(name, options).rawDesc.g4Phase2Score;
 
+test("Platinum Kaizo phase 2 scores Water moves through Dry Skin without changing battle damage", () => {
+    const title = global.TITLE;
+    const switchPreview = global.calcingForSwitchIns;
+    const drySkin = { defender: { ability: "Dry Skin" } };
+    try {
+        for (const kaizoTitle of ["Platinum Kaizo", "Platinum Kaizo Nightmare"]) {
+            global.TITLE = kaizoTitle;
+            global.calcingForSwitchIns = true;
+            const neutralSurf = result("Surf");
+            assert.ok(neutralSurf.range()[0] > 0);
+            assert.deepEqual(result("Surf", drySkin).damage, neutralSurf.damage);
+            assert.deepEqual(result("Surf", { defender: { ability: "Water Absorb" } }).range(), [0, 0]);
+            assert.ok(result("Flamethrower", drySkin).range()[1] > result("Flamethrower").range()[1]);
+
+            global.calcingForSwitchIns = false;
+            assert.deepEqual(result("Surf", drySkin).range(), [0, 0]);
+        }
+
+        global.TITLE = "Platinum Redux";
+        global.calcingForSwitchIns = true;
+        assert.deepEqual(result("Surf", drySkin).range(), [0, 0]);
+    } finally {
+        global.TITLE = title;
+        global.calcingForSwitchIns = switchPreview;
+    }
+});
+
 test("type-based categories follow Normalize during switch scoring", () => {
     global.settings.physSpecSplit = false;
     try {

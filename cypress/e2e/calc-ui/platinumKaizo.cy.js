@@ -97,6 +97,36 @@ describe('Platinum Kaizo calc configuration', () => {
     })
   })
 
+  it('counts Surf against Dry Skin in phase 2 while the damage panel shows immunity', () => {
+    cy.window().then(win => {
+      win.$('#p1 .set-selector').val('Toxicroak (Blank Set)').trigger('change')
+      win.$('#p2 .set-selector').val('Blastoise (Blank Set)').trigger('change')
+      win.$('#p2 .move1 .move-selector').val('Surf').trigger('change')
+    })
+    cy.window().should(win => expect(win.eval('changingSets')).to.eq(false)).then(win => {
+      win.$('#p1 .type1').val('Poison')
+      win.$('#p1 .type2').val('Fighting')
+      win.$('#p1 .ability').val('Dry Skin')
+      expect(win.createPokemon(win.$('#p1')).ability).to.eq('Dry Skin')
+
+      win.expYields ||= {}
+      win.SETDEX_BW.Blastoise ||= {}
+      win.SETDEX_BW.Blastoise['Phase 2 Dry Skin'] = {
+        level: 50, sub_index: 0, moves: ['Surf', '(No Move)', '(No Move)', '(No Move)'],
+      }
+      win.CURRENT_TRAINER_POKS = ['Blastoise (Phase 2 Dry Skin)[0]']
+      const [row] = win.get_next_in()
+      expect(row[2]).to.eq('')
+      expect(row[6]).to.eq('Surf')
+      expect(row[5]).to.be.greaterThan(0)
+      expect(win.eval('calcingForSwitchIns')).to.eq(false)
+
+      const battle = win.calc.calculate(4, win.createPokemon(win.$('#p2')),
+        win.createPokemon(win.$('#p1')), new win.calc.Move(win.gen, 'Surf'), new win.calc.Field())
+      expect(battle.range()).to.deep.eq([0, 0])
+    })
+  })
+
   it('uses Pumpkin Patch move targets, contact flags, and hit counts', () => {
     cy.window().then(win => {
       const { calc, gen } = win

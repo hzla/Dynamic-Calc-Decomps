@@ -191,11 +191,14 @@ function calculateDPP(gen, attacker, defender, move, field) {
         return result;
     }
     var ignoresWonderGuard = move.hasType('???') || move.named('Fire Fang') || (!scoresFutureSightAsSwitchMove && (move.named('Doom Desire') || move.named('Future Sight')));
+    // Kaizo's post-KO scorer doesn't run the on-hit Dry Skin healing script.
+    var ignoresDrySkin = isSwitchPreview && profile.id === 'platinum-kaizo';
     
 
     if ((!ignoresWonderGuard && defender.hasAbility('Wonder Guard') && typeEffectiveness <= 1) ||
         (move.hasType('Fire') && defender.hasAbility('Flash Fire')) ||
-        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Water Absorb')) ||
+        (move.hasType('Water') && (defender.hasAbility('Water Absorb') ||
+            (!ignoresDrySkin && defender.hasAbility('Dry Skin')))) ||
         (move.hasType('Electric') && defender.hasAbility('Motor Drive', 'Volt Absorb')) ||
         (move.hasType('Ground') && !field.isGravity &&
             !defender.hasItem('Iron Ball') && defender.hasAbility('Levitate')) ||
