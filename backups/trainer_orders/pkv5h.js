@@ -26,6 +26,16 @@ Object.values(rivalVariations).forEach(arr => {
 teamVariations = {}
 
 trainerOrders = {
+    "860": {
+        "id": 860,
+        "prev": null,
+        "next": 859
+    },
+    "859": {
+        "id": 859,
+        "prev": 860,
+        "next": null
+    },
     "1": {
         "id": 1,
         "next": 3,

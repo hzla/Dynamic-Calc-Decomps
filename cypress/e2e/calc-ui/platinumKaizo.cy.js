@@ -97,6 +97,41 @@ describe('Platinum Kaizo calc configuration', () => {
     })
   })
 
+  it('uses Pumpkin Patch move targets, contact flags, and hit counts', () => {
+    cy.window().then(win => {
+      const { calc, gen } = win
+      const move = (name, options) => new calc.Move(gen, name, options)
+      for (const name of ['Blizzard', 'Avalanche', 'Constrict', 'Supersonic', 'Roar of Time']) {
+        expect(move(name).target, name).to.eq('allAdjacentFoes')
+      }
+      for (const name of ['Surf', 'Earthquake', 'Bulldoze', 'Chatter']) {
+        expect(move(name).target, name).to.eq('allAdjacent')
+      }
+      for (const name of ['Frenzy Plant', 'Mystical Fire', 'Aqua Cutter', 'Accelerock']) {
+        expect(Boolean(move(name).flags.contact), name).to.eq(true)
+      }
+      for (const name of ['Bide', 'Avalanche', 'Constrict']) {
+        expect(Boolean(move(name).flags.contact), name).to.eq(false)
+      }
+      expect(move('Chatter').flags.sound).to.eq(1)
+      expect(move('Double Slap').hits).to.eq(2)
+      expect(move('Fury Cutter').hits).to.eq(3)
+      expect(move('Shadow Claw', { hits: 5 }).hits).to.eq(5)
+      expect(move('Rock Wrecker', { hits: 3 }).hits).to.eq(3)
+
+      const defender = new calc.Pokemon(gen, 'Snorlax', { level: 50 })
+      const giftRange = item => calc.calculate(
+        win.eval('settings.damageGen'),
+        new calc.Pokemon(gen, 'Torterra', { level: 50, item }),
+        defender,
+        move('Natural Gift'),
+        new calc.Field()
+      ).range()
+      expect(giftRange('RageCandyBar')).to.deep.eq([0, 0])
+      expect(giftRange('Oran Berry')[0]).to.be.greaterThan(0)
+    })
+  })
+
   it('keeps the affected trainer held items and Empoleon move in the opponent panel', () => {
     cy.wrap([
       ['Clamperl', 47, 'Deep Sea Scale'],
@@ -106,7 +141,7 @@ describe('Platinum Kaizo calc configuration', () => {
       ['Kadabra', 612, 'Pink Scarf'],
       ['Happiny', 608, 'Lucky Egg'],
       ['Misdreavus', 674, 'RageCandyBar'],
-      ['Ursaring', 629, 'RageCandyBar'],
+      ['Ursaring', 629, 'Flame Orb'],
       ['Wigglytuff', 650, 'RageCandyBar']
     ]).each(([species, trainerId, item]) => {
       cy.window().should(win => expect(win.eval('changingSets')).to.eq(false)).then(win => {
@@ -117,7 +152,8 @@ describe('Platinum Kaizo calc configuration', () => {
       cy.get('#p2 select.item').should('have.value', item)
     })
     cy.window().should(win => expect(win.eval('changingSets')).to.eq(false)).then(win => {
-      win.setOpposing('Empoleon (Lvl 90 Clown Julia)')
+      const set = win.getTrainerSetsById(229).find(entry => entry.speciesName === 'Empoleon')
+      win.setOpposing(set.setId)
     })
     cy.get('#p2 .move4 select.move-selector').should('have.value', 'Feather Dance')
   })
@@ -138,6 +174,49 @@ describe('Platinum Kaizo calc configuration', () => {
         ['Staryu', 'Quirky', '']
       ])
     })
+  })
+
+  it('loads the Pumpkin trainer data without changing partner or tag battle assignments', () => {
+    cy.window().then(win => {
+      const party = (id, species) => win.getTrainerSetsById(id).find(set => set.speciesName === species)
+      expect(party(269, 'Slowbro').setData).to.include({
+        level: 73, nature: 'Relaxed', ability: 'Shell Armor'
+      })
+      expect(party(285, 'Jolteon').setData).to.include({
+        nature: 'Relaxed', ability: 'Rough Skin'
+      })
+      expect(party(409, 'Cresselia').setData).to.include({
+        nature: 'Naughty', ability: 'Levitate'
+      })
+      expect(party(201, 'Gulpin').setData).to.include({
+        partner: 204, tagPartner: 608, battle_type: 'Doubles'
+      })
+      expect(party(650, 'Miltank').subIndex).to.eq(5)
+      expect(new win.calc.Move(win.gen, 'Pay Day').bp).to.eq(70)
+      expect(win.moves.Explosion.pp).to.eq(1)
+    })
+  })
+
+  it('lists both Route 205 Blonde Guy battles and links them in script order', () => {
+    cy.window().then(win => {
+      const first = win.getTrainerSetsById(860)
+      const second = win.getTrainerSetsById(859)
+      expect(first.map(set => set.speciesName)).to.deep.eq([
+        'Dragonite', 'Rhyperior', 'Milotic', 'Mismagius', 'Salamence', 'Weavile'
+      ])
+      expect(second.map(set => set.speciesName)).to.deep.eq(['Heatran', 'Raikou', 'Cresselia'])
+      for (const set of first) expect(set.setId).to.include('Blonde Guy |Route 205|')
+      for (const set of second) expect(set.setId).to.include('Blonde Guy 2 |Route 205|')
+      expect(Object.values(win.setdex).flatMap(Object.keys).join('\n')).not.to.match(/Palmer/i)
+      expect(first[0].setData).to.include({ nature: 'Modest', ability: 'Thick Fat', battle_type: 'Singles' })
+      expect(second[0].setData).to.include({ nature: 'Calm', ability: 'Flash Fire', battle_type: 'Singles' })
+      win.setOpposing(first[0].setId)
+    })
+    cy.get('#nav-tags .next').should('be.visible').and('have.attr', 'data-next', '859').click()
+    cy.window().should(win => {
+      expect(win.$('input.opposing').val()).to.include('Heatran (Lvl 100 Blonde Guy 2')
+    })
+    cy.get('#nav-tags .prev').should('have.attr', 'data-next', '860')
   })
 
   it('uses reference damage for Thief and Chatter and fixed power for typed Hidden Power', () => {

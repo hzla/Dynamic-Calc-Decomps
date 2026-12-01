@@ -17,6 +17,9 @@ var platinumKaizoProfile = (0, helpers_1.makeProfile)({
                 var move = ctx.move;
                 var desc = ctx.desc;
                 var hitCount = ctx.state.hitCount || 0;
+                if (move.named("Natural Gift") && ctx.attacker.hasItem("RageCandyBar")) {
+                    return 0;
+                }
                 if (move.named("Eruption")) {
                     basePower = ctx.state.originalBasePower || basePower;
                     desc.moveBP = basePower;
