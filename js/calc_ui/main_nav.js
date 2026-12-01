@@ -23,7 +23,7 @@
         if (!titleEl) {
             return;
         }
-        titleEl.textContent = title || "";
+        titleEl.textContent = window.getCalcDisplayTitle(title) || "";
         titleEl.style.display = title ? "block" : "none";
         renderGameVersionTabs(title);
         updateDashboardLink(title);

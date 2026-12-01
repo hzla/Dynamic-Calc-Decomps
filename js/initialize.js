@@ -1099,9 +1099,9 @@ function prepareDynamicCalcData(data, options = {}) {
     }
     applyBackupDataTypeChart(data)
 
-    document.title = TITLE + " Calculator"
+    document.title = window.getCalcDisplayTitle(TITLE) + " Calculator"
     setBaseGame(TITLE)
-    $('#rom-title').text(TITLE).show()
+    $('#rom-title').text(window.getCalcDisplayTitle(TITLE)).show()
     setCascadeFieldEffectsEnabled(TITLE.includes("Cascade"))
 }
 
@@ -1152,8 +1152,8 @@ function getTrainerOrderScriptSrc(backupFileName) {
 
 function applyUploadedDataTitle(data) {
     TITLE = getDynamicCalcTitle(data);
-    document.title = TITLE + " Calculator";
-    $('#rom-title').text(TITLE).show();
+    document.title = window.getCalcDisplayTitle(TITLE) + " Calculator";
+    $('#rom-title').text(window.getCalcDisplayTitle(TITLE)).show();
 
     if (typeof window.updateMainPageTitle === "function") {
         window.updateMainPageTitle(TITLE);
@@ -1752,7 +1752,7 @@ function setBaseGame(title) {
     if (title.includes("Radical Red") || title.includes("Emerald Imperium") || title.includes("Inclement Emerald")) {
         $("#lvl-cap").show()
     }
-    $('#rom-title').text(TITLE).show()
+    $('#rom-title').text(window.getCalcDisplayTitle(TITLE)).show()
 
     if ( title.includes("Cascade")) {
         setCascadeFieldEffectsEnabled(true)

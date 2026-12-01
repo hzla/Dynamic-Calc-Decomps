@@ -670,13 +670,14 @@
         },
         "sterling-silver": {
             id: "sterling-silver",
-            title: "Sterling Silver",
+            title: "Sterling Silver 1.18",
             coverImage: "./img/boxart/sterlingsilver.png",
             description: "",
+            // Keep the previous title as the key for data and saved settings.
             sourceTitle: "Sterling Silver 1.17",
             variants: [
                 {
-                    label: "Sterling Silver 1.17",
+                    label: "Sterling Silver 1.18",
                     source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=sterlingsilver",
                     coverImage: "",
                     description: ""
@@ -936,4 +937,8 @@
     window.romhackGameIndex = games;
     window.romhackLinkOptions = linkOptions;
     window.romhackSourceTitles = sourceTitles;
+    window.getCalcDisplayTitle = function (title) {
+        const sterling = games["sterling-silver"];
+        return title === sterling.sourceTitle ? sterling.title : title;
+    };
 })();
