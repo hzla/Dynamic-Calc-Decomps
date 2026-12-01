@@ -150,6 +150,8 @@ if (typeof window !== "undefined") {
 // One configured mask drives both the badges and Gen V reference. CSS visibility
 // is not state: the responsive calculator deliberately hides these badges.
 window.configuredTrainerAiMask = null
+const COMPACT_TRAINER_AI_BADGES = { strong: "Eval", setup: "Setup", baton: "Baton", double: "Dbl", hp: "HP" }
+
 function syncTrainerAiTagAvailability() {
     let hasAiData = typeof setdex !== "undefined" && setdex && Object.keys(setdex).some(function(speciesName) {
         return Object.keys(setdex[speciesName] || {}).some(function(setName) {
@@ -169,13 +171,14 @@ function syncConfiguredTrainerAi(ai, generation) {
     $('#ai-container').hide().empty().removeClass('gen5-ai-panel').removeAttr('role aria-labelledby')
     if (generation != 4 && generation != 5) {
         $('#ai5').text('Risky').removeAttr('title')
-        $('#ai6').text('Prio Damage').removeAttr('title')
+        $('#ai6').text('Dmg Prio').attr('title', 'Prioritize Damage AI')
         return
     }
     Gen5AiReference.FLAGS.forEach(function(flag, index) {
         let id = 'ai' + (index + 1)
         if (!document.getElementById(id)) $('#ai-tags').append($('<div>').attr('id', id).addClass('ai-tag'))
-        let label = generation == 4 && index === 4 ? 'Risky' : generation == 4 && index === 5 ? 'Prio Damage' : flag.badge
+        let label = generation == 4 && index === 4 ? 'Risky' : generation == 4 && index === 5 ? 'Dmg Prio' :
+            COMPACT_TRAINER_AI_BADGES[flag.key] || flag.badge
         let title = generation == 4 && index === 4 ? 'Risky AI' : generation == 4 && index === 5 ? 'Prioritize Damage AI' : flag.title
         if (generation == 5 && index === 4) title += ': favors damaging moves on turn one and may favor status moves against a weakened target.'
         if (generation == 5 && index === 5) title += ': favors Fusion Flare for Reshiram and Fusion Bolt for Zekrom on turn one.'

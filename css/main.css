@@ -181,6 +181,56 @@ input[type="file"] {
     display: none;
 }
 
+#opponent-tags-row,
+.opponent-tags-leading {
+    display: contents;
+}
+
+@media (min-width: 961px) {
+    .mobile-side-panel-p2:is(:not(.custom-opponent-teams-enabled), .ddex-synced-calc) #opponent-tags-row {
+        position: absolute;
+        inset: 71px 16px auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        z-index: 12;
+        pointer-events: none;
+    }
+
+    .mobile-side-panel-p2:is(:not(.custom-opponent-teams-enabled), .ddex-synced-calc) .opponent-tags-leading {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .mobile-side-panel-p2:is(:not(.custom-opponent-teams-enabled), .ddex-synced-calc) #opponent-tags-row :is(#ai-tags, #mobile-tags, #nav-tags) {
+        position: static;
+        flex-wrap: wrap;
+        pointer-events: auto;
+    }
+
+    #opponent-tags-row .opponent-ai-link {
+        min-width: 0;
+        text-decoration: none;
+    }
+
+    #opponent-tags-row #ai-tags > div,
+    #opponent-tags-row #nav-tags > div {
+        white-space: nowrap;
+    }
+
+    #opponent-tags-row #nav-tags {
+        flex: 0 0 auto;
+        justify-content: flex-end;
+    }
+
+    html:not(.gen5ui) #p2 > .poke-sprite {
+        top: calc(80px + var(--g5-tags-extra, 0px));
+    }
+}
+
 .custom-opponent-teams-enabled {
     flex-direction: column;
 }
@@ -4831,7 +4881,7 @@ th {
 }
 
 .info-group.top.opp {
-    margin-top:  20px;
+    margin-top: calc(20px + var(--g5-tags-extra, 0px));
 }
 .set-selector {
     width: 100%;

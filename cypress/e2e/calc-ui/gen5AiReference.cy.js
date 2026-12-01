@@ -1,4 +1,13 @@
 describe('Gen V move AI reference', () => {
+  function selectBattlePair() {
+    for (const side of ['#p1', '#p2']) {
+      cy.window().should(win => expect(win.eval('changingSets')).to.eq(false)).then(win => {
+        win.$(side + ' .set-selector').val('Mew (Blank Set)').trigger('change')
+      })
+    }
+    cy.window().should(win => expect(win.eval('changingSets')).to.eq(false))
+  }
+
   function showMove(move, mask) {
     cy.window().then(win => {
       win.syncConfiguredTrainerAi(mask, 5)
@@ -21,6 +30,7 @@ describe('Gen V move AI reference', () => {
     })
     cy.get('#p2 .move1 .move-selector option[value="Swords Dance"]').should('exist')
     cy.window().should(win => expect(win.eval('initializing')).to.eq(false))
+    selectBattlePair()
   })
 
   it('shows enabled sections, plain score changes and working controls', () => {
@@ -181,12 +191,13 @@ describe('Gen V move AI reference', () => {
     cy.window().should(win => expect(win.eval('moves["Swords Dance"].e_id')).to.eq(50))
     cy.get('#p2 .move1 .move-selector option[value="Swords Dance"]').should('exist')
     cy.window().should(win => expect(win.eval('initializing')).to.eq(false))
+    selectBattlePair()
     cy.window().then(win => {
       win.syncConfiguredTrainerAi(63, 4)
       win.$('#p2 .move1 .move-selector').val('Swords Dance').trigger('change')
     })
     cy.get('#ai5').should('have.text', 'Risky')
-    cy.get('#ai6').should('have.text', 'Prio Damage')
+    cy.get('#ai6').should('have.text', 'Dmg Prio').and('have.attr', 'title', 'Prioritize Damage AI')
     cy.get('label[for="resultMoveR1"]').click()
     cy.get('#resultMoveR1').should('be.checked')
     cy.get('#show-ai').click()

@@ -2427,7 +2427,7 @@
         var panels = document.querySelectorAll("#calculator-view .panel-wrapper > .panel.third:not(.panel-mid)");
         Array.prototype.forEach.call(panels, function (panel) {
             var extra = 0;
-            Array.prototype.forEach.call(panel.querySelectorAll("#player-tags, #ai-tags, #mobile-tags, #nav-tags"), function (row) {
+            Array.prototype.forEach.call(panel.querySelectorAll("#player-tags, #opponent-tags-row, #ai-tags, #mobile-tags, #nav-tags"), function (row) {
                 if (row.offsetParent !== null) extra = Math.max(extra, row.offsetHeight - chipHeight(row));
             });
             var value = extra > 0 ? extra + "px" : "";
@@ -2442,7 +2442,7 @@
     function watchTagRows() {
         if (typeof ResizeObserver === "undefined") return;
         var observer = new ResizeObserver(updateTagRoom);
-        ["player-tags", "ai-tags", "mobile-tags", "nav-tags"].forEach(function (id) {
+        ["player-tags", "opponent-tags-row", "ai-tags", "mobile-tags", "nav-tags"].forEach(function (id) {
             var row = document.getElementById(id);
             if (row) observer.observe(row);
         });

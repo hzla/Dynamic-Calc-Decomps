@@ -825,7 +825,7 @@ html.gen5ui #calculator-view :is(#met-loc, #frag-count) {
 }
 
 @media (min-width: 961px) {
-html.gen5ui #calculator-view :is(#ai-tags, #mobile-tags, #nav-tags) {
+html.gen5ui #calculator-view :is(#opponent-tags-row, #ai-tags, #mobile-tags, #nav-tags) {
   top: 90px;
   gap: 6px;
   font-size: 12px;
@@ -2925,7 +2925,7 @@ html.gen5ui .g5-pop-name {
     line-height: 36px;
   }
 
-  html.gen5ui #calculator-view .panel-wrapper > .panel.third:not(.panel-mid) :is(#player-tags, #ai-tags, #mobile-tags, #nav-tags) {
+  html.gen5ui #calculator-view .panel-wrapper > .panel.third:not(.panel-mid) :is(#player-tags, #opponent-tags-row, #ai-tags, #mobile-tags, #nav-tags) {
     top: 96px;
   }
 
