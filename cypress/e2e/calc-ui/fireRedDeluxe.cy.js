@@ -4,7 +4,7 @@ describe('Fire Red Deluxe variants', () => {
       beforeEach(() => {
         cy.clearLocalStorage()
         cy.viewport(1920, 1080)
-        cy.visit(`./index.html?data=${slug}&gen=8&dmgGen=3&types=3&switchIn=3&view=calculator`)
+        cy.visit(`./?data=${slug}&gen=8&dmgGen=3&types=3&switchIn=3&view=calculator`)
         cy.window({ timeout: 30000 }).should(win => {
           expect(win.backup_data && win.backup_data.title).to.eq(`Fire Red Deluxe ${mode} Mode`)
           expect(win.pokedex && win.pokedex['Corsola-Galar'].bs.df).to.eq(150)
@@ -86,7 +86,7 @@ describe('Fire Red Deluxe variants', () => {
           cy.window().then(win => {
             const party = Object.entries(win.setdex).flatMap(([species, sets]) =>
               Object.entries(sets).map(([name, set]) => ({ species, name, ...set })))
-            expect(party).to.have.length(2331)
+            expect(party).to.have.length(2359)
             const electabuzz = party.find(mon => mon.tr_id === 221 && mon.species === 'Electabuzz')
             expect(electabuzz.level).to.eq(25)
             expect(electabuzz.ai).to.eq(7)
@@ -105,7 +105,7 @@ describe('Fire Red Deluxe variants', () => {
           cy.get('input.opposing.set-selector').invoke('val').should('include', 'Starmie (Lvl 33 Beauty Lori')
         })
 
-        it('uses the frd4 Sabrina and Champion Terry teams', () => {
+        it('loads the patched base stats and updated moves, and preserves the Sabrina and Champion Terry teams', () => {
           cy.window().then(win => {
             const party = Object.entries(win.setdex).flatMap(([species, sets]) =>
               Object.entries(sets).map(([name, set]) => ({ species, name, ...set })))
@@ -114,6 +114,10 @@ describe('Fire Red Deluxe variants', () => {
               'Hypno', 'Machamp', 'Scream Tail', 'Articuno-Galar', 'Espeon', 'Alakazam-Mega',
             ])
             expect(party.find(mon => mon.tr_id === 332 && mon.sub_index === 0).moves[0]).to.eq('Shock Wave')
+            expect(party.find(mon => mon.tr_id === 426 && mon.species === 'Raticate-Alola').moves[3]).to.eq('Crunch')
+            expect(party.find(mon => mon.tr_id === 174 && mon.species === 'Magmortar').item).to.eq('White Herb')
+            expect(win.pokedex.Mewtwo.bs.sa).to.eq(154)
+            expect(win.pokedex['Sandy Shocks'].bs.at).to.eq(121)
             expect([438, 439, 440].map(id => party.find(mon => mon.tr_id === id && mon.sub_index === 1).species))
               .to.deep.eq(['Blastoise-Mega', 'Venusaur-Mega', 'Charizard-Mega-X'])
             expect(party.find(mon => mon.tr_id === 440 && mon.sub_index === 1).item).to.eq('White Herb')
