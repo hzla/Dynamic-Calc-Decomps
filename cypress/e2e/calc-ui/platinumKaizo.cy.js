@@ -132,6 +132,43 @@ describe('Platinum Kaizo calc configuration', () => {
     })
   })
 
+  it('keeps the existing URLs on Pumpkin Patch and loads Nightmare separately', () => {
+    cy.window().then(win => {
+      const variants = win.romhackCatalog.games['platinum-kaizo'].variants
+      expect(variants.map(variant => variant.label)).to.deep.eq(['Platinum Kaizo', 'Platinum Kaizo Nightmare'])
+      expect(new URL(variants[0].source).searchParams.get('data')).to.eq('pk')
+      expect(new URL(variants[1].source).searchParams.get('data')).to.eq('pknightmare')
+      expect(win.eval('getCurrentBackupFileName()')).to.eq('pkv5h')
+      expect(win.eval('moves["Pay Day"].bp')).to.eq(70)
+      expect(win.eval('getDexGameQuery()')).to.eq('game=platinumkaizo')
+    })
+
+    cy.visit('./?data=pkv5h&view=calculator')
+    cy.window({ timeout: 30000 }).should(win => {
+      expect(win.TITLE).to.eq('Platinum Kaizo')
+      expect(win.eval('moves["Pay Day"].bp')).to.eq(70)
+      expect(win.trainerOrders?.[860]?.next).to.eq(859)
+    })
+
+    cy.visit('./?data=pknightmare&view=calculator')
+    cy.window({ timeout: 30000 }).should(win => {
+      expect(win.TITLE).to.eq('Platinum Kaizo Nightmare')
+      expect(win.eval('initializing || changingSets')).to.eq(false)
+      expect(win.eval('settings.damageGen')).to.eq(4)
+      expect(win.baseGame).to.eq('Pt')
+      expect(win.eval('showDex')).to.eq(true)
+      expect(win.eval('getDexGameQuery()')).to.eq('game=platinumkaizonightmare')
+      expect(win.getMechanicsProfile(win.TITLE, 4).id).to.eq('platinum-kaizo')
+      expect(win.eval('moves["Pay Day"].bp')).to.eq(40)
+      expect(win.trainerOrders?.[14]?.next).to.eq(296)
+      expect(win.trainerOrders[860]).not.to.exist
+      const originalFight = win.getTrainerSetsById(860)
+      expect(originalFight.map(set => set.speciesName)).to.include('Banette')
+      expect(originalFight.every(set => set.setId.includes('Leader Fantina2'))).to.eq(true)
+    })
+    cy.get('#rom-title').should('have.text', 'Platinum Kaizo Nightmare')
+  })
+
   it('keeps the affected trainer held items and Empoleon move in the opponent panel', () => {
     cy.wrap([
       ['Clamperl', 47, 'Deep Sea Scale'],

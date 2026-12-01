@@ -902,7 +902,7 @@ function applyBeatUpTitleOverride(move, title) {
         return false;
     }
     var usesListedMoveData = title.includes('Emerald Imperium') || title.includes('Radical Red');
-    var isPlatinumKaizo = title === 'Platinum Kaizo';
+    var isPlatinumKaizo = (0, util_1.isPlatinumKaizoTitle)(title);
     if (!usesListedMoveData && !isPlatinumKaizo) {
         return false;
     }

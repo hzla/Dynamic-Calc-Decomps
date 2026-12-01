@@ -5,6 +5,10 @@ function toID(text) {
     return ('' + text).toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 exports.toID = toID;
+function isPlatinumKaizoTitle(title) {
+    return title === 'Platinum Kaizo' || title === 'Platinum Kaizo Nightmare';
+}
+exports.isPlatinumKaizoTitle = isPlatinumKaizoTitle;
 function error(err, msg) {
     if (err) {
         throw new Error(msg);

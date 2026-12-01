@@ -231,7 +231,7 @@ function setTitleScopedStoredBool(prefix, title, enabled) {
 }
 
 function getDefaultSwitchPreviewEnabled(title) {
-    return title !== "Platinum Kaizo";
+return !isPlatinumKaizoTitle(title);
 }
 
 function isWhite2BaseRomTitle(title) {
@@ -295,7 +295,7 @@ function canUseSwitchAiInfoForTitle(title) {
 }
 
 function getDefaultSwitchAiInfoEnabled(title) {
-    return title === "Platinum Kaizo" || isWhite2BaseRomTitle(title);
+return isPlatinumKaizoTitle(title) || isWhite2BaseRomTitle(title);
 }
 
 function getDefaultPhysSpecSplitEnabled(title) {
@@ -1362,7 +1362,7 @@ function setGameSettings(title) {
     showAI = true;
     $('label[for="snow"]').hide()
     $('label[for="fog"]').show()
-  } else if (title == "Platinum Kaizo" || title == "Platinum") {
+  } else if (isPlatinumKaizoTitle(title) || title == "Platinum") {
     gameGen = 4
     settings.damageGen = 4
     if (!settings.noSwitch) {
@@ -2080,7 +2080,7 @@ function normalizePlatinumKaizoRecoilMoveId(moveName) {
 }
 
 function syncPlatinumKaizoRecoilData(title, moveTable, moveTablesByGeneration) {
-  if (title !== "Platinum Kaizo") return
+  if (!isPlatinumKaizoTitle(title)) return
 
   function syncMoveTable(table) {
     if (!table) return
@@ -2170,7 +2170,7 @@ function loadMovesData() {
 
 
 
-    if (TITLE == "Platinum Kaizo") {
+    if (isPlatinumKaizoTitle(TITLE)) {
         special_case_power_overrides["Return"] = 121
     }
 

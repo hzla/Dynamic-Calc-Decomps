@@ -1546,7 +1546,7 @@ function shouldInferHiddenPowerFromIVs(moveName) {
 
 function shouldUseTypedHiddenPowerMoveData(moveName) {
 	return typeof TITLE === "string" &&
-		(TITLE === "Emerald Kaizo" || TITLE === "Platinum Kaizo") &&
+		(TITLE === "Emerald Kaizo" || isPlatinumKaizoTitle(TITLE)) &&
 		TYPED_HIDDEN_POWER_REGEX.test(moveName || "");
 }
 
@@ -2328,7 +2328,7 @@ function isTrainerPreviewLead(setData, inactiveTeam = false) {
 	var slot = Number(setData.sub_index)
 	var battleType = inactiveTeam ? setData.battle_type : getTrainerPreviewBattleType(setData)
 	return slot === 0 ||
-		(slot === 1 && (battleType === "Doubles" || battleType === "Triples") && TITLE !== "Platinum Kaizo") ||
+		(slot === 1 && (battleType === "Doubles" || battleType === "Triples") && !isPlatinumKaizoTitle(TITLE)) ||
 		(slot === 2 && battleType === "Triples")
 }
 
@@ -2425,7 +2425,7 @@ function renderTrainerPreviewPok(next_pok, inactiveTeam = false) {
 
 		var isStrong = moveName != "" &&
 			next_pok[2].includes(moveName) &&
-			(!strongOnlyForPlatinumKaizo || TITLE == "Platinum Kaizo")
+			(!strongOnlyForPlatinumKaizo || isPlatinumKaizoTitle(TITLE))
 		return `<div class="${classes.join(" ")}" data-strong="${isStrong}">${getTrainerPreviewDisplayMoveName(moveName)}</div>`
 	}
 
@@ -4117,7 +4117,7 @@ $(".gen").change(function () {
 	typeChart = calc.TYPE_CHART[settings.typeChart];
 	
 	items = calc.ITEMS[gen];
-	if (TITLE === "Platinum Kaizo") {
+	if (isPlatinumKaizoTitle(TITLE)) {
 		items = Array.from(new Set(items.concat(["RageCandyBar", "Pink Scarf", "Lucky Egg"])));
 	}
 	abilities = calc.ABILITIES[gen];

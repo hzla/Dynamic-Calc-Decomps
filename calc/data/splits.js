@@ -169,3 +169,4 @@ splitData = {
 
 splitData["Blaze Black 2/Volt White 2 Redux 1.4"] = splitData["Blaze Black 2/Volt White 2 Redux"]
 splitData["Blaze Black 2 Redux"] = splitData["Blaze Black 2/Volt White 2 Redux"]
+splitData["Platinum Kaizo Nightmare"] = splitData["Platinum Kaizo"]

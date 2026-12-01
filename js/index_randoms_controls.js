@@ -613,7 +613,7 @@ function getRightBeatUpParty() {
 
 function configureBeatUpMove(move, party) {
 	if (!move || (move.name !== "Beat Up" && move.originalName !== "Beat Up")) return;
-	if (typeof TITLE === "string" && TITLE === "Platinum Kaizo") {
+	if (typeof TITLE === "string" && isPlatinumKaizoTitle(TITLE)) {
 		move.beatUpParty = undefined;
 		move.hits = 1;
 		return;

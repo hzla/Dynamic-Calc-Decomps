@@ -79,7 +79,7 @@ function renderAiBlocks(blocks) {
 }
 
 function getAiHeaderLinkHtml() {
-    if (TITLE !== "Platinum Kaizo") {
+    if (!isPlatinumKaizoTitle(TITLE)) {
         return ""
     }
 
@@ -306,7 +306,7 @@ $(document).on('click', '#show-ai', function(event) {
         }
 
         let move = (gameGen == 5 ? selectedMoveBtn.attr('title') || selectedMoveBtn.text() : selectedMoveBtn.text()).trim()
-        if (TITLE === "Platinum Kaizo") {
+        if (isPlatinumKaizoTitle(TITLE)) {
             event.preventDefault()
             $("#ai-container").hide().empty()
             openPlatinumKaizoMoveAiPage(move)

@@ -499,6 +499,13 @@
                     source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=pk&noSwitch=1",
                     coverImage: "",
                     description: ""
+                },
+                {
+                    label: "Platinum Kaizo Nightmare",
+                    sourceTitle: "Platinum Kaizo Nightmare",
+                    source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=pknightmare&noSwitch=1",
+                    coverImage: "",
+                    description: "Pre-Pumpkin Patch"
                 }
             ]
         },

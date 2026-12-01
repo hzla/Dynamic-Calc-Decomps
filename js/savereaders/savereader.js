@@ -158,7 +158,7 @@ $(document).ready(function() {
         sav_pok_names[657] = "Gastrodon-East"
     }
 
-    if (TITLE == "Platinum Kaizo") {
+    if (isPlatinumKaizoTitle(TITLE)) {
         sav_pok_growths = pk_pok_growths
     }
 

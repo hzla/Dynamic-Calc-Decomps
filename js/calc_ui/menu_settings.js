@@ -510,7 +510,7 @@ function applySwitchAiInfoVisibility() {
 }
 
 function canShowMoveAiPreviewToggle() {
-    return Boolean(typeof TITLE === "string" && TITLE !== "Platinum Kaizo" && settings && settings.damageGen === 4)
+    return Boolean(typeof TITLE === "string" && !isPlatinumKaizoTitle(TITLE) && settings && settings.damageGen === 4)
 }
 
 function applyMoveAiPreviewVisibility() {
@@ -518,7 +518,7 @@ function applyMoveAiPreviewVisibility() {
     $('#toggle-move-ai-preview').toggle(isVisible)
     if (!isVisible) {
         $('#toggle-move-ai-preview input').prop('checked', false)
-        if (typeof TITLE === "string" && TITLE === "Platinum Kaizo") {
+        if (typeof TITLE === "string" && isPlatinumKaizoTitle(TITLE)) {
             setMoveAiPreviewSettingEnabled(false)
         }
     }
@@ -752,7 +752,7 @@ $('#toggle-switch-ai-info .slider').click(function(){
 $('#toggle-move-ai-preview input').on('change', function(){
     if (!canShowMoveAiPreviewToggle()) {
         $('#toggle-move-ai-preview input').prop('checked', false)
-        if (typeof TITLE === "string" && TITLE === "Platinum Kaizo") {
+        if (typeof TITLE === "string" && isPlatinumKaizoTitle(TITLE)) {
             setMoveAiPreviewSettingEnabled(false)
         }
         return

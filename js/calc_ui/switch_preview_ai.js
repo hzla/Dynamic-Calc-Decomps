@@ -566,7 +566,7 @@ function get_next_in() {
     }
 
     if (typeof expYields === "undefined") {
-        if (TITLE == "Platinum Kaizo") {
+        if (isPlatinumKaizoTitle(TITLE)) {
             expYields = pkExpYields
         } else if (settings.gameSwitchIn == 5)  {
             expYields = vanillaG5ExpYields
@@ -575,7 +575,7 @@ function get_next_in() {
         }
     }
 
-    if (settings.gameSwitchIn == 4 || TITLE == "Platinum Kaizo") {
+    if (settings.gameSwitchIn == 4 || isPlatinumKaizoTitle(TITLE)) {
         return get_next_in_g4()
     }
 

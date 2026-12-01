@@ -452,7 +452,7 @@ function shouldAllowOpponentDexSprite($sprite) {
 	if ($sprite.parent().attr('id') !== 'p2') {
 		return true;
 	}
-	return TITLE.includes('Pokemon Null') || TITLE === 'Platinum Kaizo';
+	return TITLE.includes('Pokemon Null') || isPlatinumKaizoTitle(TITLE);
 }
 
 function getPokemonDexPathFromSpriteElement(spriteElement) {

@@ -80,6 +80,7 @@ describe("romhack mechanics profiles", function () {
         expect((0, romhacks_1.getMechanicsProfile)("Super Cascade Hack", 6).id).toBe("cascade-white");
         expect((0, romhacks_1.getMechanicsProfile)("Platinum Kaizo", 4).id).toBe("platinum-kaizo");
         expect((0, romhacks_1.getMechanicsProfile)("Platinum Kaizo", 5).id).toBe("vanilla");
+        expect((0, romhacks_1.getMechanicsProfile)("Platinum Kaizo Nightmare", 4).id).toBe("platinum-kaizo");
         expect((0, romhacks_1.getMechanicsProfile)("Platinum Redux", 4).id).toBe("platinum-redux");
         expect((0, romhacks_1.getMechanicsProfile)("Platinum Redux 2.6", 4).id).toBe("platinum-redux");
         expect((0, romhacks_1.getMechanicsProfile)("Platinum Redux 3.0", 4).id).toBe("platinum-redux");

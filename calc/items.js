@@ -408,7 +408,7 @@ function getFlingPower(item) {
     if (item == "Town Map") {
         return 120;
     }
-    if (item == "Big Nugget" && TITLE == "Platinum Kaizo") {
+    if (item == "Big Nugget" && typeof TITLE === "string" && (0, util_1.isPlatinumKaizoTitle)(TITLE)) {
         return 250;
     }
     return 0;

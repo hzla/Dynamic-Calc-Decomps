@@ -53,6 +53,7 @@ backupFiles = {
 	"Pokemon Colors Normal": "colorsnormal",
 	"Pokemon Colors Classic": "colorsclassic",
 	"Platinum Kaizo": "pkv5h",
+	"Platinum Kaizo Nightmare": "pknightmare",
 	"Platinum Kaizo v4": "pk",
 	"Platinum Redux": "platredux",
 	"Platinum Redux HC": "platreduxhc",

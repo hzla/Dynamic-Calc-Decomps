@@ -407,7 +407,7 @@ var PLATINUM_KAIZO_TRAPPING = [
 ];
 function isTrappingMove(move) {
     return TRAPPING.includes(move.name) ||
-        (typeof TITLE === 'string' && TITLE === 'Platinum Kaizo' &&
+        (typeof TITLE === 'string' && (0, util_1.isPlatinumKaizoTitle)(TITLE) &&
             PLATINUM_KAIZO_TRAPPING.includes(move.name));
 }
 function blocksIndirect(mon, source) {

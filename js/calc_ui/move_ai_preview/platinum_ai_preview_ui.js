@@ -34,7 +34,7 @@
     }
 
     function isPlatinumKaizo(title) {
-        return (title || getTitle()) === "Platinum Kaizo";
+        return isPlatinumKaizoTitle(title || getTitle());
     }
 
     function canUseMoveAiPreviewSetting(title) {

@@ -10,14 +10,14 @@ function isCalcingForSwitchIns() {
 var platinumKaizoProfile = (0, helpers_1.makeProfile)({
     id: "platinum-kaizo",
     gens: [4],
-    titleMatchers: [{ equals: "Platinum Kaizo" }],
+    titleMatchers: [{ equals: "Platinum Kaizo" }, { equals: "Platinum Kaizo Nightmare" }],
     hooks: {
         moveBasePower: [
             function (ctx, basePower) {
                 var move = ctx.move;
                 var desc = ctx.desc;
                 var hitCount = ctx.state.hitCount || 0;
-                if (move.named("Natural Gift") && ctx.attacker.hasItem("RageCandyBar")) {
+                if (ctx.title === "Platinum Kaizo" && move.named("Natural Gift") && ctx.attacker.hasItem("RageCandyBar")) {
                     return 0;
                 }
                 if (move.named("Eruption")) {

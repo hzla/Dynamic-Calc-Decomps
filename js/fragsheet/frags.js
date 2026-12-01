@@ -224,7 +224,7 @@ function extractLevel(str) {
 function addFrag(e, options = {}) {
 	// Retain the sprite-click exclusions; the explicit KO button may record any
 	// imported player encounter without toggling away an existing credit.
-	if (!options.addOnly && (TITLE == "Pokemon Null" || TITLE == "Platinum Kaizo")) return
+	if (!options.addOnly && (TITLE == "Pokemon Null" || isPlatinumKaizoTitle(TITLE))) return
 	if (e && typeof e.preventDefault === "function") e.preventDefault()
 	const playerSet = $('.player.set-selector').first().val() || $('#p1 .select2-chosen').first().text() || ""
 	const opposingSet = $('.opposing.set-selector').first().val() || $('#p2 .select2-chosen').first().text() || ""
