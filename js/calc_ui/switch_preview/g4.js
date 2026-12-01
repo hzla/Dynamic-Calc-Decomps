@@ -265,65 +265,6 @@ function get_next_in_g4() {
         return
     }
 
-    function g4_type_multiplier_40(attackingType, defendingType1, defendingType2) {
-        var TYPE_MULTI_IMMUNE = 0
-        var TYPE_MULTI_NOT_VERY_EFF = 5
-        var TYPE_MULTI_SUPER_EFF = 20
-        var TYPE_MULTI_BASE_DAMAGE = 40
-
-        var typeChart = {
-            Normal:   { Rock: TYPE_MULTI_NOT_VERY_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF, Ghost: TYPE_MULTI_IMMUNE },
-            Fire:     { Fire: TYPE_MULTI_NOT_VERY_EFF, Water: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_SUPER_EFF, Ice: TYPE_MULTI_SUPER_EFF, Bug: TYPE_MULTI_SUPER_EFF, Rock: TYPE_MULTI_NOT_VERY_EFF, Dragon: TYPE_MULTI_NOT_VERY_EFF, Steel: TYPE_MULTI_SUPER_EFF },
-            Water:    { Fire: TYPE_MULTI_SUPER_EFF, Water: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_SUPER_EFF, Rock: TYPE_MULTI_SUPER_EFF, Dragon: TYPE_MULTI_NOT_VERY_EFF },
-            Electric: { Water: TYPE_MULTI_SUPER_EFF, Electric: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_IMMUNE, Flying: TYPE_MULTI_SUPER_EFF, Dragon: TYPE_MULTI_NOT_VERY_EFF },
-            Grass:    { Fire: TYPE_MULTI_NOT_VERY_EFF, Water: TYPE_MULTI_SUPER_EFF, Grass: TYPE_MULTI_NOT_VERY_EFF, Poison: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_SUPER_EFF, Flying: TYPE_MULTI_NOT_VERY_EFF, Bug: TYPE_MULTI_NOT_VERY_EFF, Rock: TYPE_MULTI_SUPER_EFF, Dragon: TYPE_MULTI_NOT_VERY_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF },
-            Ice:      { Fire: TYPE_MULTI_NOT_VERY_EFF, Water: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_SUPER_EFF, Ice: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_SUPER_EFF, Flying: TYPE_MULTI_SUPER_EFF, Dragon: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF },
-            Fighting: { Normal: TYPE_MULTI_SUPER_EFF, Ice: TYPE_MULTI_SUPER_EFF, Poison: TYPE_MULTI_NOT_VERY_EFF, Flying: TYPE_MULTI_NOT_VERY_EFF, Psychic: TYPE_MULTI_NOT_VERY_EFF, Bug: TYPE_MULTI_NOT_VERY_EFF, Rock: TYPE_MULTI_SUPER_EFF, Ghost: TYPE_MULTI_IMMUNE, Dark: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_SUPER_EFF, Fairy: TYPE_MULTI_NOT_VERY_EFF },
-            Poison:   { Grass: TYPE_MULTI_SUPER_EFF, Poison: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_NOT_VERY_EFF, Rock: TYPE_MULTI_NOT_VERY_EFF, Ghost: TYPE_MULTI_NOT_VERY_EFF, Steel: TYPE_MULTI_IMMUNE, Fairy: TYPE_MULTI_SUPER_EFF },
-            Ground:   { Fire: TYPE_MULTI_SUPER_EFF, Electric: TYPE_MULTI_SUPER_EFF, Grass: TYPE_MULTI_NOT_VERY_EFF, Poison: TYPE_MULTI_SUPER_EFF, Flying: TYPE_MULTI_IMMUNE, Bug: TYPE_MULTI_NOT_VERY_EFF, Rock: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_SUPER_EFF },
-            Flying:   { Electric: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_SUPER_EFF, Fighting: TYPE_MULTI_SUPER_EFF, Bug: TYPE_MULTI_SUPER_EFF, Rock: TYPE_MULTI_NOT_VERY_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF },
-            Psychic:  { Fighting: TYPE_MULTI_SUPER_EFF, Poison: TYPE_MULTI_SUPER_EFF, Psychic: TYPE_MULTI_NOT_VERY_EFF, Dark: TYPE_MULTI_IMMUNE, Steel: TYPE_MULTI_NOT_VERY_EFF },
-            Bug:      { Fire: TYPE_MULTI_NOT_VERY_EFF, Grass: TYPE_MULTI_SUPER_EFF, Fighting: TYPE_MULTI_NOT_VERY_EFF, Poison: TYPE_MULTI_NOT_VERY_EFF, Flying: TYPE_MULTI_NOT_VERY_EFF, Psychic: TYPE_MULTI_SUPER_EFF, Ghost: TYPE_MULTI_NOT_VERY_EFF, Dark: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF, Fairy: TYPE_MULTI_NOT_VERY_EFF },
-            Rock:     { Fire: TYPE_MULTI_SUPER_EFF, Ice: TYPE_MULTI_SUPER_EFF, Fighting: TYPE_MULTI_NOT_VERY_EFF, Ground: TYPE_MULTI_NOT_VERY_EFF, Flying: TYPE_MULTI_SUPER_EFF, Bug: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF },
-            Ghost:    { Normal: TYPE_MULTI_IMMUNE, Psychic: TYPE_MULTI_SUPER_EFF, Ghost: TYPE_MULTI_SUPER_EFF, Dark: TYPE_MULTI_NOT_VERY_EFF },
-            Dragon:   { Dragon: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF, Fairy: TYPE_MULTI_IMMUNE },
-            Dark:     { Fighting: TYPE_MULTI_NOT_VERY_EFF, Psychic: TYPE_MULTI_SUPER_EFF, Ghost: TYPE_MULTI_SUPER_EFF, Dark: TYPE_MULTI_NOT_VERY_EFF, Fairy: TYPE_MULTI_NOT_VERY_EFF },
-            Steel:    { Fire: TYPE_MULTI_NOT_VERY_EFF, Water: TYPE_MULTI_NOT_VERY_EFF, Electric: TYPE_MULTI_NOT_VERY_EFF, Ice: TYPE_MULTI_SUPER_EFF, Rock: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF, Fairy: TYPE_MULTI_SUPER_EFF },
-            Fairy:    { Fire: TYPE_MULTI_NOT_VERY_EFF, Fighting: TYPE_MULTI_SUPER_EFF, Poison: TYPE_MULTI_NOT_VERY_EFF, Dragon: TYPE_MULTI_SUPER_EFF, Dark: TYPE_MULTI_SUPER_EFF, Steel: TYPE_MULTI_NOT_VERY_EFF }
-        }
-
-        var mul = TYPE_MULTI_BASE_DAMAGE
-        var attackTable = typeChart[attackingType] || {}
-
-        function applyInverseTypeMulti(typeMulti) {
-            if (!isInverseBattleActive()) {
-                return typeMulti
-            }
-            if (typeMulti == TYPE_MULTI_IMMUNE || typeMulti == TYPE_MULTI_NOT_VERY_EFF) {
-                return TYPE_MULTI_SUPER_EFF
-            }
-            if (typeMulti == TYPE_MULTI_SUPER_EFF) {
-                return TYPE_MULTI_NOT_VERY_EFF
-            }
-            return typeMulti
-        }
-
-        if (attackTable.hasOwnProperty(defendingType1)) {
-            mul = Math.floor(mul * applyInverseTypeMulti(attackTable[defendingType1]) / 10)
-        }
-
-        if (defendingType1 != defendingType2 && attackTable.hasOwnProperty(defendingType2)) {
-            mul = Math.floor(mul * applyInverseTypeMulti(attackTable[defendingType2]) / 10)
-        }
-
-        return mul
-    }
-
-    function g4_phase1_score_40(monType1, monType2, playerType1, playerType2) {
-        return g4_type_multiplier_40(monType1, playerType1, playerType2)
-            + g4_type_multiplier_40(monType2, playerType1, playerType2)
-    }
-
     var ranked_trainer_poks = []
     var trainer_poks = CURRENT_TRAINER_POKS
     var trainer_poks_source_order = getGen4TrainerPoksInPartyOrder(trainer_poks)
@@ -333,12 +274,10 @@ function get_next_in_g4() {
     var player_type2 = $('.type2').first().val()
     var player_pok = $('.set-selector.player')[1].value.substring(0, $('.set-selector.player')[1].value.indexOf(" ("))
 
-    if (player_type2 == "") {
-        player_type2 = player_type1
+    var playerTypes = [player_type1]
+    if (player_type2 && player_type2 !== player_type1) {
+        playerTypes.push(player_type2)
     }
-
-    // get type chart
-    var type_info = get_type_info([player_type1, player_type2])
     var phase1FlagOrderExceptions = getGen4Phase1FlagOrderExceptions(TITLE)
 
     // get mons with SE moves and sort by type matchup and trainer order
@@ -407,12 +346,13 @@ function get_next_in_g4() {
             type2 = plate_type
         }
 
-        var effectiveness = type_info[type1] + type_info[type2]
+        var effectiveness = getCombinedTypeChartEffectiveness(type1, playerTypes) +
+            getCombinedTypeChartEffectiveness(type2, playerTypes)
+        // The game starts each attacking type at 40 before applying multipliers.
+        var exact_phase1_score_40 = effectiveness * 40
         if (effectiveness == 8) {
             effectiveness = 1.75
         }
-
-        var exact_phase1_score_40 = g4_phase1_score_40(type1, type2, player_type1, player_type2)
 
 
         var full_immune = (effectiveness == 0)
@@ -482,7 +422,7 @@ function get_next_in_g4() {
                     isSE = true
                 }
 
-                if (type_info[mov_data["type"]] >= 2) {
+                if (getCombinedTypeChartEffectiveness(mov_data["type"], playerTypes) >= 2) {
                     isSE = true
                 }
             }
