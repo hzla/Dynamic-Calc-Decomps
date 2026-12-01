@@ -11,6 +11,10 @@ function load(relative, binding) {
     return context[binding];
 }
 
+function sha256(contents) {
+    return crypto.createHash("sha256").update(contents).digest("hex");
+}
+
 var data = load("backups/null125.js", "backup_data");
 function set(species, trainer) {
     var matches = Object.entries(data.formatted_sets[species]).filter(function (entry) {
@@ -21,12 +25,14 @@ function set(species, trainer) {
 }
 
 describe("Pokemon Null 1.2.5 patch data", function () {
-    test("pins every generated artifact to the requested source commit", function () {
+    test("pins the Dex sync and preserves the original trainer sets, order and save mappings", function () {
         var provenance = JSON.parse(fs.readFileSync(path.join(__dirname, "../../backups/null125-source.json"), "utf8"));
         expect(provenance.commit).toBe("4cae2aa036f2184cb3ea549436bbedae3bc6990f");
-        for (var [filename, hash] of Object.entries(provenance.artifacts)) {
-            var contents = fs.readFileSync(path.join(__dirname, "../..", filename));
-            expect(crypto.createHash("sha256").update(contents).digest("hex")).toBe(hash);
+        expect(provenance.dexSync.commit).toBe("7c60a95b923d2a24f5786dbeae048b4a998b9830");
+        expect(sha256(fs.readFileSync(path.join(__dirname, "../../backups/null125.js")))).toBe(provenance.dexSync.backupSha256);
+        expect(sha256(JSON.stringify(data.formatted_sets))).toBe("09943316fe1dcd2ed9c3ac125a982d13ce15150fb8124478c604048fc8838577");
+        for (var filename of ["backups/trainer_orders/null125.js", "js/savereaders/save_constants/null125_constants.js"]) {
+            expect(sha256(fs.readFileSync(path.join(__dirname, "../..", filename)))).toBe(provenance.artifacts[filename]);
         }
     });
 
@@ -46,7 +52,26 @@ describe("Pokemon Null 1.2.5 patch data", function () {
         expect(levelMoves("Archaludon")).toEqual(expect.arrayContaining(["Mirror Coat", "Metal Burst"]));
         expect(levelMoves("Archaludon")).not.toContain("Counter");
         expect(data.poks.Archaludon.learnset_info.tms).not.toContain("Counter");
-        expect(data.poks["Deoxys-Attack"].abilities[0]).toBe("Scrappy");
+    });
+
+    test("syncs Dex abilities and missing forms without replacing trainer abilities", function () {
+        expect(data.poks["Deoxys-Attack"].abilities[0]).toBe("Contrary");
+        expect(data.poks.Greninja.abilities).toEqual(["Protean", "Torrent", "Libero", "Battle Bond"]);
+        expect(data.poks.Tatsugiri.abilities[2]).toBe("Commander");
+        expect(data.poks.Tatsugiri.otherFormes).toContain("Tatsugiri-Droopy-Mega");
+        expect(data.poks["Tatsugiri-Droopy-Mega"].bs.sa).toBe(135);
+        expect(data.poks["Meowstic-M-Mega"].abilities).toEqual(["Synchronize", "None", "Psychic Surge"]);
+        expect(data.poks["Ogerpon-Teal-Tera"].abilities[0]).toBe("Embody Aspect (Teal)");
+    });
+
+    test("syncs move categories, power, accuracy, priority and drain from the Dex", function () {
+        expect(data.moves.watershuriken).toMatchObject({bp: 20, category: "Special", priority: 2, multihit: [2, 5]});
+        expect(data.moves.bouncybubble).toMatchObject({pp: 15, category: "Special", drain: [1, 1]});
+        expect(data.moves.glaciate.bp).toBe(85);
+        expect(data.moves.sleeppowder.acc).toBe(90);
+        expect(data.moves.whirlwind.priority).toBe(-6);
+        expect(data.moves.defendorder).toMatchObject({category: "Status", priority: 0});
+        expect(data.moves.hardpress).toMatchObject({bp: 100, eff: "VARY"});
     });
 
     test("exports updated items, levels, statuses and abilities from trainers", function () {

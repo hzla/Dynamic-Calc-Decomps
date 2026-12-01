@@ -46,5 +46,13 @@
     "lua/pokemonnull1.2.5.lua": "29d184b6c50a2549d48ecfcfd5c1d6e7bf59109346b4e8250ba450430359592f",
     "../ddex/data/overrides/pokemonnull.js": "851fc8da714a5fd2920358c06df0ee59daa84f763da9361cceaa0aba89d568d7",
     "../ddex/data/overrides/pokemonnull_searchindex.js": "883fdf10f4ae5255be85ae8141f88aa6eaca675a969bba8cd7a39eebd4f8fe7f"
+  },
+  "dexSync": {
+    "repository": "https://github.com/hzla/ddex",
+    "commit": "7c60a95b923d2a24f5786dbeae048b4a998b9830",
+    "overridePath": "data/overrides/pokemonnull.js",
+    "overrideSha256": "50d768704128fc862a82278491bc8100f39f08890975067c75d2b036fba35aa6",
+    "backupSha256": "ee0fb89c93f4f71b00fdb4013c4fdebaf5cc80718e3552d5a9ee4a7b8d0b8d0f",
+    "trainerSetsSha256": "09943316fe1dcd2ed9c3ac125a982d13ce15150fb8124478c604048fc8838577"
   }
 }

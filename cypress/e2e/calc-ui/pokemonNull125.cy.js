@@ -6,7 +6,7 @@ describe('Pokemon Null versions', () => {
     ['null', 'Pokemon Null 1.2', 'Shell Armor']
   ]) {
     it(`loads ${title} with its matching data and import tables`, () => {
-      cy.visit(`/index.html?data=${slug}`)
+      cy.visit(`/?data=${slug}`)
       cy.get('#rom-title', {timeout: 30000}).should('have.text', title)
       cy.get('#mainResult', {timeout: 30000}).should('not.have.text', 'Loading...')
       cy.window().should(win => expect(win.backup_data && win.backup_data.formatted_sets).to.be.an('object'))
@@ -21,7 +21,7 @@ describe('Pokemon Null versions', () => {
         if (slug === 'null125') {
           expect(win.nullItems[689]).to.eq('Recall Charm')
           expect(win.backup_data.moves.hurricane.isWind).to.eq(true)
-          expect(win.backup_data.poks['Deoxys-Attack'].abilities[0]).to.eq('Scrappy')
+          expect(win.backup_data.poks['Deoxys-Attack'].abilities[0]).to.eq('Contrary')
           expect(win.nullAbilities.deoxysattack[0]).to.eq('Scrappy')
         }
       })
@@ -69,7 +69,7 @@ describe('Pokemon Null versions', () => {
     })
 
     it(`uses distinct alternate-form stats in ${title}'s UI and damage engine`, () => {
-      cy.visit(`/index.html?data=${slug}`)
+      cy.visit(`/?data=${slug}`)
       cy.get('#rom-title', {timeout: 30000}).should('have.text', title)
       cy.get('#mainResult', {timeout: 30000}).should('not.have.text', 'Loading...')
       for (const [base, forme, attack, specialAttack, speed] of [
@@ -124,4 +124,34 @@ describe('Pokemon Null versions', () => {
       cy.get('#resultDamageL1').should('have.text', '144 - 180%')
     })
   }
+
+  it('uses the synced Null 1.2.5 data without changing the selected trainer set', () => {
+    cy.visit('/?data=null125&view=calculator')
+    cy.get('#mainResult', {timeout: 30000}).should('not.have.text', 'Loading...')
+    cy.window({timeout: 30000}).should(win => {
+      expect(win.TITLE).to.eq('Pokemon Null 1.2.5')
+      expect(win.setdex?.['Deoxys-Attack']).to.exist
+      expect(win.eval('initializing')).to.eq(false)
+      expect(win.eval('changingSets')).to.eq(false)
+    })
+    cy.window().then(win => {
+      expect(win.backup_data.moves.bouncybubble.pp).to.eq(15)
+      expect(win.eval('moves["Bouncy Bubble"].category')).to.eq('Special')
+      expect(win.eval('MOVES_BY_ID[g].bouncybubble.drain')).to.deep.eq([1, 1])
+      expect(win.eval('moves.Whirlwind.priority')).to.eq(-6)
+      const leaf = Object.keys(win.setdex['Deoxys-Attack']).find(name => name.includes('Leaf 2'))
+      win.setOpposing(`Deoxys-Attack (${leaf})`)
+    })
+    cy.get('#p2 .ability').should('have.value', 'Scrappy')
+    cy.window().should(win => expect(win.eval('changingSets')).to.eq(false))
+    cy.window().then(win => {
+      win.$('#p1 input.set-selector').val('Tatsugiri (Blank Set)').change()
+    })
+    cy.get('#p1 .forme').select('Tatsugiri-Droopy-Mega')
+    cy.get('#p1 .sa .base').should('have.value', '135')
+    cy.get('#p1 .ability').should('have.value', 'Speed Boost')
+    cy.window().then(win => {
+      expect(win.createPokemon(win.$('#p1')).species.baseStats.spa).to.eq(135)
+    })
+  })
 })

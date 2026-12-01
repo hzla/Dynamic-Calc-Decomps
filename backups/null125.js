@@ -3995,7 +3995,20 @@ backup_data = {
                 "Electric"
             ],
             "gr": 0,
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Pikachu-Belle",
+                "Pikachu-Cosplay",
+                "Pikachu-Libre",
+                "Pikachu-PhD",
+                "Pikachu-Pop-Star",
+                "Pikachu-Rock-Star",
+                "Pikachu-Flying",
+                "Pikachu-Surfing",
+                "Pikachu-World",
+                "Pikachu-Starter"
+            ]
         },
         "Raichu":
         {
@@ -97143,7 +97156,12 @@ backup_data = {
                 "Adaptability",
                 "Mold Breaker"
             ],
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Basculin-Blue-Striped",
+                "Basculin-White-Striped"
+            ]
         },
         "Sandile":
         {
@@ -98122,7 +98140,13 @@ backup_data = {
                 "None",
                 "Zen Mode"
             ],
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Darmanitan-Galar",
+                "Darmanitan-Galar-Zen",
+                "Darmanitan-Zen"
+            ]
         },
         "Maractus":
         {
@@ -99332,7 +99356,11 @@ backup_data = {
                 "Mummy",
                 "None"
             ],
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Yamask-Galar"
+            ]
         },
         "Cofagrigus":
         {
@@ -115263,7 +115291,8 @@ backup_data = {
             [
                 "Protean",
                 "Torrent",
-                "Libero"
+                "Libero",
+                "Battle Bond"
             ],
             "genderRatio": 50
         },
@@ -118156,6 +118185,11 @@ backup_data = {
                 "Prankster",
                 "Infiltrator",
                 "Keen Eye"
+            ],
+            "otherFormes":
+            [
+                "Meowstic-Mega",
+                "Meowstic-M-Mega"
             ]
         },
         "Honedge":
@@ -124738,7 +124772,11 @@ backup_data = {
                 "Fairy"
             ],
             "gr": 5,
-            "genderRatio": 101
+            "genderRatio": 101,
+            "otherFormes":
+            [
+                "Xerneas-Neutral"
+            ]
         },
         "Yveltal":
         {
@@ -154213,7 +154251,7 @@ backup_data = {
             "gr": 0,
             "abilities":
             [
-                "Minds Eye",
+                "Mind's Eye",
                 "None"
             ]
         },
@@ -165142,7 +165180,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Scrappy",
+                "Contrary",
                 "None"
             ]
         },
@@ -167614,7 +167652,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "As One Ice Rider",
+                "As One (Glastrier)",
                 "None"
             ]
         },
@@ -167721,7 +167759,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "As One Shadow Rider",
+                "As One (Spectrier)",
                 "None"
             ]
         },
@@ -176442,7 +176480,7 @@ backup_data = {
             [],
             "abilities":
             [
-                "Zero To Hero",
+                "Zero to Hero",
                 "None"
             ],
             "types":
@@ -178653,6 +178691,7 @@ backup_data = {
             "abilities":
             [
                 "Swift Swim",
+                "None",
                 "Commander"
             ],
             "types":
@@ -178661,7 +178700,14 @@ backup_data = {
                 "Water"
             ],
             "gr": 3,
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Tatsugiri-Mega",
+                "Tatsugiri-Curly-Mega",
+                "Tatsugiri-Droopy-Mega",
+                "Tatsugiri-Stretchy-Mega"
+            ]
         },
         "Annihilape":
         {
@@ -179515,7 +179561,11 @@ backup_data = {
                 "Normal"
             ],
             "gr": 0,
-            "genderRatio": 50
+            "genderRatio": 50,
+            "otherFormes":
+            [
+                "Dudunsparce-Three-Segment"
+            ]
         },
         "Kingambit":
         {
@@ -182503,7 +182553,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Good As Gold",
+                "Good as Gold",
                 "None"
             ]
         },
@@ -182652,7 +182702,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Tablets Of Ruin",
+                "Tablets of Ruin",
                 "None",
                 "None"
             ]
@@ -182792,7 +182842,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Sword Of Ruin",
+                "Sword of Ruin",
                 "None",
                 "None"
             ]
@@ -182936,7 +182986,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Vessel Of Ruin",
+                "Vessel of Ruin",
                 "None",
                 "None"
             ]
@@ -183077,7 +183127,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Beads Of Ruin",
+                "Beads of Ruin",
                 "None",
                 "None"
             ]
@@ -184895,6 +184945,16 @@ backup_data = {
                 "Inner Focus",
                 "None",
                 "Defiant"
+            ],
+            "otherFormes":
+            [
+                "Ogerpon-Cornerstone",
+                "Ogerpon-Cornerstone-Tera",
+                "Ogerpon-Hearthflame",
+                "Ogerpon-Hearthflame-Tera",
+                "Ogerpon-Teal-Tera",
+                "Ogerpon-Wellspring",
+                "Ogerpon-Wellspring-Tera"
             ]
         },
         "Hydrapple":
@@ -219662,7 +219722,7 @@ backup_data = {
             [],
             "abilities":
             [
-                "Zero To Hero",
+                "Zero to Hero",
                 "None"
             ],
             "types":
@@ -220528,7 +220588,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Embody Aspect Wellspring",
+                "Embody Aspect (Wellspring)",
                 "None"
             ],
             "learnset_info":
@@ -220679,7 +220739,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Embody Aspect Hearthflame",
+                "Embody Aspect (Hearthflame)",
                 "None"
             ],
             "learnset_info":
@@ -220830,7 +220890,7 @@ backup_data = {
             "gr": 5,
             "abilities":
             [
-                "Embody Aspect Cornerstone",
+                "Embody Aspect (Cornerstone)",
                 "None"
             ],
             "learnset_info":
@@ -231724,6 +231784,298 @@ backup_data = {
                 ]
             },
             "genderRatio": 50
+        },
+        "Aegislash":
+        {
+            "bs":
+            {
+                "hp": 60,
+                "at": 50,
+                "df": 140,
+                "sp": 60,
+                "sa": 50,
+                "sd": 140
+            },
+            "types":
+            [
+                "Steel",
+                "Ghost"
+            ],
+            "abilities":
+            [
+                "Stance Change"
+            ],
+            "otherFormes":
+            [
+                "Aegislash-Blade"
+            ],
+            "weightkg": 53
+        },
+        "Xerneas-Neutral":
+        {
+            "bs":
+            {
+                "hp": 126,
+                "at": 131,
+                "df": 95,
+                "sp": 99,
+                "sa": 131,
+                "sd": 98
+            },
+            "types":
+            [
+                "Fairy"
+            ],
+            "abilities":
+            [
+                "Fairy Aura"
+            ],
+            "baseSpecies": "Xerneas",
+            "forme": "Neutral",
+            "weightkg": 215
+        },
+        "Yamask-Galar":
+        {
+            "bs":
+            {
+                "hp": 38,
+                "at": 55,
+                "df": 85,
+                "sp": 30,
+                "sa": 30,
+                "sd": 65
+            },
+            "types":
+            [
+                "Ground",
+                "Ghost"
+            ],
+            "abilities":
+            [
+                "Wandering Spirit"
+            ],
+            "baseSpecies": "Yamask",
+            "forme": "Galar",
+            "weightkg": 1.5
+        },
+        "Pikachu-Starter":
+        {
+            "bs":
+            {
+                "hp": 45,
+                "at": 80,
+                "df": 50,
+                "sp": 120,
+                "sa": 75,
+                "sd": 60
+            },
+            "types":
+            [
+                "Electric"
+            ],
+            "abilities":
+            [
+                "Volt Absorb",
+                "None",
+                "Static"
+            ],
+            "baseSpecies": "Pikachu",
+            "weightkg": 6
+        },
+        "Basculin-White-Striped":
+        {
+            "bs":
+            {
+                "hp": 70,
+                "at": 92,
+                "df": 65,
+                "sp": 98,
+                "sa": 80,
+                "sd": 55
+            },
+            "types":
+            [
+                "Water"
+            ],
+            "abilities":
+            [
+                "Rattled",
+                "Adaptability",
+                "Mold Breaker"
+            ],
+            "baseSpecies": "Basculin",
+            "forme": "White-Striped",
+            "weightkg": 18
+        },
+        "Darmanitan-Galar-Zen":
+        {
+            "bs":
+            {
+                "hp": 105,
+                "at": 160,
+                "df": 55,
+                "sp": 135,
+                "sa": 30,
+                "sd": 55
+            },
+            "types":
+            [
+                "Ice",
+                "Fire"
+            ],
+            "abilities":
+            [
+                "Zen Mode",
+                "None",
+                "Inner Focus"
+            ],
+            "baseSpecies": "Darmanitan",
+            "forme": "Galar-Zen",
+            "weightkg": 92.9
+        },
+        "Dudunsparce-Three-Segment":
+        {
+            "bs":
+            {
+                "hp": 125,
+                "at": 100,
+                "df": 80,
+                "sp": 55,
+                "sa": 85,
+                "sd": 75
+            },
+            "types":
+            [
+                "Normal"
+            ],
+            "abilities":
+            [
+                "Serene Grace",
+                "Rattled",
+                "Rattled"
+            ],
+            "baseSpecies": "Dudunsparce",
+            "forme": "Three-Segment",
+            "weightkg": 474
+        },
+        "Ogerpon-Teal-Tera":
+        {
+            "bs":
+            {
+                "hp": 80,
+                "at": 120,
+                "df": 84,
+                "sp": 110,
+                "sa": 60,
+                "sd": 96
+            },
+            "types":
+            [
+                "Grass"
+            ],
+            "abilities":
+            [
+                "Embody Aspect (Teal)"
+            ],
+            "baseSpecies": "Ogerpon",
+            "weightkg": 39.8
+        },
+        "Meowstic-M-Mega":
+        {
+            "bs":
+            {
+                "hp": 74,
+                "at": 48,
+                "df": 76,
+                "sp": 124,
+                "sa": 143,
+                "sd": 101
+            },
+            "types":
+            [
+                "Psychic"
+            ],
+            "abilities":
+            [
+                "Synchronize",
+                "None",
+                "Psychic Surge"
+            ],
+            "baseSpecies": "Meowstic",
+            "forme": "M-Mega",
+            "weightkg": 10.1
+        },
+        "Tatsugiri-Curly-Mega":
+        {
+            "bs":
+            {
+                "hp": 68,
+                "at": 65,
+                "df": 90,
+                "sp": 92,
+                "sa": 135,
+                "sd": 125
+            },
+            "types":
+            [
+                "Dragon",
+                "Water"
+            ],
+            "abilities":
+            [
+                "Speed Boost"
+            ],
+            "baseSpecies": "Tatsugiri",
+            "forme": "Curly-Mega",
+            "weightkg": 8
+        },
+        "Tatsugiri-Droopy-Mega":
+        {
+            "bs":
+            {
+                "hp": 68,
+                "at": 65,
+                "df": 90,
+                "sp": 92,
+                "sa": 135,
+                "sd": 125
+            },
+            "types":
+            [
+                "Dragon",
+                "Water"
+            ],
+            "abilities":
+            [
+                "Speed Boost"
+            ],
+            "baseSpecies": "Tatsugiri",
+            "forme": "Droopy-Mega",
+            "weightkg": 8
+        },
+        "Tatsugiri-Stretchy-Mega":
+        {
+            "bs":
+            {
+                "hp": 68,
+                "at": 65,
+                "df": 90,
+                "sp": 92,
+                "sa": 135,
+                "sd": 125
+            },
+            "types":
+            [
+                "Dragon",
+                "Water"
+            ],
+            "abilities":
+            [
+                "Speed Boost"
+            ],
+            "baseSpecies": "Tatsugiri",
+            "forme": "Stretchy-Mega",
+            "weightkg": 8
         }
     },
     "formatted_sets":
@@ -298183,33 +298535,39 @@ backup_data = {
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
             "type": "Normal",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "karatechop":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 50,
             "type": "Fighting",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "doubleslap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MULTI",
             "multihit":
@@ -298221,14 +298579,17 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "cometpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "MULTI",
             "multihit":
@@ -298241,14 +298602,17 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "megapunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HIT",
             "bp": 80,
@@ -298256,14 +298620,17 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "payday":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "PAY",
             "bp": 40,
@@ -298271,14 +298638,17 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "firepunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "BURN",
             "bp": 75,
@@ -298286,14 +298656,17 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "icepunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "FREEZE",
             "bp": 75,
@@ -298301,14 +298674,17 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "thunderpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "PARALYZE",
             "bp": 75,
@@ -298316,57 +298692,70 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "scratch":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
             "type": "Normal",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "visegrip":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 55,
             "type": "Normal",
             "acc": 100,
             "pp": 30,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "guillotine":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "OHKO",
             "bp": 1,
             "type": "Normal",
             "acc": 30,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "razorwind":
         {
             "flags":
-            {},
+            {
+                "isWind": true,
+                "wind": true
+            },
             "eff": "TWO",
             "bp": 80,
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special",
+            "critRatio": 2,
+            "isWind": true
         },
         "swordsdance":
         {
@@ -298379,14 +298768,17 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "cut":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 50,
@@ -298394,118 +298786,136 @@ backup_data = {
             "acc": 100,
             "pp": 30,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "gust":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "GUST",
             "bp": 40,
             "type": "Flying",
             "acc": 100,
             "pp": 35,
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "wingattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
             "type": "Flying",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "whirlwind":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "acc": 0,
             "eff": "ROAR",
             "bp": 0,
             "type": "Normal",
             "pp": 20,
-            "priority": 6,
-            "isWind": true
+            "priority": -6,
+            "isWind": true,
+            "category": "Status"
         },
         "fly":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 90,
             "eff": "SEMI",
             "type": "Flying",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "bind":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "acc": 100,
             "eff": "TRAP",
             "bp": 15,
             "type": "Normal",
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "slam":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "vinewhip":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 45,
             "pp": 25,
             "eff": "HIT",
             "type": "Grass",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "stomp":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 65,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "doublekick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 30,
@@ -298517,46 +298927,53 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "megakick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 120,
             "type": "Normal",
             "acc": 95,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "jumpkick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 100,
             "pp": 10,
             "eff": "RECOIL",
             "type": "Fighting",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "rollingkick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 60,
             "type": "Fighting",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sandattack":
         {
@@ -298566,39 +298983,45 @@ backup_data = {
             "bp": 0,
             "type": "Ground",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "headbutt":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 70,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "hornattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 65,
             "type": "Normal",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "furyattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MULTI",
             "multihit":
@@ -298610,98 +299033,113 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "horndrill":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "OHKO",
             "bp": 1,
             "type": "Normal",
             "acc": 30,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "tackle":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 40,
             "acc": 100,
             "eff": "HIT",
             "type": "Normal",
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "bodyslam":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PARALYZE",
             "bp": 85,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "wrap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "acc": 100,
             "eff": "TRAP",
             "bp": 15,
             "type": "Normal",
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "takedown":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 90,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "thrash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 120,
             "pp": 10,
             "eff": "RAMPAGE",
             "type": "Normal",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "doubleedge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 120,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "tailwhip":
         {
@@ -298712,7 +299150,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 30,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "poisonsting":
         {
@@ -298722,7 +299161,8 @@ backup_data = {
             "bp": 15,
             "type": "Poison",
             "acc": 100,
-            "pp": 35
+            "pp": 35,
+            "category": "Physical"
         },
         "twineedle":
         {
@@ -298737,7 +299177,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "pinmissile":
         {
@@ -298752,7 +299193,8 @@ backup_data = {
                 5
             ],
             "type": "Bug",
-            "pp": 20
+            "pp": 20,
+            "category": "Physical"
         },
         "leer":
         {
@@ -298763,14 +299205,17 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 30,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "bite":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "FLINCH",
             "bp": 60,
@@ -298778,13 +299223,15 @@ backup_data = {
             "acc": 100,
             "pp": 25,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "growl":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ATTACK",
             "bp": 0,
@@ -298792,47 +299239,54 @@ backup_data = {
             "acc": 100,
             "pp": 40,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "roar":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "acc": 0,
             "eff": "ROAR",
             "bp": 0,
             "type": "Normal",
             "pp": 20,
-            "priority": 6,
-            "isSound": true
+            "priority": -6,
+            "isSound": true,
+            "category": "Status"
         },
         "sing":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SLEEP",
             "bp": 0,
             "type": "Normal",
             "acc": 75,
             "pp": 15,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "supersonic":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "CONFUSE",
             "bp": 0,
             "type": "Normal",
-            "acc": 75,
+            "acc": 80,
             "pp": 20,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "sonicboom":
         {
@@ -298841,8 +299295,9 @@ backup_data = {
             "eff": "ARG",
             "bp": 1,
             "type": "Normal",
-            "acc": 90,
-            "pp": 20
+            "acc": 100,
+            "pp": 20,
+            "category": "Special"
         },
         "disable":
         {
@@ -298852,7 +299307,8 @@ backup_data = {
             "eff": "DISABLE",
             "bp": 0,
             "type": "Normal",
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "acid":
         {
@@ -298863,7 +299319,8 @@ backup_data = {
             "type": "Poison",
             "acc": 100,
             "pp": 30,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "ember":
         {
@@ -298873,7 +299330,8 @@ backup_data = {
             "bp": 40,
             "type": "Fire",
             "acc": 100,
-            "pp": 25
+            "pp": 25,
+            "category": "Special"
         },
         "flamethrower":
         {
@@ -298883,7 +299341,8 @@ backup_data = {
             "eff": "BURN",
             "type": "Fire",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "mist":
         {
@@ -298893,7 +299352,8 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "watergun":
         {
@@ -298903,7 +299363,8 @@ backup_data = {
             "bp": 40,
             "type": "Water",
             "acc": 100,
-            "pp": 25
+            "pp": 25,
+            "category": "Special"
         },
         "hydropump":
         {
@@ -298913,7 +299374,8 @@ backup_data = {
             "eff": "HIT",
             "type": "Water",
             "acc": 85,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "surf":
         {
@@ -298924,7 +299386,8 @@ backup_data = {
             "eff": "HIT",
             "type": "Water",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "icebeam":
         {
@@ -298934,13 +299397,15 @@ backup_data = {
             "eff": "FREEZE",
             "type": "Ice",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "blizzard":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 110,
             "eff": "FREEZE",
@@ -298948,7 +299413,8 @@ backup_data = {
             "acc": 80,
             "pp": 5,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "psybeam":
         {
@@ -298958,7 +299424,8 @@ backup_data = {
             "bp": 65,
             "type": "Psychic",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "bubblebeam":
         {
@@ -298968,7 +299435,8 @@ backup_data = {
             "bp": 65,
             "type": "Water",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "aurorabeam":
         {
@@ -298978,7 +299446,8 @@ backup_data = {
             "bp": 65,
             "type": "Ice",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "hyperbeam":
         {
@@ -298988,99 +299457,114 @@ backup_data = {
             "bp": 150,
             "type": "Normal",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "peck":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 35,
             "type": "Flying",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "drillpeck":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Flying",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "submission":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "pp": 20,
             "eff": "RECOIL",
             "bp": 80,
             "type": "Fighting",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "lowkick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "LOW",
             "bp": 1,
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "counter":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "COUNTER",
             "bp": 1,
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "priority": 5,
-            "makesContact": true
+            "priority": -5,
+            "makesContact": true,
+            "category": "Physical"
         },
         "seismictoss":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "LEVEL",
             "bp": 1,
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "strength":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "absorb":
         {
@@ -299098,7 +299582,8 @@ backup_data = {
                 50,
                 100
             ],
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "megadrain":
         {
@@ -299116,7 +299601,8 @@ backup_data = {
                 50,
                 100
             ],
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "leechseed":
         {
@@ -299126,7 +299612,8 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 85,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "growth":
         {
@@ -299136,13 +299623,15 @@ backup_data = {
             "eff": "GROWTH",
             "bp": 0,
             "type": "Normal",
-            "acc": 0
+            "acc": 0,
+            "category": "Status"
         },
         "razorleaf":
         {
             "flags":
             {
-                "isSword": true
+                "isSword": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 55,
@@ -299150,7 +299639,9 @@ backup_data = {
             "acc": 100,
             "pp": 25,
             "target": "allAdjacentFoes",
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "solarbeam":
         {
@@ -299160,7 +299651,8 @@ backup_data = {
             "bp": 120,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "poisonpowder":
         {
@@ -299173,7 +299665,8 @@ backup_data = {
             "type": "Poison",
             "acc": 100,
             "pp": 35,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "stunspore":
         {
@@ -299186,7 +299679,8 @@ backup_data = {
             "type": "Grass",
             "acc": 100,
             "pp": 30,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "sleeppowder":
         {
@@ -299197,16 +299691,18 @@ backup_data = {
             "eff": "SLEEP",
             "bp": 0,
             "type": "Grass",
-            "acc": 85,
+            "acc": 90,
             "pp": 15,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "petaldance":
         {
             "flags":
             {
                 "makesContact": true,
-                "isDance": true
+                "isDance": true,
+                "contact": true
             },
             "bp": 120,
             "pp": 10,
@@ -299214,7 +299710,8 @@ backup_data = {
             "type": "Grass",
             "acc": 100,
             "makesContact": true,
-            "isDance": true
+            "isDance": true,
+            "category": "Special"
         },
         "stringshot":
         {
@@ -299225,7 +299722,8 @@ backup_data = {
             "type": "Bug",
             "acc": 100,
             "pp": 40,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "dragonrage":
         {
@@ -299235,7 +299733,8 @@ backup_data = {
             "bp": 1,
             "type": "Dragon",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "firespin":
         {
@@ -299245,7 +299744,8 @@ backup_data = {
             "acc": 100,
             "eff": "TRAP",
             "type": "Fire",
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "thundershock":
         {
@@ -299255,7 +299755,8 @@ backup_data = {
             "bp": 40,
             "type": "Electric",
             "acc": 100,
-            "pp": 30
+            "pp": 30,
+            "category": "Special"
         },
         "thunderbolt":
         {
@@ -299265,7 +299766,8 @@ backup_data = {
             "eff": "PARALYZE",
             "type": "Electric",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "thunderwave":
         {
@@ -299275,7 +299777,8 @@ backup_data = {
             "eff": "PARALYZE",
             "bp": 0,
             "type": "Electric",
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "thunder":
         {
@@ -299285,7 +299788,8 @@ backup_data = {
             "eff": "THUNDER",
             "type": "Electric",
             "acc": 80,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "rockthrow":
         {
@@ -299295,7 +299799,8 @@ backup_data = {
             "bp": 50,
             "type": "Rock",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "earthquake":
         {
@@ -299306,7 +299811,8 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Physical"
         },
         "fissure":
         {
@@ -299316,20 +299822,23 @@ backup_data = {
             "bp": 1,
             "type": "Ground",
             "acc": 30,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "dig":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 80,
             "eff": "SEMI",
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "toxic":
         {
@@ -299339,7 +299848,8 @@ backup_data = {
             "eff": "TOXIC",
             "bp": 0,
             "type": "Poison",
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "confusion":
         {
@@ -299349,7 +299859,8 @@ backup_data = {
             "bp": 50,
             "type": "Psychic",
             "acc": 100,
-            "pp": 25
+            "pp": 25,
+            "category": "Special"
         },
         "psychic":
         {
@@ -299359,7 +299870,8 @@ backup_data = {
             "bp": 90,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "hypnosis":
         {
@@ -299369,7 +299881,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 80,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "meditate":
         {
@@ -299379,7 +299892,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "agility":
         {
@@ -299389,13 +299903,15 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "quickattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -299403,20 +299919,23 @@ backup_data = {
             "acc": 100,
             "pp": 30,
             "priority": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "rage":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RAGE",
             "bp": 20,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "teleport":
         {
@@ -299427,7 +299946,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 0,
             "pp": 5,
-            "priority": 6
+            "priority": -6,
+            "category": "Status"
         },
         "nightshade":
         {
@@ -299437,7 +299957,8 @@ backup_data = {
             "bp": 1,
             "type": "Ghost",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "mimic":
         {
@@ -299447,20 +299968,23 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "screech":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "DEFENSE",
             "bp": 0,
             "type": "Normal",
             "acc": 100,
             "pp": 40,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "doubleteam":
         {
@@ -299470,7 +299994,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "recover":
         {
@@ -299483,7 +300008,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "harden":
         {
@@ -299493,7 +300019,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "minimize":
         {
@@ -299503,7 +300030,8 @@ backup_data = {
             "eff": "MINIMIZE",
             "bp": 0,
             "type": "Normal",
-            "acc": 0
+            "acc": 0,
+            "category": "Status"
         },
         "smokescreen":
         {
@@ -299513,7 +300041,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "confuseray":
         {
@@ -299523,7 +300052,8 @@ backup_data = {
             "bp": 0,
             "type": "Ghost",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "withdraw":
         {
@@ -299533,7 +300063,8 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "defensecurl":
         {
@@ -299543,7 +300074,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "barrier":
         {
@@ -299553,7 +300085,8 @@ backup_data = {
             "eff": "DEFENSE",
             "bp": 0,
             "type": "Psychic",
-            "acc": 0
+            "acc": 0,
+            "category": "Status"
         },
         "lightscreen":
         {
@@ -299563,7 +300096,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "haze":
         {
@@ -299573,7 +300107,8 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "reflect":
         {
@@ -299583,7 +300118,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "focusenergy":
         {
@@ -299593,13 +300129,15 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "bide":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "acc": 0,
             "priority": 1,
@@ -299607,7 +300145,8 @@ backup_data = {
             "bp": 1,
             "type": "Normal",
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "metronome":
         {
@@ -299617,7 +300156,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "mirrormove":
         {
@@ -299627,7 +300167,8 @@ backup_data = {
             "bp": 0,
             "type": "Flying",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "selfdestruct":
         {
@@ -299638,14 +300179,16 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Physical"
         },
         "eggbomb":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "HIT",
             "bp": 100,
@@ -299653,20 +300196,23 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "lick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 30,
             "eff": "PARALYZE",
             "type": "Ghost",
             "acc": 100,
             "pp": 30,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "smog":
         {
@@ -299676,7 +300222,8 @@ backup_data = {
             "eff": "POISON",
             "type": "Poison",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "sludge":
         {
@@ -299686,7 +300233,8 @@ backup_data = {
             "bp": 65,
             "type": "Poison",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "boneclub":
         {
@@ -299696,7 +300244,8 @@ backup_data = {
             "bp": 65,
             "type": "Ground",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Physical"
         },
         "fireblast":
         {
@@ -299706,33 +300255,38 @@ backup_data = {
             "eff": "BURN",
             "type": "Fire",
             "acc": 85,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "waterfall":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 80,
             "type": "Water",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "clamp":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "acc": 100,
             "pp": 15,
             "eff": "TRAP",
             "bp": 35,
             "type": "Water",
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "swift":
         {
@@ -299743,20 +300297,23 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 20,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "skullbash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 130,
             "pp": 10,
             "eff": "SKULL",
             "type": "Normal",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "spikecannon":
         {
@@ -299771,20 +300328,23 @@ backup_data = {
             "bp": 20,
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "constrict":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPEED",
             "bp": 10,
             "type": "Normal",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "amnesia":
         {
@@ -299794,7 +300354,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "kinesis":
         {
@@ -299804,7 +300365,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 80,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "softboiled":
         {
@@ -299817,20 +300379,23 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "highjumpkick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 130,
             "pp": 10,
             "eff": "RECOIL",
             "type": "Fighting",
             "acc": 95,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "glare":
         {
@@ -299840,7 +300405,8 @@ backup_data = {
             "eff": "PARALYZE",
             "bp": 0,
             "type": "Normal",
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "dreameater":
         {
@@ -299853,7 +300419,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 100,
             "pp": 15,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "poisongas":
         {
@@ -299864,14 +300431,16 @@ backup_data = {
             "eff": "POISON",
             "bp": 0,
             "type": "Poison",
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "barrage":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "MULTI",
             "multihit":
@@ -299884,14 +300453,16 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "leechlife":
         {
             "flags":
             {
                 "makesContact": true,
-                "isHealing": true
+                "isHealing": true,
+                "contact": true
             },
             "bp": 80,
             "pp": 10,
@@ -299904,7 +300475,8 @@ backup_data = {
                 100
             ],
             "makesContact": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Physical"
         },
         "lovelykiss":
         {
@@ -299914,7 +300486,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 95,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "skyattack":
         {
@@ -299924,7 +300497,9 @@ backup_data = {
             "bp": 140,
             "type": "Flying",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical",
+            "critRatio": 2
         },
         "transform":
         {
@@ -299934,7 +300509,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "bubble":
         {
@@ -299945,14 +300521,17 @@ backup_data = {
             "type": "Water",
             "acc": 100,
             "pp": 30,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "dizzypunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "CONFUSE",
             "bp": 70,
@@ -299960,7 +300539,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "spore":
         {
@@ -299973,7 +300553,8 @@ backup_data = {
             "type": "Grass",
             "acc": 100,
             "pp": 15,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "flash":
         {
@@ -299983,7 +300564,8 @@ backup_data = {
             "eff": "ACCURACY",
             "bp": 0,
             "type": "Normal",
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "psywave":
         {
@@ -299993,7 +300575,8 @@ backup_data = {
             "eff": "PSYWAVE",
             "bp": 1,
             "type": "Psychic",
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "splash":
         {
@@ -300003,7 +300586,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "acidarmor":
         {
@@ -300013,20 +300597,24 @@ backup_data = {
             "eff": "DEFENSE",
             "bp": 0,
             "type": "Poison",
-            "acc": 0
+            "acc": 0,
+            "category": "Status"
         },
         "crabhammer":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 100,
             "acc": 100,
             "eff": "HIT",
             "type": "Water",
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "explosion":
         {
@@ -300037,13 +300625,15 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Physical"
         },
         "furyswipes":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MULTI",
             "multihit":
@@ -300055,7 +300645,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "bonemerang":
         {
@@ -300070,7 +300661,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "rest":
         {
@@ -300083,7 +300675,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "rockslide":
         {
@@ -300094,14 +300687,17 @@ backup_data = {
             "type": "Rock",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "hyperfang":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "FLINCH",
             "bp": 80,
@@ -300109,7 +300705,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "sharpen":
         {
@@ -300119,7 +300716,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "conversion":
         {
@@ -300129,7 +300727,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "triattack":
         {
@@ -300139,27 +300738,32 @@ backup_data = {
             "bp": 80,
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "superfang":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SUPER",
             "bp": 1,
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "slash":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 70,
@@ -300167,7 +300771,9 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "substitute":
         {
@@ -300177,20 +300783,23 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "struggle":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "acc": 0,
             "eff": "RECOIL",
             "bp": 50,
             "type": "Normal",
             "pp": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sketch":
         {
@@ -300200,13 +300809,15 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Status"
         },
         "triplekick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "TRIPLE",
             "bp": 20,
@@ -300218,20 +300829,23 @@ backup_data = {
             [
                 3,
                 3
-            ]
+            ],
+            "category": "Physical"
         },
         "thief":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 60,
             "pp": 25,
             "eff": "HIT",
             "type": "Dark",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "spiderweb":
         {
@@ -300241,7 +300855,8 @@ backup_data = {
             "bp": 0,
             "type": "Bug",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "mindreader":
         {
@@ -300251,7 +300866,8 @@ backup_data = {
             "eff": "LOCK",
             "bp": 0,
             "type": "Normal",
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "nightmare":
         {
@@ -300261,33 +300877,38 @@ backup_data = {
             "eff": "NIGHTMARE",
             "bp": 0,
             "type": "Ghost",
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "flamewheel":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BURN",
             "bp": 60,
             "type": "Fire",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "snore":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "bp": 50,
             "eff": "SNORE",
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "curse":
         {
@@ -300297,20 +300918,23 @@ backup_data = {
             "eff": "CURSE",
             "bp": 0,
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "flail":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLAIL",
             "bp": 1,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "conversion2":
         {
@@ -300320,20 +300944,24 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "aeroblast":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "HIT",
             "bp": 95,
             "type": "Flying",
             "acc": 100,
             "pp": 5,
-            "isWind": true
+            "isWind": true,
+            "category": "Special",
+            "critRatio": 2
         },
         "cottonspore":
         {
@@ -300347,20 +300975,23 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "pp": 40,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "reversal":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLAIL",
             "bp": 1,
             "type": "Fighting",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "spite":
         {
@@ -300370,7 +301001,8 @@ backup_data = {
             "bp": 0,
             "type": "Ghost",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "powdersnow":
         {
@@ -300381,7 +301013,8 @@ backup_data = {
             "type": "Ice",
             "acc": 100,
             "pp": 25,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "protect":
         {
@@ -300395,14 +301028,17 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "machpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -300411,7 +301047,8 @@ backup_data = {
             "pp": 30,
             "priority": 1,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "scaryface":
         {
@@ -300421,20 +301058,23 @@ backup_data = {
             "eff": "SPEED",
             "bp": 0,
             "type": "Normal",
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "feintattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
             "type": "Dark",
             "acc": 0,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sweetkiss":
         {
@@ -300444,7 +301084,8 @@ backup_data = {
             "eff": "CONFUSE",
             "bp": 0,
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "bellydrum":
         {
@@ -300454,14 +301095,16 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "sludgebomb":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "POISON",
             "bp": 90,
@@ -300469,7 +301112,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "mudslap":
         {
@@ -300479,14 +301123,16 @@ backup_data = {
             "bp": 20,
             "type": "Ground",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "octazooka":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "ACCURACY",
             "bp": 80,
@@ -300494,7 +301140,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "spikes":
         {
@@ -300504,14 +301151,16 @@ backup_data = {
             "bp": 0,
             "type": "Ground",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "zapcannon":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "bp": 120,
             "eff": "PARALYZE",
@@ -300519,7 +301168,8 @@ backup_data = {
             "acc": 60,
             "pp": 5,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "foresight":
         {
@@ -300529,7 +301179,8 @@ backup_data = {
             "eff": "FORESIGHT",
             "bp": 0,
             "type": "Normal",
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "destinybond":
         {
@@ -300539,26 +301190,30 @@ backup_data = {
             "bp": 0,
             "type": "Ghost",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "perishsong":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "PERISH",
             "bp": 0,
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "icywind":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "SPEED",
             "bp": 55,
@@ -300566,7 +301221,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "detect":
         {
@@ -300580,7 +301236,8 @@ backup_data = {
             "type": "Fighting",
             "acc": 0,
             "pp": 5,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "bonerush":
         {
@@ -300595,7 +301252,8 @@ backup_data = {
             ],
             "bp": 25,
             "type": "Ground",
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "lockon":
         {
@@ -300605,33 +301263,38 @@ backup_data = {
             "eff": "LOCK",
             "bp": 0,
             "type": "Normal",
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "outrage":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 120,
             "pp": 10,
             "eff": "RAMPAGE",
             "type": "Dragon",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sandstorm":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "SANDSTORM",
             "bp": 0,
             "type": "Rock",
             "acc": 0,
             "pp": 10,
-            "isWind": true
+            "isWind": true,
+            "category": "Status"
         },
         "gigadrain":
         {
@@ -300649,7 +301312,8 @@ backup_data = {
                 50,
                 100
             ],
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "endure":
         {
@@ -300663,7 +301327,8 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 10,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "charm":
         {
@@ -300673,33 +301338,38 @@ backup_data = {
             "eff": "ATTACK",
             "bp": 0,
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "rollout":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ROLLOUT",
             "bp": 30,
             "type": "Rock",
             "acc": 95,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "falseswipe":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FALSE",
             "bp": 40,
             "type": "Normal",
             "acc": 100,
             "pp": 40,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "swagger":
         {
@@ -300709,7 +301379,8 @@ backup_data = {
             "eff": "SWAGGER",
             "bp": 0,
             "type": "Normal",
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "milkdrink":
         {
@@ -300722,48 +301393,56 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "spark":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PARALYZE",
             "bp": 65,
             "type": "Electric",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "furycutter":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "bp": 40,
             "eff": "FURY",
             "type": "Bug",
-            "acc": 100,
+            "acc": 95,
             "pp": 20,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "steelwing":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 70,
             "type": "Steel",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "meanlook":
         {
@@ -300773,7 +301452,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "attract":
         {
@@ -300783,7 +301463,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "sleeptalk":
         {
@@ -300793,30 +301474,38 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "healbell":
         {
             "flags":
-            {},
+            {
+                "isSound": true,
+                "sound": true
+            },
             "eff": "HEAL",
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status",
+            "isSound": true
         },
         "return":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 102,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "present":
         {
@@ -300825,21 +301514,24 @@ backup_data = {
             "eff": "PRESENT",
             "bp": 1,
             "type": "Normal",
-            "acc": 100,
-            "pp": 15
+            "acc": 90,
+            "pp": 15,
+            "category": "Physical"
         },
         "frustration":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 102,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "safeguard":
         {
@@ -300849,7 +301541,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 25
+            "pp": 25,
+            "category": "Status"
         },
         "painsplit":
         {
@@ -300859,7 +301552,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "sacredfire":
         {
@@ -300869,7 +301563,8 @@ backup_data = {
             "bp": 100,
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "magnitude":
         {
@@ -300880,14 +301575,17 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 30,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Physical"
         },
         "dynamicpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "CONFUSE",
             "bp": 100,
@@ -300895,20 +301593,23 @@ backup_data = {
             "acc": 60,
             "pp": 5,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "megahorn":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 120,
             "type": "Bug",
-            "acc": 85,
+            "acc": 90,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "dragonbreath":
         {
@@ -300918,7 +301619,8 @@ backup_data = {
             "bp": 60,
             "type": "Dragon",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "batonpass":
         {
@@ -300928,7 +301630,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "encore":
         {
@@ -300938,33 +301641,38 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 1
+            "pp": 1,
+            "category": "Status"
         },
         "pursuit":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PURSUIT",
             "bp": 40,
             "type": "Dark",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "rapidspin":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 50,
             "eff": "RAPID",
             "type": "Normal",
             "acc": 100,
             "pp": 40,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sweetscent":
         {
@@ -300975,47 +301683,54 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 20,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "irontail":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 100,
             "type": "Steel",
             "acc": 95,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "metalclaw":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ATTACK",
             "bp": 50,
             "type": "Steel",
             "acc": 100,
             "pp": 35,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "vitalthrow":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "VITAL",
             "bp": 70,
             "type": "Fighting",
             "acc": 0,
             "pp": 10,
-            "priority": 1,
-            "makesContact": true
+            "priority": -1,
+            "makesContact": true,
+            "category": "Physical"
         },
         "morningsun":
         {
@@ -301028,7 +301743,8 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "synthesis":
         {
@@ -301041,7 +301757,8 @@ backup_data = {
             "type": "Grass",
             "acc": 0,
             "pp": 5,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "moonlight":
         {
@@ -301054,7 +301771,8 @@ backup_data = {
             "bp": 0,
             "acc": 0,
             "pp": 5,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "hiddenpower":
         {
@@ -301064,26 +301782,31 @@ backup_data = {
             "eff": "HIDDEN",
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "crosschop":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 100,
             "type": "Fighting",
             "acc": 95,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "twister":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "FLINCH",
             "bp": 40,
@@ -301091,7 +301814,8 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "raindance":
         {
@@ -301101,7 +301825,8 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "sunnyday":
         {
@@ -301111,14 +301836,17 @@ backup_data = {
             "bp": 0,
             "type": "Fire",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "crunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "DEFENSE",
             "bp": 80,
@@ -301126,7 +301854,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "mirrorcoat":
         {
@@ -301137,7 +301866,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 100,
             "pp": 20,
-            "priority": 5
+            "priority": -5,
+            "category": "Special"
         },
         "psychup":
         {
@@ -301147,13 +301877,15 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "extremespeed":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "priority": 2,
             "eff": "HIT",
@@ -301161,7 +301893,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "ancientpower":
         {
@@ -301171,14 +301904,16 @@ backup_data = {
             "bp": 60,
             "type": "Rock",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "shadowball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "SPECIAL",
             "bp": 80,
@@ -301186,7 +301921,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "futuresight":
         {
@@ -301196,20 +301932,23 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "eff": "FUTURE",
-            "type": "Psychic"
+            "type": "Psychic",
+            "category": "Special"
         },
         "rocksmash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 40,
             "eff": "DEFENSE",
             "type": "Fighting",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "whirlpool":
         {
@@ -301219,7 +301958,8 @@ backup_data = {
             "acc": 100,
             "eff": "TRAP",
             "type": "Water",
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "beatup":
         {
@@ -301229,13 +301969,15 @@ backup_data = {
             "eff": "BEAT",
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "fakeout":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "priority": 3,
             "eff": "FAKE",
@@ -301243,20 +301985,23 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "uproar":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "bp": 90,
             "eff": "UPROAR",
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "stockpile":
         {
@@ -301266,7 +302011,8 @@ backup_data = {
             "eff": "STOCKPILE",
             "bp": 0,
             "type": "Normal",
-            "acc": 0
+            "acc": 0,
+            "category": "Status"
         },
         "spitup":
         {
@@ -301276,7 +302022,8 @@ backup_data = {
             "eff": "SPIT",
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "swallow":
         {
@@ -301289,13 +302036,15 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 10,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "heatwave":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 95,
             "eff": "BURN",
@@ -301303,7 +302052,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "hail":
         {
@@ -301313,7 +302063,8 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "torment":
         {
@@ -301323,7 +302074,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "flatter":
         {
@@ -301333,7 +302085,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "willowisp":
         {
@@ -301343,7 +302096,8 @@ backup_data = {
             "eff": "WILL",
             "bp": 0,
             "type": "Fire",
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "memento":
         {
@@ -301353,49 +302107,57 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "facade":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FACADE",
             "bp": 70,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "focuspunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "FOCUS",
             "bp": 150,
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "priority": 3,
+            "priority": -3,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "smellingsalts":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 70,
             "eff": "SMELLINGSALT",
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "followme":
         {
@@ -301406,7 +302168,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "naturepower":
         {
@@ -301416,7 +302179,8 @@ backup_data = {
             "bp": 1,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "charge":
         {
@@ -301426,7 +302190,8 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "taunt":
         {
@@ -301436,7 +302201,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "helpinghand":
         {
@@ -301447,7 +302213,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "priority": 5
+            "priority": 5,
+            "category": "Status"
         },
         "trick":
         {
@@ -301457,7 +302224,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "roleplay":
         {
@@ -301467,7 +302235,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "wish":
         {
@@ -301480,7 +302249,8 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "assist":
         {
@@ -301490,7 +302260,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "ingrain":
         {
@@ -301500,20 +302271,23 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "superpower":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SUPERPOWER",
             "bp": 120,
             "type": "Fighting",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "magiccoat":
         {
@@ -301524,7 +302298,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 100,
             "pp": 15,
-            "priority": 4
+            "priority": 4,
+            "category": "Status"
         },
         "recycle":
         {
@@ -301534,34 +302309,39 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 1
+            "pp": 1,
+            "category": "Status"
         },
         "revenge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "REVENGE",
             "bp": 60,
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "priority": 4,
-            "makesContact": true
+            "priority": -4,
+            "makesContact": true,
+            "category": "Physical"
         },
         "brickbreak":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BRICK",
             "bp": 75,
             "type": "Fighting",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "yawn":
         {
@@ -301571,33 +302351,38 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "knockoff":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 65,
             "eff": "KNOCK",
             "type": "Dark",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "endeavor":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ENDEAVOR",
             "bp": 1,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "eruption":
         {
@@ -301608,7 +302393,8 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "skillswap":
         {
@@ -301618,7 +302404,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "imprison":
         {
@@ -301628,7 +302415,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "refresh":
         {
@@ -301638,7 +302426,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "grudge":
         {
@@ -301648,7 +302437,8 @@ backup_data = {
             "bp": 0,
             "type": "Ghost",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "snatch":
         {
@@ -301659,7 +302449,8 @@ backup_data = {
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "priority": 4
+            "priority": 4,
+            "category": "Status"
         },
         "secretpower":
         {
@@ -301669,26 +302460,30 @@ backup_data = {
             "bp": 70,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Physical"
         },
         "dive":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 80,
             "eff": "SEMI",
             "type": "Water",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "armthrust":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MULTI",
             "multihit":
@@ -301700,7 +302495,8 @@ backup_data = {
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "camouflage":
         {
@@ -301710,7 +302506,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "tailglow":
         {
@@ -301720,7 +302517,8 @@ backup_data = {
             "bp": 0,
             "type": "Bug",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "lusterpurge":
         {
@@ -301730,14 +302528,16 @@ backup_data = {
             "bp": 95,
             "type": "Psychic",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "mistball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "SPECIAL",
             "bp": 95,
@@ -301745,7 +302545,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "featherdance":
         {
@@ -301758,7 +302559,8 @@ backup_data = {
             "type": "Flying",
             "acc": 100,
             "pp": 15,
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "teeterdance":
         {
@@ -301772,20 +302574,24 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "target": "allAdjacent",
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "blazekick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BURN",
             "bp": 85,
             "type": "Fire",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "mudsport":
         {
@@ -301795,7 +302601,8 @@ backup_data = {
             "bp": 0,
             "type": "Ground",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "iceball":
         {
@@ -301803,7 +302610,9 @@ backup_data = {
             {
                 "makesContact": true,
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "contact": true,
+                "bullet": true
             },
             "eff": "ROLLOUT",
             "bp": 30,
@@ -301812,20 +302621,23 @@ backup_data = {
             "pp": 20,
             "makesContact": true,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "needlearm":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 60,
             "type": "Grass",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "slackoff":
         {
@@ -301838,13 +302650,15 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "hypervoice":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "HIT",
             "bp": 90,
@@ -301852,14 +302666,17 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "poisonfang":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "POISON",
             "bp": 65,
@@ -301867,20 +302684,23 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "crushclaw":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 75,
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "blastburn":
         {
@@ -301890,7 +302710,8 @@ backup_data = {
             "bp": 150,
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "hydrocannon":
         {
@@ -301900,14 +302721,17 @@ backup_data = {
             "bp": 150,
             "type": "Water",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "meteormash":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "bp": 90,
             "acc": 100,
@@ -301915,27 +302739,31 @@ backup_data = {
             "type": "Steel",
             "pp": 10,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "astonish":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 30,
             "type": "Ghost",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "weatherball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "WEATHER",
             "bp": 50,
@@ -301943,7 +302771,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "aromatherapy":
         {
@@ -301953,7 +302782,8 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "faketears":
         {
@@ -301963,14 +302793,17 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "aircutter":
         {
             "flags":
             {
                 "isWind": true,
-                "isSword": true
+                "isSword": true,
+                "slicing": true,
+                "wind": true
             },
             "bp": 60,
             "eff": "HIT",
@@ -301979,7 +302812,9 @@ backup_data = {
             "pp": 25,
             "target": "allAdjacentFoes",
             "isWind": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Special",
+            "critRatio": 2
         },
         "overheat":
         {
@@ -301989,7 +302824,8 @@ backup_data = {
             "eff": "OVERHEAT",
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "odorsleuth":
         {
@@ -301999,7 +302835,8 @@ backup_data = {
             "eff": "FORESIGHT",
             "bp": 0,
             "type": "Normal",
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "rocktomb":
         {
@@ -302009,43 +302846,53 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "eff": "SPEED",
-            "type": "Rock"
+            "type": "Rock",
+            "category": "Physical"
         },
         "silverwind":
         {
             "flags":
-            {},
+            {
+                "isWind": true,
+                "wind": true
+            },
             "eff": "ALL",
             "bp": 60,
             "type": "Bug",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special",
+            "isWind": true
         },
         "metalsound":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SPECIAL",
             "bp": 0,
             "type": "Steel",
             "acc": 100,
             "pp": 40,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "grasswhistle":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SLEEP",
             "bp": 0,
             "type": "Grass",
             "acc": 70,
             "pp": 15,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "tickle":
         {
@@ -302055,7 +302902,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "cosmicpower":
         {
@@ -302065,7 +302913,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "waterspout":
         {
@@ -302076,7 +302925,8 @@ backup_data = {
             "type": "Water",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "signalbeam":
         {
@@ -302086,14 +302936,17 @@ backup_data = {
             "bp": 75,
             "type": "Bug",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "shadowpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HIT",
             "bp": 60,
@@ -302101,7 +302954,8 @@ backup_data = {
             "acc": 0,
             "pp": 20,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "extrasensory":
         {
@@ -302111,14 +302965,17 @@ backup_data = {
             "eff": "FLINCH",
             "bp": 80,
             "type": "Psychic",
-            "acc": 100
+            "acc": 100,
+            "category": "Special"
         },
         "skyuppercut":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "SKY",
             "bp": 85,
@@ -302126,7 +302983,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "sandtomb":
         {
@@ -302136,7 +302994,8 @@ backup_data = {
             "acc": 100,
             "eff": "TRAP",
             "type": "Ground",
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "sheercold":
         {
@@ -302146,7 +303005,8 @@ backup_data = {
             "bp": 1,
             "type": "Ice",
             "acc": 30,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "muddywater":
         {
@@ -302157,14 +303017,16 @@ backup_data = {
             "type": "Water",
             "acc": 95,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "bulletseed":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "bp": 25,
             "eff": "MULTI",
@@ -302177,14 +303039,17 @@ backup_data = {
             "acc": 100,
             "pp": 30,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "aerialace":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 60,
@@ -302192,7 +303057,8 @@ backup_data = {
             "acc": 0,
             "pp": 20,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "iciclespear":
         {
@@ -302207,7 +303073,8 @@ backup_data = {
             ],
             "type": "Ice",
             "acc": 100,
-            "pp": 30
+            "pp": 30,
+            "category": "Physical"
         },
         "irondefense":
         {
@@ -302217,7 +303084,8 @@ backup_data = {
             "bp": 0,
             "type": "Steel",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "block":
         {
@@ -302227,33 +303095,38 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "howl":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ATTACK",
             "bp": 0,
             "type": "Normal",
             "acc": 0,
             "pp": 40,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "dragonclaw":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Dragon",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "frenzyplant":
         {
@@ -302263,7 +303136,8 @@ backup_data = {
             "bp": 150,
             "type": "Grass",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "bulkup":
         {
@@ -302273,20 +303147,23 @@ backup_data = {
             "bp": 0,
             "type": "Fighting",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "bounce":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SEMI",
             "bp": 85,
             "type": "Flying",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "mudshot":
         {
@@ -302296,46 +303173,54 @@ backup_data = {
             "bp": 55,
             "type": "Ground",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "poisontail":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "POISON",
             "bp": 50,
             "type": "Poison",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "covet":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 60,
             "pp": 25,
             "eff": "HIT",
             "type": "Fairy",
             "acc": 100,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "volttackle":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 120,
             "type": "Electric",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "magicalleaf":
         {
@@ -302345,7 +303230,8 @@ backup_data = {
             "bp": 60,
             "type": "Grass",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "watersport":
         {
@@ -302355,7 +303241,8 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "calmmind":
         {
@@ -302365,14 +303252,17 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "leafblade":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "bp": 90,
             "eff": "HIT",
@@ -302380,7 +303270,9 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "dragondance":
         {
@@ -302393,13 +303285,15 @@ backup_data = {
             "type": "Dragon",
             "acc": 0,
             "pp": 20,
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "rockblast":
         {
             "flags":
             {
-                "isBullet": true
+                "isBullet": true,
+                "bullet": true
             },
             "acc": 100,
             "eff": "MULTI",
@@ -302411,7 +303305,8 @@ backup_data = {
             "bp": 25,
             "type": "Rock",
             "pp": 10,
-            "isBullet": true
+            "isBullet": true,
+            "category": "Physical"
         },
         "shockwave":
         {
@@ -302421,20 +303316,23 @@ backup_data = {
             "bp": 60,
             "type": "Electric",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "waterpulse":
         {
             "flags":
             {
-                "isPulse": true
+                "isPulse": true,
+                "pulse": true
             },
             "eff": "CONFUSE",
             "bp": 60,
             "type": "Water",
             "acc": 100,
             "pp": 20,
-            "isPulse": true
+            "isPulse": true,
+            "category": "Special"
         },
         "doomdesire":
         {
@@ -302444,7 +303342,8 @@ backup_data = {
             "acc": 100,
             "eff": "FUTURE",
             "type": "Steel",
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "psychoboost":
         {
@@ -302454,7 +303353,8 @@ backup_data = {
             "bp": 130,
             "type": "Psychic",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "roost":
         {
@@ -302467,7 +303367,8 @@ backup_data = {
             "bp": 0,
             "type": "Flying",
             "acc": 0,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "gravity":
         {
@@ -302477,7 +303378,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "miracleeye":
         {
@@ -302487,27 +303389,32 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "wakeupslap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 70,
             "eff": "WAKE",
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "hammerarm":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HAMMER",
             "bp": 100,
@@ -302515,7 +303422,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "gyroball":
         {
@@ -302523,7 +303431,9 @@ backup_data = {
             {
                 "makesContact": true,
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "contact": true,
+                "bullet": true
             },
             "eff": "GYRO",
             "bp": 1,
@@ -302532,7 +303442,8 @@ backup_data = {
             "pp": 5,
             "makesContact": true,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "healingwish":
         {
@@ -302545,7 +303456,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 0,
             "pp": 10,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "brine":
         {
@@ -302555,7 +303467,8 @@ backup_data = {
             "bp": 65,
             "type": "Water",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "naturalgift":
         {
@@ -302565,7 +303478,8 @@ backup_data = {
             "bp": 1,
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "feint":
         {
@@ -302576,33 +303490,38 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "priority": 2
+            "priority": 2,
+            "category": "Physical"
         },
         "pluck":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BUG",
             "bp": 60,
             "type": "Flying",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "tailwind":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "pp": 15,
             "eff": "TAILWIND",
             "bp": 0,
             "type": "Flying",
             "acc": 0,
-            "isWind": true
+            "isWind": true,
+            "category": "Status"
         },
         "acupressure":
         {
@@ -302612,69 +303531,79 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "metalburst":
         {
             "flags":
             {},
             "eff": "METAL",
-            "bp": 0,
+            "bp": 1,
             "type": "Steel",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "uturn":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 70,
             "type": "Bug",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "closecombat":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "CLOSE",
             "bp": 120,
             "type": "Fighting",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "payback":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PAYBACK",
             "bp": 50,
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "assurance":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 60,
             "eff": "ASSURANCE",
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "embargo":
         {
@@ -302684,7 +303613,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "fling":
         {
@@ -302694,7 +303624,8 @@ backup_data = {
             "bp": 1,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "psychoshift":
         {
@@ -302704,20 +303635,23 @@ backup_data = {
             "eff": "PSYCHO",
             "bp": 0,
             "type": "Psychic",
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "trumpcard":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "TRUMP",
-            "bp": 0,
+            "bp": 1,
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "healblock":
         {
@@ -302728,20 +303662,23 @@ backup_data = {
             "type": "Psychic",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "wringout":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "VARY",
-            "bp": 1,
+            "bp": 120,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "powertrick":
         {
@@ -302751,7 +303688,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "gastroacid":
         {
@@ -302761,7 +303699,8 @@ backup_data = {
             "bp": 0,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "luckychant":
         {
@@ -302771,7 +303710,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "mefirst":
         {
@@ -302781,7 +303721,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "copycat":
         {
@@ -302791,7 +303732,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "powerswap":
         {
@@ -302801,7 +303743,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "guardswap":
         {
@@ -302811,33 +303754,38 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "punishment":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PUNISHMENT",
             "bp": 60,
             "type": "Dark",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "lastresort":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 140,
             "eff": "LAST",
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "worryseed":
         {
@@ -302847,13 +303795,15 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "suckerpunch":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 70,
             "eff": "SUCKER",
@@ -302861,7 +303811,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "priority": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "toxicspikes":
         {
@@ -302871,7 +303822,8 @@ backup_data = {
             "bp": 0,
             "type": "Poison",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "heartswap":
         {
@@ -302881,7 +303833,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "aquaring":
         {
@@ -302891,7 +303844,8 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "magnetrise":
         {
@@ -302901,33 +303855,38 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "flareblitz":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BURN",
             "bp": 120,
             "type": "Fire",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "forcepalm":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PARALYZE",
             "bp": 60,
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "aurasphere":
         {
@@ -302935,7 +303894,9 @@ backup_data = {
             {
                 "isPulse": true,
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true,
+                "pulse": true
             },
             "bp": 80,
             "eff": "HIT",
@@ -302944,7 +303905,8 @@ backup_data = {
             "pp": 20,
             "isPulse": true,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "rockpolish":
         {
@@ -302954,40 +303916,47 @@ backup_data = {
             "bp": 0,
             "type": "Rock",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "poisonjab":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "POISON",
             "bp": 80,
             "type": "Poison",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "darkpulse":
         {
             "flags":
             {
-                "isPulse": true
+                "isPulse": true,
+                "pulse": true
             },
             "eff": "FLINCH",
             "bp": 80,
             "type": "Dark",
             "acc": 100,
             "pp": 15,
-            "isPulse": true
+            "isPulse": true,
+            "category": "Special"
         },
         "nightslash":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 70,
@@ -302995,27 +303964,32 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "aquatail":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 90,
             "type": "Water",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "seedbomb":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "HIT",
             "bp": 80,
@@ -303023,27 +303997,32 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "airslash":
         {
             "flags":
             {
-                "isSword": true
+                "isSword": true,
+                "slicing": true
             },
             "pp": 15,
             "eff": "FLINCH",
             "bp": 75,
             "type": "Flying",
             "acc": 100,
-            "isSword": true
+            "isSword": true,
+            "category": "Special"
         },
         "xscissor":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 80,
@@ -303051,46 +304030,53 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "bugbuzz":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SPECIAL",
             "bp": 90,
             "type": "Bug",
             "acc": 100,
             "pp": 10,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "dragonpulse":
         {
             "flags":
             {
-                "isPulse": true
+                "isPulse": true,
+                "pulse": true
             },
             "bp": 85,
             "eff": "HIT",
             "type": "Dragon",
             "acc": 100,
             "pp": 10,
-            "isPulse": true
+            "isPulse": true,
+            "category": "Special"
         },
         "dragonrush":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 100,
             "type": "Dragon",
             "acc": 85,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "powergem":
         {
@@ -303100,7 +304086,8 @@ backup_data = {
             "eff": "HIT",
             "type": "Rock",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "drainpunch":
         {
@@ -303108,7 +304095,9 @@ backup_data = {
             {
                 "makesContact": true,
                 "isPunch": true,
-                "isHealing": true
+                "isHealing": true,
+                "contact": true,
+                "punch": true
             },
             "bp": 75,
             "pp": 10,
@@ -303122,7 +304111,8 @@ backup_data = {
             ],
             "makesContact": true,
             "isPunch": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Physical"
         },
         "vacuumwave":
         {
@@ -303133,14 +304123,16 @@ backup_data = {
             "type": "Fighting",
             "acc": 100,
             "pp": 30,
-            "priority": 1
+            "priority": 1,
+            "category": "Special"
         },
         "focusblast":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "SPECIAL",
             "bp": 120,
@@ -303148,14 +304140,16 @@ backup_data = {
             "acc": 80,
             "pp": 5,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "energyball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "bp": 90,
             "eff": "SPECIAL",
@@ -303163,20 +304157,23 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "bravebird":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 120,
             "type": "Flying",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "earthpower":
         {
@@ -303186,7 +304183,8 @@ backup_data = {
             "bp": 90,
             "type": "Ground",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "switcheroo":
         {
@@ -303196,20 +304194,23 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "gigaimpact":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECHARGE",
             "bp": 150,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "nastyplot":
         {
@@ -303219,14 +304220,17 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "bulletpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -303235,21 +304239,24 @@ backup_data = {
             "pp": 30,
             "priority": 1,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "avalanche":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "REVENGE",
             "bp": 60,
             "type": "Ice",
             "acc": 100,
             "pp": 10,
-            "priority": 4,
-            "makesContact": true
+            "priority": -4,
+            "makesContact": true,
+            "category": "Physical"
         },
         "iceshard":
         {
@@ -303260,14 +304267,17 @@ backup_data = {
             "type": "Ice",
             "acc": 100,
             "pp": 30,
-            "priority": 1
+            "priority": 1,
+            "category": "Physical"
         },
         "shadowclaw":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 70,
@@ -303275,14 +304285,18 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "thunderfang":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "FLINCH",
             "bp": 65,
@@ -303290,14 +304304,17 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "icefang":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "FLINCH",
             "bp": 65,
@@ -303305,14 +304322,17 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "firefang":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "FLINCH",
             "bp": 65,
@@ -303320,13 +304340,15 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "shadowsneak":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -303334,14 +304356,16 @@ backup_data = {
             "acc": 100,
             "pp": 30,
             "priority": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "mudbomb":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "ACCURACY",
             "bp": 65,
@@ -303349,33 +304373,39 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "psychocut":
         {
             "flags":
             {
-                "isSword": true
+                "isSword": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 70,
             "type": "Psychic",
             "acc": 100,
             "pp": 20,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "zenheadbutt":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 80,
             "type": "Psychic",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "mirrorshot":
         {
@@ -303385,7 +304415,8 @@ backup_data = {
             "bp": 65,
             "type": "Steel",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "flashcannon":
         {
@@ -303395,20 +304426,23 @@ backup_data = {
             "bp": 80,
             "type": "Steel",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "rockclimb":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "CONFUSE",
             "bp": 80,
             "type": "Rock",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "defog":
         {
@@ -303418,7 +304452,8 @@ backup_data = {
             "bp": 0,
             "type": "Flying",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "trickroom":
         {
@@ -303429,7 +304464,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 0,
             "pp": 5,
-            "priority": 7
+            "priority": -7,
+            "category": "Status"
         },
         "dracometeor":
         {
@@ -303439,7 +304475,8 @@ backup_data = {
             "eff": "OVERHEAT",
             "type": "Dragon",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "discharge":
         {
@@ -303450,7 +304487,8 @@ backup_data = {
             "type": "Electric",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "lavaplume":
         {
@@ -303461,7 +304499,8 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "leafstorm":
         {
@@ -303471,27 +304510,31 @@ backup_data = {
             "eff": "OVERHEAT",
             "type": "Grass",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "powerwhip":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 120,
             "type": "Grass",
-            "acc": 85,
+            "acc": 90,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "rockwrecker":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "RECHARGE",
             "bp": 150,
@@ -303499,14 +304542,17 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "crosspoison":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "POISON",
             "bp": 70,
@@ -303514,7 +304560,9 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "gunkshot":
         {
@@ -303524,30 +304572,38 @@ backup_data = {
             "eff": "POISON",
             "bp": 120,
             "type": "Poison",
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "ironhead":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 80,
             "type": "Steel",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "magnetbomb":
         {
             "flags":
-            {},
+            {
+                "isBullet": true,
+                "bullet": true
+            },
             "eff": "HIT",
             "bp": 60,
             "type": "Steel",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Physical",
+            "isBullet": true
         },
         "stoneedge":
         {
@@ -303557,7 +304613,9 @@ backup_data = {
             "bp": 100,
             "type": "Rock",
             "acc": 85,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical",
+            "critRatio": 2
         },
         "captivate":
         {
@@ -303568,7 +304626,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "stealthrock":
         {
@@ -303578,33 +304637,38 @@ backup_data = {
             "bp": 0,
             "type": "Rock",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "grassknot":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "LOW",
             "bp": 1,
             "type": "Grass",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "chatter":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "bp": 65,
             "eff": "CONFUSE",
             "type": "Flying",
             "acc": 100,
             "pp": 20,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "judgment":
         {
@@ -303614,20 +304678,23 @@ backup_data = {
             "bp": 100,
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "bugbite":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BUG",
             "bp": 60,
             "type": "Bug",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "chargebeam":
         {
@@ -303637,26 +304704,30 @@ backup_data = {
             "bp": 50,
             "type": "Electric",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "woodhammer":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 120,
             "type": "Grass",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "aquajet":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -303664,7 +304735,8 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "priority": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "attackorder":
         {
@@ -303674,21 +304746,21 @@ backup_data = {
             "bp": 80,
             "type": "Bug",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical",
+            "critRatio": 2
         },
         "defendorder":
         {
             "flags":
-            {
-                "isProtection": true
-            },
+            {},
             "eff": "COSMIC",
             "bp": 0,
             "type": "Bug",
             "acc": 0,
             "pp": 10,
-            "priority": 4,
-            "isProtection": true
+            "priority": 0,
+            "category": "Status"
         },
         "healorder":
         {
@@ -303701,26 +304773,30 @@ backup_data = {
             "type": "Bug",
             "acc": 0,
             "pp": 10,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "headsmash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 150,
             "type": "Rock",
             "acc": 85,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "doublehit":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 35,
@@ -303732,7 +304808,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "roaroftime":
         {
@@ -303742,7 +304819,8 @@ backup_data = {
             "bp": 150,
             "type": "Dragon",
             "acc": 90,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "spacialrend":
         {
@@ -303752,7 +304830,9 @@ backup_data = {
             "bp": 100,
             "type": "Dragon",
             "acc": 95,
-            "pp": 5
+            "pp": 5,
+            "category": "Special",
+            "critRatio": 2
         },
         "lunardance":
         {
@@ -303767,20 +304847,23 @@ backup_data = {
             "acc": 0,
             "pp": 10,
             "isDance": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "crushgrip":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "VARY",
-            "bp": 1,
+            "bp": 120,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "magmastorm":
         {
@@ -303790,7 +304873,8 @@ backup_data = {
             "acc": 100,
             "eff": "TRAP",
             "type": "Fire",
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "darkvoid":
         {
@@ -303801,7 +304885,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "seedflare":
         {
@@ -303811,30 +304896,38 @@ backup_data = {
             "bp": 120,
             "type": "Grass",
             "acc": 95,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "ominouswind":
         {
             "flags":
-            {},
+            {
+                "isWind": true,
+                "wind": true
+            },
             "eff": "ALL",
             "bp": 60,
             "type": "Ghost",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special",
+            "isWind": true
         },
         "shadowforce":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SEMI",
             "bp": 120,
             "type": "Ghost",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "honeclaws":
         {
@@ -303844,7 +304937,8 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "wideguard":
         {
@@ -303858,7 +304952,8 @@ backup_data = {
             "acc": 0,
             "pp": 5,
             "priority": 3,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "guardsplit":
         {
@@ -303868,7 +304963,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "powersplit":
         {
@@ -303878,7 +304974,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "wonderroom":
         {
@@ -303888,7 +304985,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "psyshock":
         {
@@ -303898,7 +304996,8 @@ backup_data = {
             "bp": 80,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "venoshock":
         {
@@ -303908,7 +305007,8 @@ backup_data = {
             "bp": 65,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "autotomize":
         {
@@ -303918,7 +305018,8 @@ backup_data = {
             "bp": 0,
             "type": "Steel",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "ragepowder":
         {
@@ -303932,7 +305033,8 @@ backup_data = {
             "type": "Bug",
             "acc": 0,
             "pp": 5,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "telekinesis":
         {
@@ -303942,7 +305044,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "magicroom":
         {
@@ -303952,7 +305055,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "smackdown":
         {
@@ -303962,20 +305066,24 @@ backup_data = {
             "bp": 50,
             "type": "Rock",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "stormthrow":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 60,
             "eff": "ALWAYS",
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "willCrit": true
         },
         "flameburst":
         {
@@ -303985,7 +305093,8 @@ backup_data = {
             "bp": 70,
             "type": "Fire",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "sludgewave":
         {
@@ -303996,7 +305105,8 @@ backup_data = {
             "type": "Poison",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "quiverdance":
         {
@@ -304009,20 +305119,23 @@ backup_data = {
             "type": "Bug",
             "acc": 0,
             "pp": 20,
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "heavyslam":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HEAT",
             "bp": 1,
             "type": "Steel",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "synchronoise":
         {
@@ -304033,14 +305146,16 @@ backup_data = {
             "eff": "SYNCHRONOISE",
             "type": "Psychic",
             "acc": 100,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "electroball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "ELECTRO",
             "bp": 1,
@@ -304048,7 +305163,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "soak":
         {
@@ -304058,20 +305174,23 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "flamecharge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPEED",
             "bp": 50,
             "type": "Fire",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "coil":
         {
@@ -304081,27 +305200,31 @@ backup_data = {
             "bp": 0,
             "type": "Poison",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "lowsweep":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 65,
             "eff": "SPEED",
             "type": "Fighting",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "acidspray":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "SPECIAL",
             "bp": 40,
@@ -304109,20 +305232,23 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "foulplay":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FOUL",
             "bp": 95,
             "type": "Dark",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "simplebeam":
         {
@@ -304132,7 +305258,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "entrainment":
         {
@@ -304142,7 +305269,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "afteryou":
         {
@@ -304152,46 +305280,53 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "round":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ROUND",
             "bp": 60,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "echoedvoice":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ECHOED",
             "bp": 40,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "chipaway":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 70,
             "type": "Normal",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "clearsmog":
         {
@@ -304201,7 +305336,8 @@ backup_data = {
             "bp": 50,
             "type": "Poison",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "storedpower":
         {
@@ -304211,7 +305347,8 @@ backup_data = {
             "bp": 20,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "quickguard":
         {
@@ -304225,7 +305362,8 @@ backup_data = {
             "acc": 0,
             "pp": 5,
             "priority": 3,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "allyswitch":
         {
@@ -304236,7 +305374,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "scald":
         {
@@ -304246,7 +305385,8 @@ backup_data = {
             "bp": 80,
             "type": "Water",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "shellsmash":
         {
@@ -304256,14 +305396,16 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "healpulse":
         {
             "flags":
             {
                 "isPulse": true,
-                "isHealing": true
+                "isHealing": true,
+                "pulse": true
             },
             "eff": "HEAL",
             "bp": 0,
@@ -304271,7 +305413,8 @@ backup_data = {
             "acc": 0,
             "pp": 10,
             "isPulse": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "hex":
         {
@@ -304281,20 +305424,23 @@ backup_data = {
             "eff": "HEX",
             "type": "Ghost",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "skydrop":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SKY",
             "bp": 60,
             "type": "Flying",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "shiftgear":
         {
@@ -304304,21 +305450,24 @@ backup_data = {
             "bp": 0,
             "type": "Steel",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "circlethrow":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
             "type": "Fighting",
             "acc": 95,
             "pp": 10,
-            "priority": 6,
-            "makesContact": true
+            "priority": -6,
+            "makesContact": true,
+            "category": "Physical"
         },
         "incinerate":
         {
@@ -304329,7 +305478,8 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "quash":
         {
@@ -304339,20 +305489,23 @@ backup_data = {
             "bp": 0,
             "type": "Dark",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "acrobatics":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ACROBATICS",
             "bp": 55,
             "type": "Flying",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "reflecttype":
         {
@@ -304362,20 +305515,23 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "retaliate":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RETALIATE",
             "bp": 70,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "finalgambit":
         {
@@ -304385,7 +305541,8 @@ backup_data = {
             "bp": 1,
             "type": "Fighting",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "bestow":
         {
@@ -304395,7 +305552,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "inferno":
         {
@@ -304405,7 +305563,8 @@ backup_data = {
             "bp": 100,
             "type": "Fire",
             "acc": 60,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "waterpledge":
         {
@@ -304415,7 +305574,8 @@ backup_data = {
             "eff": "PLEDGE",
             "type": "Water",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "firepledge":
         {
@@ -304425,7 +305585,8 @@ backup_data = {
             "eff": "PLEDGE",
             "type": "Fire",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "grasspledge":
         {
@@ -304435,7 +305596,8 @@ backup_data = {
             "eff": "PLEDGE",
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "voltswitch":
         {
@@ -304445,7 +305607,8 @@ backup_data = {
             "bp": 70,
             "type": "Electric",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "strugglebug":
         {
@@ -304456,7 +305619,8 @@ backup_data = {
             "type": "Bug",
             "acc": 100,
             "pp": 20,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "bulldoze":
         {
@@ -304467,7 +305631,8 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 20,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Physical"
         },
         "frostbreath":
         {
@@ -304477,21 +305642,25 @@ backup_data = {
             "eff": "ALWAYS",
             "type": "Ice",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special",
+            "willCrit": true
         },
         "dragontail":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
             "type": "Dragon",
             "acc": 95,
             "pp": 10,
-            "priority": 6,
-            "makesContact": true
+            "priority": -6,
+            "makesContact": true,
+            "category": "Physical"
         },
         "workup":
         {
@@ -304501,7 +305670,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "electroweb":
         {
@@ -304512,39 +305682,46 @@ backup_data = {
             "type": "Electric",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "wildcharge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 90,
             "type": "Electric",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "drillrun":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "dualchop":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -304556,27 +305733,31 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "heartstamp":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 60,
             "type": "Psychic",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "hornleech":
         {
             "flags":
             {
                 "makesContact": true,
-                "isHealing": true
+                "isHealing": true,
+                "contact": true
             },
             "eff": "ABSORB",
             "bp": 75,
@@ -304589,14 +305770,17 @@ backup_data = {
                 100
             ],
             "makesContact": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Physical"
         },
         "sacredsword":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "pp": 15,
             "eff": "HIT",
@@ -304604,14 +305788,17 @@ backup_data = {
             "type": "Fighting",
             "acc": 100,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "razorshell":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "DEFENSE",
             "bp": 75,
@@ -304619,20 +305806,23 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "heatcrash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HEAT",
             "bp": 1,
             "type": "Fire",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "leaftornado":
         {
@@ -304642,20 +305832,23 @@ backup_data = {
             "bp": 65,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "steamroller":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 65,
             "type": "Bug",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "cottonguard":
         {
@@ -304665,7 +305858,8 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "nightdaze":
         {
@@ -304675,7 +305869,8 @@ backup_data = {
             "bp": 85,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "psystrike":
         {
@@ -304685,13 +305880,15 @@ backup_data = {
             "bp": 95,
             "type": "Psychic",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "tailslap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MULTI",
             "multihit":
@@ -304703,39 +305900,45 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "hurricane":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 110,
             "eff": "HURRICANE",
             "type": "Flying",
             "acc": 80,
             "pp": 10,
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "headcharge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 120,
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "geargrind":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 50,
@@ -304747,14 +305950,16 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "searingshot":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "BURN",
             "bp": 100,
@@ -304763,7 +305968,8 @@ backup_data = {
             "pp": 5,
             "target": "allAdjacent",
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "technoblast":
         {
@@ -304773,13 +305979,15 @@ backup_data = {
             "eff": "CHANGE",
             "type": "Normal",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "relicsong":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "RELIC",
             "bp": 75,
@@ -304787,41 +305995,50 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "secretsword":
         {
             "flags":
-            {},
+            {
+                "isSword": true,
+                "slicing": true
+            },
             "eff": "PSYSHOCK",
             "bp": 85,
             "type": "Fighting",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special",
+            "isSword": true
         },
         "glaciate":
         {
             "flags":
             {},
             "eff": "SPEED",
-            "bp": 80,
+            "bp": 85,
             "type": "Ice",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "boltstrike":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PARALYZE",
             "bp": 130,
             "type": "Electric",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "blueflare":
         {
@@ -304831,7 +306048,8 @@ backup_data = {
             "bp": 130,
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "fierydance":
         {
@@ -304844,7 +306062,8 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 10,
-            "isDance": true
+            "isDance": true,
+            "category": "Special"
         },
         "freezeshock":
         {
@@ -304854,7 +306073,8 @@ backup_data = {
             "bp": 140,
             "type": "Ice",
             "acc": 90,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "iceburn":
         {
@@ -304864,13 +306084,15 @@ backup_data = {
             "bp": 140,
             "type": "Ice",
             "acc": 90,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "snarl":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SPECIAL",
             "bp": 55,
@@ -304878,7 +306100,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "iciclecrash":
         {
@@ -304888,20 +306111,23 @@ backup_data = {
             "bp": 85,
             "type": "Ice",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "vcreate":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "V",
             "bp": 180,
             "type": "Fire",
             "acc": 95,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "fusionflare":
         {
@@ -304911,7 +306137,8 @@ backup_data = {
             "bp": 100,
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "fusionbolt":
         {
@@ -304921,20 +306148,23 @@ backup_data = {
             "bp": 100,
             "type": "Electric",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "flyingpress":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 100,
             "eff": "TWO",
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "matblock":
         {
@@ -304944,7 +306174,8 @@ backup_data = {
             "bp": 0,
             "type": "Fighting",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "belch":
         {
@@ -304954,7 +306185,8 @@ backup_data = {
             "bp": 120,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "rototiller":
         {
@@ -304964,7 +306196,8 @@ backup_data = {
             "bp": 0,
             "type": "Ground",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "stickyweb":
         {
@@ -304974,33 +306207,38 @@ backup_data = {
             "bp": 0,
             "type": "Bug",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "fellstinger":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 50,
             "eff": "FELL",
             "type": "Bug",
             "acc": 100,
             "pp": 25,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "phantomforce":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SEMI",
             "bp": 90,
             "type": "Ghost",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "trickortreat":
         {
@@ -305010,20 +306248,23 @@ backup_data = {
             "bp": 0,
             "type": "Ghost",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "nobleroar":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "NOBLE",
             "bp": 0,
             "type": "Normal",
             "acc": 100,
             "pp": 30,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "iondeluge":
         {
@@ -305034,7 +306275,8 @@ backup_data = {
             "type": "Electric",
             "acc": 0,
             "pp": 10,
-            "priority": 1
+            "priority": 1,
+            "category": "Status"
         },
         "paraboliccharge":
         {
@@ -305053,7 +306295,8 @@ backup_data = {
                 50,
                 100
             ],
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "forestscurse":
         {
@@ -305063,13 +306306,15 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "petalblizzard":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "HIT",
             "bp": 90,
@@ -305077,7 +306322,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacent",
-            "isWind": true
+            "isWind": true,
+            "category": "Physical"
         },
         "freezedry":
         {
@@ -305087,13 +306333,15 @@ backup_data = {
             "bp": 70,
             "type": "Ice",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "disarmingvoice":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "HIT",
             "bp": 60,
@@ -305101,20 +306349,23 @@ backup_data = {
             "acc": 0,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "partingshot":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "PARTING",
             "bp": 0,
             "type": "Dark",
             "acc": 100,
             "pp": 5,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "topsyturvy":
         {
@@ -305124,14 +306375,16 @@ backup_data = {
             "eff": "TOPSY",
             "bp": 0,
             "type": "Dark",
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "drainingkiss":
         {
             "flags":
             {
                 "makesContact": true,
-                "isHealing": true
+                "isHealing": true,
+                "contact": true
             },
             "eff": "ABSORB",
             "bp": 50,
@@ -305144,7 +306397,8 @@ backup_data = {
                 100
             ],
             "makesContact": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "craftyshield":
         {
@@ -305155,7 +306409,8 @@ backup_data = {
             "type": "Fairy",
             "acc": 0,
             "pp": 10,
-            "priority": 3
+            "priority": 3,
+            "category": "Status"
         },
         "flowershield":
         {
@@ -305165,7 +306420,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "grassyterrain":
         {
@@ -305175,7 +306431,8 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "mistyterrain":
         {
@@ -305185,7 +306442,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "electrify":
         {
@@ -305195,33 +306453,38 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "playrough":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ATTACK",
             "bp": 90,
             "type": "Fairy",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "fairywind":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "eff": "HIT",
             "bp": 40,
             "type": "Fairy",
             "acc": 100,
             "pp": 30,
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "moonblast":
         {
@@ -305231,13 +306494,15 @@ backup_data = {
             "bp": 95,
             "type": "Fairy",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "boomburst":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "HIT",
             "bp": 140,
@@ -305245,7 +306510,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacent",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "fairylock":
         {
@@ -305255,7 +306521,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "kingsshield":
         {
@@ -305269,7 +306536,8 @@ backup_data = {
             "acc": 0,
             "pp": 1,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "playnice":
         {
@@ -305279,20 +306547,23 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "confide":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SPECIAL",
             "bp": 0,
             "type": "Normal",
             "acc": 0,
             "pp": 20,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "diamondstorm":
         {
@@ -305303,7 +306574,8 @@ backup_data = {
             "type": "Rock",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "steameruption":
         {
@@ -305313,7 +306585,8 @@ backup_data = {
             "bp": 110,
             "type": "Water",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "hyperspacehole":
         {
@@ -305323,7 +306596,8 @@ backup_data = {
             "bp": 80,
             "type": "Psychic",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "watershuriken":
         {
@@ -305339,7 +306613,8 @@ backup_data = {
             "type": "Water",
             "acc": 100,
             "pp": 20,
-            "priority": 2
+            "priority": 2,
+            "category": "Special"
         },
         "mysticalfire":
         {
@@ -305349,7 +306624,8 @@ backup_data = {
             "eff": "SPECIAL",
             "type": "Fire",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "spikyshield":
         {
@@ -305363,7 +306639,8 @@ backup_data = {
             "acc": 0,
             "pp": 5,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "aromaticmist":
         {
@@ -305373,7 +306650,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "eerieimpulse":
         {
@@ -305383,7 +306661,8 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "venomdrench":
         {
@@ -305394,7 +306673,8 @@ backup_data = {
             "type": "Poison",
             "acc": 100,
             "pp": 20,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Status"
         },
         "powder":
         {
@@ -305408,7 +306688,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "priority": 1,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "geomancy":
         {
@@ -305418,7 +306699,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "magneticflux":
         {
@@ -305428,7 +306710,8 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "happyhour":
         {
@@ -305438,7 +306721,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "electricterrain":
         {
@@ -305448,7 +306732,8 @@ backup_data = {
             "bp": 0,
             "type": "Electric",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "dazzlinggleam":
         {
@@ -305459,7 +306744,8 @@ backup_data = {
             "type": "Fairy",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "celebrate":
         {
@@ -305469,7 +306755,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "holdhands":
         {
@@ -305479,7 +306766,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 40
+            "pp": 40,
+            "category": "Status"
         },
         "babydolleyes":
         {
@@ -305490,53 +306778,62 @@ backup_data = {
             "type": "Fairy",
             "acc": 100,
             "pp": 30,
-            "priority": 1
+            "priority": 1,
+            "category": "Status"
         },
         "nuzzle":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "PARALYZE",
             "bp": 20,
             "type": "Electric",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "holdback":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FALSE",
             "bp": 40,
             "type": "Normal",
             "acc": 100,
             "pp": 40,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "infestation":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "TRAP",
             "bp": 20,
             "type": "Bug",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "poweruppunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "ATTACK",
             "bp": 40,
@@ -305544,7 +306841,8 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "oblivionwing":
         {
@@ -305562,7 +306860,8 @@ backup_data = {
                 75,
                 100
             ],
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "thousandarrows":
         {
@@ -305573,7 +306872,8 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "thousandwaves":
         {
@@ -305584,7 +306884,8 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "landswrath":
         {
@@ -305595,7 +306896,8 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "lightofruin":
         {
@@ -305605,13 +306907,15 @@ backup_data = {
             "bp": 140,
             "type": "Fairy",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "originpulse":
         {
             "flags":
             {
-                "isPulse": true
+                "isPulse": true,
+                "pulse": true
             },
             "eff": "HIT",
             "bp": 110,
@@ -305619,7 +306923,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacentFoes",
-            "isPulse": true
+            "isPulse": true,
+            "category": "Special"
         },
         "precipiceblades":
         {
@@ -305630,20 +306935,23 @@ backup_data = {
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "dragonascent":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "CLOSE",
             "bp": 120,
             "type": "Flying",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "hyperspacefury":
         {
@@ -305653,7 +306961,8 @@ backup_data = {
             "bp": 100,
             "type": "Dark",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "shoreup":
         {
@@ -305666,13 +306975,15 @@ backup_data = {
             "bp": 0,
             "type": "Ground",
             "acc": 0,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "firstimpression":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FAKE",
             "bp": 90,
@@ -305680,7 +306991,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "priority": 2,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "banefulbunker":
         {
@@ -305694,7 +307006,8 @@ backup_data = {
             "acc": 0,
             "pp": 1,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "spiritshackle":
         {
@@ -305704,26 +307017,30 @@ backup_data = {
             "bp": 80,
             "type": "Ghost",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "darkestlariat":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 85,
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sparklingaria":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SPARKLING",
             "bp": 90,
@@ -305731,14 +307048,17 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacent",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "icehammer":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HAMMER",
             "bp": 100,
@@ -305746,7 +307066,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "floralhealing":
         {
@@ -305759,20 +307080,23 @@ backup_data = {
             "type": "Fairy",
             "acc": 0,
             "pp": 10,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "highhorsepower":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 95,
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "strengthsap":
         {
@@ -305785,14 +307109,17 @@ backup_data = {
             "type": "Grass",
             "acc": 100,
             "pp": 5,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "solarblade":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "SOLAR",
             "bp": 125,
@@ -305800,7 +307127,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "leafage":
         {
@@ -305810,7 +307138,8 @@ backup_data = {
             "bp": 40,
             "type": "Grass",
             "acc": 100,
-            "pp": 40
+            "pp": 40,
+            "category": "Physical"
         },
         "spotlight":
         {
@@ -305821,7 +307150,8 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 5,
-            "priority": 3
+            "priority": 3,
+            "category": "Status"
         },
         "toxicthread":
         {
@@ -305831,7 +307161,8 @@ backup_data = {
             "bp": 0,
             "type": "Poison",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "laserfocus":
         {
@@ -305841,7 +307172,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 30
+            "pp": 30,
+            "category": "Status"
         },
         "gearup":
         {
@@ -305851,27 +307183,31 @@ backup_data = {
             "bp": 0,
             "type": "Steel",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "throatchop":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "THROAT",
             "bp": 80,
             "type": "Dark",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "pollenpuff":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "HIT",
             "bp": 90,
@@ -305879,20 +307215,23 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "anchorshot":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Steel",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "psychicterrain":
         {
@@ -305902,46 +307241,53 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "lunge":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ATTACK",
             "bp": 80,
             "type": "Bug",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "firelash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 80,
             "type": "Fire",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "powertrip":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "STORED",
             "bp": 20,
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "burnup":
         {
@@ -305951,7 +307297,8 @@ backup_data = {
             "bp": 130,
             "type": "Fire",
             "acc": 100,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "speedswap":
         {
@@ -305961,20 +307308,23 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "smartstrike":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 70,
             "type": "Steel",
             "acc": 0,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "purify":
         {
@@ -305987,7 +307337,8 @@ backup_data = {
             "type": "Poison",
             "acc": 0,
             "pp": 20,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "revelationdance":
         {
@@ -306000,7 +307351,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 15,
-            "isDance": true
+            "isDance": true,
+            "category": "Special"
         },
         "coreenforcer":
         {
@@ -306011,20 +307363,23 @@ backup_data = {
             "type": "Dragon",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "tropkick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ATTACK",
             "bp": 70,
             "type": "Grass",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "instruct":
         {
@@ -306034,29 +307389,33 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "beakblast":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "BEAK",
             "bp": 100,
             "type": "Flying",
             "acc": 100,
             "pp": 15,
-            "priority": 3,
+            "priority": -3,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "clangingscales":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ATTACKER",
             "bp": 110,
@@ -306064,26 +307423,30 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "dragonhammer":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 90,
             "type": "Dragon",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "brutalswing":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
@@ -306091,7 +307454,8 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "target": "allAdjacent",
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "auroraveil":
         {
@@ -306101,7 +307465,8 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "shelltrap":
         {
@@ -306113,7 +307478,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "target": "allAdjacentFoes",
-            "priority": 3
+            "priority": -3,
+            "category": "Special"
         },
         "fleurcannon":
         {
@@ -306123,14 +307489,17 @@ backup_data = {
             "bp": 130,
             "type": "Fairy",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "psychicfangs":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "BRICK",
             "bp": 85,
@@ -306138,20 +307507,23 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "stompingtantrum":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "STOMPING",
             "bp": 75,
             "type": "Ground",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "shadowbone":
         {
@@ -306161,13 +307533,15 @@ backup_data = {
             "bp": 85,
             "type": "Ghost",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "accelerock":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -306175,20 +307549,23 @@ backup_data = {
             "acc": 100,
             "pp": 20,
             "priority": 1,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "liquidation":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 85,
             "type": "Water",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "prismaticlaser":
         {
@@ -306198,33 +307575,38 @@ backup_data = {
             "bp": 160,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "spectralthief":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPECTRAL",
             "bp": 90,
             "type": "Ghost",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "sunsteelstrike":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 100,
             "type": "Steel",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "moongeistbeam":
         {
@@ -306234,7 +307616,8 @@ backup_data = {
             "bp": 100,
             "type": "Ghost",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "tearfullook":
         {
@@ -306244,46 +307627,53 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Status"
         },
         "zingzap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 80,
             "type": "Electric",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "naturesmadness":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SUPER",
             "bp": 1,
             "type": "Fairy",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "multiattack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 120,
             "eff": "CHANGE",
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "mindblown":
         {
@@ -306294,14 +307684,17 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "plasmafists":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "PLASMA",
             "bp": 100,
@@ -306309,7 +307702,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "photongeyser":
         {
@@ -306319,13 +307713,15 @@ backup_data = {
             "bp": 100,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "zippyzap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 80,
             "eff": "EVASION",
@@ -306333,7 +307729,8 @@ backup_data = {
             "type": "Electric",
             "acc": 100,
             "priority": 2,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "splishysplash":
         {
@@ -306344,20 +307741,23 @@ backup_data = {
             "type": "Water",
             "acc": 100,
             "pp": 15,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "floatyfall":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "FLINCH",
             "bp": 90,
             "type": "Flying",
             "acc": 95,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "pikapapow":
         {
@@ -306367,7 +307767,8 @@ backup_data = {
             "bp": 1,
             "type": "Electric",
             "acc": 0,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "bouncybubble":
         {
@@ -306376,34 +307777,43 @@ backup_data = {
                 "isHealing": true
             },
             "bp": 60,
-            "pp": 20,
+            "pp": 15,
             "eff": "ABSORB",
             "type": "Water",
             "acc": 100,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special",
+            "drain":
+            [
+                1,
+                1
+            ]
         },
         "buzzybuzz":
         {
             "flags":
             {},
             "bp": 60,
-            "pp": 20,
+            "pp": 15,
             "eff": "PARALYZE",
             "type": "Electric",
-            "acc": 100
+            "acc": 95,
+            "category": "Special"
         },
         "sizzlyslide":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 60,
-            "pp": 20,
+            "pp": 15,
             "eff": "BURN",
             "type": "Fire",
-            "acc": 100,
-            "makesContact": true
+            "acc": 95,
+            "makesContact": true,
+            "category": "Physical"
         },
         "glitzyglow":
         {
@@ -306413,7 +307823,8 @@ backup_data = {
             "acc": 95,
             "eff": "GLITZY",
             "type": "Psychic",
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "baddybad":
         {
@@ -306423,17 +307834,19 @@ backup_data = {
             "acc": 95,
             "eff": "BADDY",
             "type": "Dark",
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "sappyseed":
         {
             "flags":
             {},
             "bp": 100,
-            "acc": 90,
+            "acc": 95,
             "pp": 10,
             "eff": "SAPPY",
-            "type": "Grass"
+            "type": "Grass",
+            "category": "Physical"
         },
         "freezyfrost":
         {
@@ -306443,7 +307856,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "eff": "FREEZY",
-            "type": "Ice"
+            "type": "Ice",
+            "category": "Special"
         },
         "sparklyswirl":
         {
@@ -306453,27 +307867,32 @@ backup_data = {
             "acc": 85,
             "pp": 5,
             "eff": "SPARKLY",
-            "type": "Fairy"
+            "type": "Fairy",
+            "category": "Special"
         },
         "veeveevolley":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RETURN",
             "bp": 1,
             "type": "Normal",
             "acc": 0,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "doubleironbash":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "FLINCH",
             "bp": 60,
@@ -306486,7 +307905,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "dynamaxcannon":
         {
@@ -306496,7 +307916,8 @@ backup_data = {
             "bp": 100,
             "type": "Dragon",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "snipeshot":
         {
@@ -306506,14 +307927,18 @@ backup_data = {
             "bp": 80,
             "type": "Water",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special",
+            "critRatio": 2
         },
         "jawlock":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "JAW",
             "bp": 80,
@@ -306521,7 +307946,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "stuffcheeks":
         {
@@ -306531,7 +307957,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "noretreat":
         {
@@ -306541,7 +307968,8 @@ backup_data = {
             "bp": 0,
             "type": "Fighting",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "tarshot":
         {
@@ -306551,7 +307979,8 @@ backup_data = {
             "bp": 0,
             "type": "Rock",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "magicpowder":
         {
@@ -306564,7 +307993,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 100,
             "pp": 20,
-            "isPowder": true
+            "isPowder": true,
+            "category": "Status"
         },
         "dragondarts":
         {
@@ -306579,7 +308009,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "teatime":
         {
@@ -306589,7 +308020,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "octolock":
         {
@@ -306599,27 +308031,32 @@ backup_data = {
             "bp": 0,
             "type": "Fighting",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "boltbeak":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BOLT",
             "bp": 85,
             "type": "Electric",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "fishiousrend":
         {
             "flags":
             {
                 "makesContact": true,
-                "isBite": true
+                "isBite": true,
+                "contact": true,
+                "bite": true
             },
             "eff": "BOLT",
             "bp": 85,
@@ -306627,7 +308064,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isBite": true
+            "isBite": true,
+            "category": "Physical"
         },
         "courtchange":
         {
@@ -306637,33 +308075,38 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "clangoroussoul":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "CLANGOROUS",
             "bp": 0,
             "type": "Dragon",
             "acc": 100,
             "pp": 5,
-            "isSound": true
+            "isSound": true,
+            "category": "Status"
         },
         "bodypress":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "BODY",
             "bp": 80,
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "decorate":
         {
@@ -306673,7 +308116,8 @@ backup_data = {
             "bp": 0,
             "type": "Fairy",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "drumbeating":
         {
@@ -306683,27 +308127,31 @@ backup_data = {
             "bp": 80,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "snaptrap":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "TRAP",
             "bp": 80,
             "type": "Grass",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "pyroball":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "BURN",
             "bp": 120,
@@ -306711,14 +308159,17 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Physical"
         },
         "behemothblade":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "DYNAMAX",
             "bp": 100,
@@ -306726,20 +308177,23 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "behemothbash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DYNAMAX",
             "bp": 100,
             "type": "Steel",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "aurawheel":
         {
@@ -306749,13 +308203,15 @@ backup_data = {
             "bp": 110,
             "type": "Electric",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "breakingswipe":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "ATTACK",
             "bp": 60,
@@ -306763,26 +308219,30 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "branchpoke":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
             "type": "Grass",
             "acc": 100,
             "pp": 40,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "overdrive":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "HIT",
             "bp": 80,
@@ -306790,7 +308250,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "appleacid":
         {
@@ -306800,7 +308261,8 @@ backup_data = {
             "bp": 80,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "gravapple":
         {
@@ -306810,20 +308272,23 @@ backup_data = {
             "bp": 80,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "spiritbreak":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPECIAL",
             "bp": 75,
             "type": "Fairy",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "strangesteam":
         {
@@ -306833,7 +308298,8 @@ backup_data = {
             "bp": 90,
             "type": "Fairy",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "lifedew":
         {
@@ -306845,8 +308311,9 @@ backup_data = {
             "bp": 0,
             "type": "Water",
             "acc": 0,
-            "pp": 5,
-            "isHealing": true
+            "pp": 10,
+            "isHealing": true,
+            "category": "Status"
         },
         "obstruct":
         {
@@ -306860,20 +308327,23 @@ backup_data = {
             "acc": 100,
             "pp": 1,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "falsesurrender":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Dark",
             "acc": 0,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "meteorassault":
         {
@@ -306883,7 +308353,8 @@ backup_data = {
             "bp": 150,
             "type": "Fighting",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "eternabeam":
         {
@@ -306893,7 +308364,8 @@ backup_data = {
             "bp": 160,
             "type": "Dragon",
             "acc": 90,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "steelbeam":
         {
@@ -306903,7 +308375,8 @@ backup_data = {
             "bp": 140,
             "type": "Steel",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "expandingforce":
         {
@@ -306913,20 +308386,23 @@ backup_data = {
             "bp": 80,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "steelroller":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "REMOVE",
             "bp": 130,
             "type": "Steel",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "scaleshot":
         {
@@ -306941,7 +308417,8 @@ backup_data = {
             "bp": 25,
             "type": "Dragon",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Physical"
         },
         "meteorbeam":
         {
@@ -306951,7 +308428,8 @@ backup_data = {
             "bp": 120,
             "type": "Rock",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "shellsidearm":
         {
@@ -306961,7 +308439,8 @@ backup_data = {
             "bp": 90,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "mistyexplosion":
         {
@@ -306972,20 +308451,23 @@ backup_data = {
             "type": "Fairy",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Special"
         },
         "grassyglide":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 70,
             "eff": "GRASSY",
             "type": "Grass",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "risingvoltage":
         {
@@ -306995,33 +308477,38 @@ backup_data = {
             "bp": 70,
             "type": "Electric",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "terrainpulse":
         {
             "flags":
             {
-                "isPulse": true
+                "isPulse": true,
+                "pulse": true
             },
             "eff": "TERRAIN",
             "bp": 50,
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "isPulse": true
+            "isPulse": true,
+            "category": "Special"
         },
         "skittersmack":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPECIAL",
             "bp": 70,
             "type": "Bug",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "burningjealousy":
         {
@@ -307032,20 +308519,23 @@ backup_data = {
             "type": "Fire",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "lashout":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "LASH",
             "bp": 75,
             "type": "Dark",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "poltergeist":
         {
@@ -307055,7 +308545,8 @@ backup_data = {
             "bp": 110,
             "type": "Ghost",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "corrosivegas":
         {
@@ -307066,7 +308557,8 @@ backup_data = {
             "type": "Poison",
             "acc": 100,
             "pp": 40,
-            "target": "allAdjacent"
+            "target": "allAdjacent",
+            "category": "Status"
         },
         "coaching":
         {
@@ -307076,26 +308568,30 @@ backup_data = {
             "bp": 0,
             "type": "Fighting",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "flipturn":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 60,
             "type": "Water",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "tripleaxel":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "TRIPLE",
             "bp": 20,
@@ -307107,13 +308603,15 @@ backup_data = {
             [
                 3,
                 3
-            ]
+            ],
+            "category": "Physical"
         },
         "dualwingbeat":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -307125,7 +308623,8 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Physical"
         },
         "scorchingsands":
         {
@@ -307135,7 +308634,8 @@ backup_data = {
             "bp": 70,
             "type": "Ground",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "junglehealing":
         {
@@ -307147,15 +308647,18 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 0,
-            "pp": 5,
-            "isHealing": true
+            "pp": 10,
+            "isHealing": true,
+            "category": "Status"
         },
         "wickedblow":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "bp": 75,
             "eff": "ALWAYS",
@@ -307163,14 +308666,18 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical",
+            "willCrit": true
         },
         "surgingstrikes":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "ALWAYS",
             "bp": 25,
@@ -307183,7 +308690,9 @@ backup_data = {
             [
                 3,
                 3
-            ]
+            ],
+            "category": "Physical",
+            "willCrit": true
         },
         "thundercage":
         {
@@ -307193,7 +308702,8 @@ backup_data = {
             "bp": 80,
             "type": "Electric",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "dragonenergy":
         {
@@ -307204,7 +308714,8 @@ backup_data = {
             "type": "Dragon",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "freezingglare":
         {
@@ -307214,7 +308725,8 @@ backup_data = {
             "eff": "FREEZE",
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "fierywrath":
         {
@@ -307225,20 +308737,23 @@ backup_data = {
             "type": "Dark",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "thunderouskick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 90,
             "type": "Fighting",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "glaciallance":
         {
@@ -307249,7 +308764,8 @@ backup_data = {
             "type": "Ice",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Physical"
         },
         "astralbarrage":
         {
@@ -307260,46 +308776,53 @@ backup_data = {
             "type": "Ghost",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "eeriespell":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "EERIE",
             "bp": 80,
             "type": "Psychic",
             "acc": 100,
             "pp": 5,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "direclaw":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 80,
             "eff": "DIRE",
             "type": "Poison",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "psyshieldbash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "DEFENSE",
             "bp": 70,
             "type": "Psychic",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "powershift":
         {
@@ -307309,14 +308832,17 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "stoneaxe":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 65,
@@ -307324,13 +308850,15 @@ backup_data = {
             "acc": 95,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "springtidestorm":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 100,
             "eff": "ATTACK",
@@ -307338,7 +308866,8 @@ backup_data = {
             "acc": 95,
             "pp": 5,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "mysticalpower":
         {
@@ -307348,7 +308877,8 @@ backup_data = {
             "bp": 70,
             "type": "Psychic",
             "acc": 90,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "ragingfury":
         {
@@ -307358,20 +308888,23 @@ backup_data = {
             "eff": "RAMPAGE",
             "type": "Fire",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "wavecrash":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "bp": 120,
             "eff": "RECOIL",
             "type": "Water",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "chloroblast":
         {
@@ -307381,7 +308914,8 @@ backup_data = {
             "eff": "MAX",
             "type": "Grass",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "mountaingale":
         {
@@ -307391,7 +308925,8 @@ backup_data = {
             "bp": 100,
             "type": "Ice",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "victorydance":
         {
@@ -307404,14 +308939,17 @@ backup_data = {
             "type": "Fighting",
             "acc": 0,
             "pp": 20,
-            "isDance": true
+            "isDance": true,
+            "category": "Status"
         },
         "headlongrush":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "bp": 120,
             "eff": "CLOSE",
@@ -307419,7 +308957,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "barbbarrage":
         {
@@ -307429,7 +308968,8 @@ backup_data = {
             "bp": 60,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "esperwing":
         {
@@ -307439,7 +308979,9 @@ backup_data = {
             "acc": 100,
             "eff": "SPEED",
             "type": "Psychic",
-            "pp": 10
+            "pp": 10,
+            "category": "Special",
+            "critRatio": 2
         },
         "bittermalice":
         {
@@ -307449,7 +308991,8 @@ backup_data = {
             "eff": "ATTACK",
             "type": "Ghost",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "shelter":
         {
@@ -307459,7 +309002,8 @@ backup_data = {
             "bp": 0,
             "type": "Steel",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "triplearrows":
         {
@@ -307469,7 +309013,9 @@ backup_data = {
             "eff": "TRIPLE",
             "type": "Fighting",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical",
+            "critRatio": 2
         },
         "infernalparade":
         {
@@ -307479,14 +309025,17 @@ backup_data = {
             "bp": 70,
             "type": "Ghost",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "ceaselessedge":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 65,
@@ -307494,13 +309043,15 @@ backup_data = {
             "acc": 95,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "bleakwindstorm":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 100,
             "pp": 10,
@@ -307508,13 +309059,15 @@ backup_data = {
             "type": "Flying",
             "acc": 95,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "wildboltstorm":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 100,
             "pp": 10,
@@ -307522,13 +309075,15 @@ backup_data = {
             "type": "Electric",
             "acc": 95,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "sandsearstorm":
         {
             "flags":
             {
-                "isWind": true
+                "isWind": true,
+                "wind": true
             },
             "bp": 100,
             "pp": 10,
@@ -307536,7 +309091,8 @@ backup_data = {
             "type": "Ground",
             "acc": 95,
             "target": "allAdjacentFoes",
-            "isWind": true
+            "isWind": true,
+            "category": "Special"
         },
         "lunarblessing":
         {
@@ -307549,7 +309105,8 @@ backup_data = {
             "type": "Psychic",
             "acc": 0,
             "pp": 10,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "takeheart":
         {
@@ -307559,7 +309116,8 @@ backup_data = {
             "bp": 0,
             "type": "Psychic",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "terablast":
         {
@@ -307569,7 +309127,8 @@ backup_data = {
             "bp": 80,
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "silktrap":
         {
@@ -307583,20 +309142,23 @@ backup_data = {
             "acc": 0,
             "pp": 1,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "axekick":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "AXE",
             "bp": 120,
             "type": "Fighting",
             "acc": 95,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "lastrespects":
         {
@@ -307606,7 +309168,8 @@ backup_data = {
             "bp": 50,
             "type": "Ghost",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "luminacrash":
         {
@@ -307616,7 +309179,8 @@ backup_data = {
             "bp": 80,
             "type": "Psychic",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "orderup":
         {
@@ -307626,14 +309190,17 @@ backup_data = {
             "bp": 80,
             "type": "Dragon",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "jetpunch":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "HIT",
             "bp": 60,
@@ -307642,7 +309209,8 @@ backup_data = {
             "pp": 15,
             "priority": 1,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "spicyextract":
         {
@@ -307652,27 +309220,32 @@ backup_data = {
             "bp": 0,
             "type": "Grass",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "spinout":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPIN",
             "bp": 100,
             "type": "Steel",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "populationbomb":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "POPULATION",
             "bp": 20,
@@ -307685,30 +309258,38 @@ backup_data = {
             [
                 10,
                 10
-            ]
+            ],
+            "category": "Physical"
         },
         "icespinner":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 80,
             "type": "Ice",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "glaiverush":
         {
             "flags":
-            {},
+            {
+                "makesContact": true,
+                "contact": true
+            },
             "eff": "GLAIVE",
             "bp": 120,
             "type": "Dragon",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical",
+            "makesContact": true
         },
         "revivalblessing":
         {
@@ -307721,7 +309302,8 @@ backup_data = {
             "type": "Normal",
             "acc": 0,
             "pp": 1,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Status"
         },
         "saltcure":
         {
@@ -307731,13 +309313,15 @@ backup_data = {
             "bp": 40,
             "type": "Rock",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Physical"
         },
         "tripledive":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 40,
@@ -307749,13 +309333,15 @@ backup_data = {
             [
                 3,
                 3
-            ]
+            ],
+            "category": "Physical"
         },
         "mortalspin":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "MORTAL",
             "bp": 30,
@@ -307763,7 +309349,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "doodle":
         {
@@ -307773,7 +309360,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "filletaway":
         {
@@ -307783,14 +309371,17 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "kowtowcleave":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 85,
@@ -307798,7 +309389,8 @@ backup_data = {
             "acc": 0,
             "pp": 10,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "flowertrick":
         {
@@ -307808,27 +309400,32 @@ backup_data = {
             "bp": 70,
             "type": "Grass",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical",
+            "willCrit": true
         },
         "torchsong":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "SP",
             "bp": 80,
             "type": "Fire",
             "acc": 100,
             "pp": 10,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "aquastep":
         {
             "flags":
             {
                 "makesContact": true,
-                "isDance": true
+                "isDance": true,
+                "contact": true
             },
             "eff": "SPEED",
             "bp": 80,
@@ -307836,20 +309433,23 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isDance": true
+            "isDance": true,
+            "category": "Physical"
         },
         "ragingbull":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RAGING",
             "bp": 90,
             "type": "Normal",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "makeitrain":
         {
@@ -307860,7 +309460,8 @@ backup_data = {
             "type": "Steel",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "ruination":
         {
@@ -307870,33 +309471,38 @@ backup_data = {
             "bp": 1,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "collisioncourse":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "COLLISION",
             "bp": 100,
             "type": "Fighting",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "electrodrift":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "COLLISION",
             "bp": 100,
             "type": "Electric",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Special"
         },
         "shedtail":
         {
@@ -307906,7 +309512,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "chillyreception":
         {
@@ -307916,7 +309523,8 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 5
+            "pp": 5,
+            "category": "Status"
         },
         "tidyup":
         {
@@ -307926,7 +309534,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "snowscape":
         {
@@ -307936,33 +309545,38 @@ backup_data = {
             "bp": 0,
             "type": "Ice",
             "acc": 0,
-            "pp": 10
+            "pp": 10,
+            "category": "Status"
         },
         "pounce":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPEED",
             "bp": 50,
             "type": "Bug",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "trailblaze":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "SPEED",
             "bp": 50,
             "type": "Grass",
             "acc": 100,
             "pp": 20,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "chillingwater":
         {
@@ -307972,20 +309586,23 @@ backup_data = {
             "bp": 50,
             "type": "Water",
             "acc": 100,
-            "pp": 20
+            "pp": 20,
+            "category": "Special"
         },
         "hyperdrill":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "HIT",
             "bp": 100,
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "twinbeam":
         {
@@ -308000,14 +309617,17 @@ backup_data = {
             [
                 2,
                 2
-            ]
+            ],
+            "category": "Special"
         },
         "ragefist":
         {
             "flags":
             {
                 "makesContact": true,
-                "isPunch": true
+                "isPunch": true,
+                "contact": true,
+                "punch": true
             },
             "eff": "RAGE",
             "bp": 50,
@@ -308015,7 +309635,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "makesContact": true,
-            "isPunch": true
+            "isPunch": true,
+            "category": "Physical"
         },
         "armorcannon":
         {
@@ -308025,7 +309646,8 @@ backup_data = {
             "bp": 120,
             "type": "Fire",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "bitterblade":
         {
@@ -308033,7 +309655,9 @@ backup_data = {
             {
                 "makesContact": true,
                 "isSword": true,
-                "isHealing": true
+                "isHealing": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "ABSORB",
             "bp": 90,
@@ -308047,17 +309671,23 @@ backup_data = {
             ],
             "makesContact": true,
             "isSword": true,
-            "isHealing": true
+            "isHealing": true,
+            "category": "Physical"
         },
         "doubleshock":
         {
             "flags":
-            {},
+            {
+                "makesContact": true,
+                "contact": true
+            },
             "eff": "DOUBLE",
             "bp": 120,
             "type": "Electric",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical",
+            "makesContact": true
         },
         "gigatonhammer":
         {
@@ -308067,30 +309697,39 @@ backup_data = {
             "bp": 160,
             "type": "Steel",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Physical"
         },
         "comeuppance":
         {
             "flags":
-            {},
+            {
+                "makesContact": true,
+                "contact": true
+            },
             "eff": "METAL",
-            "bp": 0,
+            "bp": 1,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical",
+            "makesContact": true
         },
         "aquacutter":
         {
             "flags":
             {
-                "isSword": true
+                "isSword": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 70,
             "type": "Water",
             "acc": 100,
             "pp": 20,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical",
+            "critRatio": 2
         },
         "blazingtorque":
         {
@@ -308100,7 +309739,8 @@ backup_data = {
             "bp": 80,
             "type": "Fire",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "wickedtorque":
         {
@@ -308110,7 +309750,8 @@ backup_data = {
             "bp": 80,
             "type": "Dark",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "noxioustorque":
         {
@@ -308120,7 +309761,8 @@ backup_data = {
             "bp": 100,
             "type": "Poison",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "combattorque":
         {
@@ -308130,7 +309772,8 @@ backup_data = {
             "bp": 100,
             "type": "Fighting",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "magicaltorque":
         {
@@ -308140,14 +309783,17 @@ backup_data = {
             "bp": 100,
             "type": "Fairy",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical"
         },
         "psyblade":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "PSYBLADE",
             "bp": 80,
@@ -308155,7 +309801,8 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "hydrosteam":
         {
@@ -308165,7 +309812,8 @@ backup_data = {
             "bp": 80,
             "type": "Water",
             "acc": 100,
-            "pp": 15
+            "pp": 15,
+            "category": "Special"
         },
         "bloodmoon":
         {
@@ -308175,7 +309823,8 @@ backup_data = {
             "bp": 140,
             "type": "Normal",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "matchagotcha":
         {
@@ -308189,14 +309838,16 @@ backup_data = {
             "acc": 100,
             "pp": 15,
             "target": "allAdjacentFoes",
-            "isHealing": true
+            "isHealing": true,
+            "category": "Special"
         },
         "syrupbomb":
         {
             "flags":
             {
                 "isBullet": true,
-                "isBallistic": true
+                "isBallistic": true,
+                "bullet": true
             },
             "eff": "SYRUP",
             "bp": 60,
@@ -308204,7 +309855,8 @@ backup_data = {
             "acc": 100,
             "pp": 10,
             "isBullet": true,
-            "isBallistic": true
+            "isBallistic": true,
+            "category": "Special"
         },
         "ivycudgel":
         {
@@ -308214,7 +309866,9 @@ backup_data = {
             "bp": 100,
             "type": "Grass",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Physical",
+            "critRatio": 2
         },
         "electroshot":
         {
@@ -308224,7 +309878,8 @@ backup_data = {
             "bp": 130,
             "type": "Electric",
             "acc": 100,
-            "pp": 10
+            "pp": 10,
+            "category": "Special"
         },
         "terastarstorm":
         {
@@ -308235,7 +309890,8 @@ backup_data = {
             "type": "Normal",
             "acc": 100,
             "pp": 5,
-            "target": "allAdjacentFoes"
+            "target": "any",
+            "category": "Special"
         },
         "ficklebeam":
         {
@@ -308245,7 +309901,8 @@ backup_data = {
             "bp": 80,
             "type": "Dragon",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "burningbulwark":
         {
@@ -308259,7 +309916,8 @@ backup_data = {
             "acc": 0,
             "pp": 1,
             "priority": 4,
-            "isProtection": true
+            "isProtection": true,
+            "category": "Status"
         },
         "thunderclap":
         {
@@ -308270,14 +309928,17 @@ backup_data = {
             "type": "Electric",
             "acc": 100,
             "pp": 5,
-            "priority": 1
+            "priority": 1,
+            "category": "Special"
         },
         "mightycleave":
         {
             "flags":
             {
                 "makesContact": true,
-                "isSword": true
+                "isSword": true,
+                "contact": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 95,
@@ -308285,13 +309946,15 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "makesContact": true,
-            "isSword": true
+            "isSword": true,
+            "category": "Physical"
         },
         "tachyoncutter":
         {
             "flags":
             {
-                "isSword": true
+                "isSword": true,
+                "slicing": true
             },
             "eff": "HIT",
             "bp": 50,
@@ -308303,20 +309966,23 @@ backup_data = {
                 2,
                 2
             ],
-            "isSword": true
+            "isSword": true,
+            "category": "Special"
         },
         "hardpress":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "VARY",
-            "bp": 1,
+            "bp": 100,
             "type": "Steel",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "dragoncheer":
         {
@@ -308326,65 +309992,75 @@ backup_data = {
             "bp": 0,
             "type": "Dragon",
             "acc": 0,
-            "pp": 15
+            "pp": 15,
+            "category": "Status"
         },
         "alluringvoice":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "CONFUSE",
             "bp": 80,
             "type": "Fairy",
             "acc": 100,
             "pp": 10,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "temperflare":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "STOMPING",
             "bp": 75,
             "type": "Fire",
             "acc": 100,
             "pp": 10,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "supercellslam":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "RECOIL",
             "bp": 100,
             "type": "Electric",
             "acc": 100,
             "pp": 15,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "psychicnoise":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "PSYCHIC",
             "bp": 75,
             "type": "Psychic",
             "acc": 100,
             "pp": 10,
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "upperhand":
         {
             "flags":
             {
-                "makesContact": true
+                "makesContact": true,
+                "contact": true
             },
             "eff": "UPPER",
             "bp": 65,
@@ -308392,7 +310068,8 @@ backup_data = {
             "acc": 100,
             "pp": 5,
             "priority": 3,
-            "makesContact": true
+            "makesContact": true,
+            "category": "Physical"
         },
         "malignantchain":
         {
@@ -308402,7 +310079,8 @@ backup_data = {
             "bp": 100,
             "type": "Poison",
             "acc": 100,
-            "pp": 5
+            "pp": 5,
+            "category": "Special"
         },
         "nihillight":
         {
@@ -308413,7 +310091,8 @@ backup_data = {
             "type": "Dragon",
             "acc": 100,
             "pp": 10,
-            "target": "allAdjacentFoes"
+            "target": "allAdjacentFoes",
+            "category": "Special"
         },
         "breakneckblitz":
         {
@@ -308423,7 +310102,8 @@ backup_data = {
             "bp": 1,
             "type": "Normal",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "alloutpummeling":
         {
@@ -308433,7 +310113,8 @@ backup_data = {
             "bp": 1,
             "type": "Fighting",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "supersonicskystrike":
         {
@@ -308443,7 +310124,8 @@ backup_data = {
             "bp": 1,
             "type": "Flying",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "aciddownpour":
         {
@@ -308453,7 +310135,8 @@ backup_data = {
             "bp": 1,
             "type": "Poison",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "tectonicrage":
         {
@@ -308463,7 +310146,8 @@ backup_data = {
             "bp": 1,
             "type": "Ground",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "continentalcrush":
         {
@@ -308473,7 +310157,8 @@ backup_data = {
             "bp": 1,
             "type": "Rock",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "savagespinout":
         {
@@ -308483,7 +310168,8 @@ backup_data = {
             "bp": 1,
             "type": "Bug",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "neverendingnightmare":
         {
@@ -308493,7 +310179,8 @@ backup_data = {
             "bp": 1,
             "type": "Ghost",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "corkscrewcrash":
         {
@@ -308503,7 +310190,8 @@ backup_data = {
             "bp": 1,
             "type": "Steel",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "infernooverdrive":
         {
@@ -308513,7 +310201,8 @@ backup_data = {
             "bp": 1,
             "type": "Fire",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "hydrovortex":
         {
@@ -308523,7 +310212,8 @@ backup_data = {
             "bp": 1,
             "type": "Water",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "bloomdoom":
         {
@@ -308533,7 +310223,8 @@ backup_data = {
             "bp": 1,
             "type": "Grass",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "gigavolthavoc":
         {
@@ -308543,7 +310234,8 @@ backup_data = {
             "bp": 1,
             "type": "Electric",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "shatteredpsyche":
         {
@@ -308553,7 +310245,8 @@ backup_data = {
             "bp": 1,
             "type": "Psychic",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "subzeroslammer":
         {
@@ -308563,7 +310256,8 @@ backup_data = {
             "bp": 1,
             "type": "Ice",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "devastatingdrake":
         {
@@ -308573,7 +310267,8 @@ backup_data = {
             "bp": 1,
             "type": "Dragon",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "blackholeeclipse":
         {
@@ -308583,7 +310278,8 @@ backup_data = {
             "bp": 1,
             "type": "Dark",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "twinkletackle":
         {
@@ -308593,7 +310289,8 @@ backup_data = {
             "bp": 1,
             "type": "Fairy",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "catastropika":
         {
@@ -308603,7 +310300,8 @@ backup_data = {
             "bp": 210,
             "type": "Electric",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "10000000voltthunderbolt":
         {
@@ -308613,7 +310311,9 @@ backup_data = {
             "bp": 195,
             "type": "Electric",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special",
+            "critRatio": 3
         },
         "stokedsparksurfer":
         {
@@ -308623,7 +310323,8 @@ backup_data = {
             "bp": 175,
             "type": "Electric",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "extremeevoboost":
         {
@@ -308633,7 +310334,8 @@ backup_data = {
             "bp": 0,
             "type": "Normal",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Status"
         },
         "pulverizingpancake":
         {
@@ -308643,7 +310345,8 @@ backup_data = {
             "bp": 210,
             "type": "Normal",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "genesissupernova":
         {
@@ -308653,7 +310356,8 @@ backup_data = {
             "bp": 185,
             "type": "Psychic",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "sinisterarrowraid":
         {
@@ -308663,7 +310367,8 @@ backup_data = {
             "bp": 180,
             "type": "Ghost",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "maliciousmoonsault":
         {
@@ -308673,7 +310378,8 @@ backup_data = {
             "bp": 180,
             "type": "Dark",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "oceanicoperetta":
         {
@@ -308683,7 +310389,8 @@ backup_data = {
             "bp": 195,
             "type": "Water",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "splinteredstormshards":
         {
@@ -308693,7 +310400,8 @@ backup_data = {
             "bp": 190,
             "type": "Rock",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "letssnuggleforever":
         {
@@ -308703,13 +310411,15 @@ backup_data = {
             "bp": 190,
             "type": "Fairy",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "clangoroussoulblaze":
         {
             "flags":
             {
-                "isSound": true
+                "isSound": true,
+                "sound": true
             },
             "eff": "ALL",
             "bp": 185,
@@ -308717,7 +310427,8 @@ backup_data = {
             "acc": 0,
             "pp": 1,
             "target": "allAdjacentFoes",
-            "isSound": true
+            "isSound": true,
+            "category": "Special"
         },
         "guardianofalola":
         {
@@ -308727,7 +310438,8 @@ backup_data = {
             "bp": 1,
             "type": "Fairy",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "searingsunrazesmash":
         {
@@ -308737,7 +310449,8 @@ backup_data = {
             "bp": 200,
             "type": "Steel",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         },
         "menacingmoonrazemaelstrom":
         {
@@ -308747,7 +310460,8 @@ backup_data = {
             "bp": 200,
             "type": "Ghost",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "lightthatburnsthesky":
         {
@@ -308757,7 +310471,8 @@ backup_data = {
             "bp": 200,
             "type": "Psychic",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Special"
         },
         "soulstealing7starstrike":
         {
@@ -308767,7 +310482,8 @@ backup_data = {
             "bp": 195,
             "type": "Ghost",
             "acc": 0,
-            "pp": 1
+            "pp": 1,
+            "category": "Physical"
         }
     }
 }
