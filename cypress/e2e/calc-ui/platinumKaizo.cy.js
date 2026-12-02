@@ -162,6 +162,19 @@ describe('Platinum Kaizo calc configuration', () => {
     })
   })
 
+  it('loads the JAK7 level-up moves and derives Marco\'s updated Miltank set', () => {
+    cy.window().then(win => {
+      const learnset = name => win.backup_data.poks[name].learnset_info.learnset
+      expect(learnset('Dewgong')).to.deep.include([34, 'Whirlpool'])
+      expect(learnset('Dewgong')).not.to.deep.include([1, 'Whirlpool'])
+      expect(learnset('Plusle')).to.deep.include([38, 'Discharge'])
+      expect(learnset('Glaceon')).to.deep.include([1, 'Gravity'])
+      expect(learnset('Glaceon')).not.to.deep.include([1, 'Ice Fang'])
+      const miltank = win.getTrainerSetsById(682).find(entry => entry.speciesName === 'Miltank')
+      expect(miltank.setData.moves).to.deep.equal(['Stomp', 'Milk Drink', 'Hammer Arm', 'Heal Bell'])
+    })
+  })
+
   it('keeps the existing URLs on Pumpkin Patch and loads Nightmare separately', () => {
     cy.window().then(win => {
       const variants = win.romhackCatalog.games['platinum-kaizo'].variants
