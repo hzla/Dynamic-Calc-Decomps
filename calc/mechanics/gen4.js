@@ -190,12 +190,16 @@ function calculateDPP(gen, attacker, defender, move, field) {
     if (typeEffectiveness === 0) {
         return result;
     }
+    // The ROM applies the 13/10 entries to damage without setting a type status flag.
+    var typeFlagEffectiveness = title === "Absolute SoulSilver: The End"
+        ? (type1Effectiveness === 1.3 ? 1 : type1Effectiveness) * (type2Effectiveness === 1.3 ? 1 : type2Effectiveness)
+        : typeEffectiveness;
     var ignoresWonderGuard = move.hasType('???') || move.named('Fire Fang') || (!scoresFutureSightAsSwitchMove && (move.named('Doom Desire') || move.named('Future Sight')));
     // Kaizo's post-KO scorer doesn't run the on-hit Dry Skin healing script.
     var ignoresDrySkin = isSwitchPreview && profile.id === 'platinum-kaizo';
     
 
-    if ((!ignoresWonderGuard && defender.hasAbility('Wonder Guard') && typeEffectiveness <= 1) ||
+    if ((!ignoresWonderGuard && defender.hasAbility('Wonder Guard') && typeFlagEffectiveness <= 1) ||
         (move.hasType('Fire') && defender.hasAbility('Flash Fire')) ||
         (move.hasType('Water') && (defender.hasAbility('Water Absorb') ||
             (!ignoresDrySkin && defender.hasAbility('Dry Skin')))) ||
@@ -624,12 +628,12 @@ function calculateDPP(gen, attacker, defender, move, field) {
             }
         }
         var filterMod = 1;
-        if (defender.hasAbility('Filter', 'Solid Rock') && typeEffectiveness > 1) {
+        if (defender.hasAbility('Filter', 'Solid Rock') && typeFlagEffectiveness > 1) {
             filterMod = 0.75;
             desc.defenderAbility = defender.ability;
         }
         var ebeltMod = 1;
-        if (attacker.hasItem('Expert Belt') && typeEffectiveness > 1) {
+        if (attacker.hasItem('Expert Belt') && typeFlagEffectiveness > 1) {
             ctx.state.modifierId = "expertBelt";
             var expertBeltMods = (0, romhack_helpers_1.applyValueHooks)(profile, "finalMods", ctx, []);
             ctx.state.modifierId = undefined;
@@ -643,13 +647,13 @@ function calculateDPP(gen, attacker, defender, move, field) {
             desc.attackerItem = attacker.item;
         }
         var tintedMod = 1;
-        if (attacker.hasAbility('Tinted Lens') && typeEffectiveness < 1) {
+        if (attacker.hasAbility('Tinted Lens') && typeFlagEffectiveness < 1) {
             tintedMod = 2;
             desc.attackerAbility = attacker.ability;
         }
         var berryMod = 1;
         if (typeChartMove.hasType((0, items_1.getBerryResistType)(defender.item)) &&
-            (typeEffectiveness > 1 || typeChartMove.hasType('Normal'))) {
+            (typeFlagEffectiveness > 1 || typeChartMove.hasType('Normal'))) {
             berryMod = 0.5;
             desc.defenderItem = defender.item;
         }

@@ -7,6 +7,7 @@ backupFiles = {
 	"Vintage White": "vw",
 	"Renegade Platinum": "rp",
 	"Sacred Gold/Storm Silver": "sgss",
+	"Absolute SoulSilver: The End": "absolutesoulsilver",
 	"Aether White 2": "aetherwhite",
 	"Wishy Washy White 2": "wishywashy",
 	"Wishy Washy White 2 Redux": "wishywashywhite2redux",

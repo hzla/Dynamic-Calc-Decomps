@@ -230,6 +230,7 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
                     if (!state.fixedDamage) score = g4SwitchDivide(score * 20, 10);
                     if (move.bp) { if (nve) nve = false; else se = true; }
                 }
+                if (pair.eff === 1.3 && !state.fixedDamage) score = g4SwitchDivide(score * 13, 10);
             });
         }
         if (defAbility("Wonder Guard") && !G4_WONDER_GUARD_CHARGE_MOVES.includes(move.name) && (!se || (se && nve)) && move.bp) {

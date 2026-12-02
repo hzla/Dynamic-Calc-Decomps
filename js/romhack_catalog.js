@@ -660,6 +660,21 @@
                 }
             ]
         },
+        "absolute-soulsilver": {
+            id: "absolute-soulsilver",
+            title: "Absolute SoulSilver: The End",
+            sourceTitle: "Absolute SoulSilver: The End",
+            coverImage: "",
+            description: "",
+            variants: [
+                {
+                    label: "SoulSilver Base Rom",
+                    source: "?data=absolutesoulsilver&gen=8&dmgGen=4&types=4",
+                    coverImage: "",
+                    description: ""
+                }
+            ]
+        },
         "sacred-gold-storm-silver": {
             id: "sacred-gold-storm-silver",
             title: "Sacred Gold/Storm Silver",
@@ -863,6 +878,7 @@
             title: "More Hacks",
             sortGames: "alphabetical",
             gameIds: [
+                "absolute-soulsilver",
                 "aether-white-2",
                 "ancestral-x",
                 "autumn-red",

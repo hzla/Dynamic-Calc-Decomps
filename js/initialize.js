@@ -658,7 +658,7 @@ function normalizeBackupDataTypeChart(candidate) {
 
 function normalizeBackupTypeChartValue(value) {
     const numberValue = Number(value);
-    if (numberValue === 0 || numberValue === 0.5 || numberValue === 1 || numberValue === 2) {
+    if (numberValue === 0 || numberValue === 0.5 || numberValue === 1 || numberValue === 1.3 || numberValue === 2) {
         return numberValue;
     }
     return null;
@@ -1481,6 +1481,17 @@ function setGameSettings(title) {
     $('.unbound-effects').show()
     $('label[for="snow"]').show().removeClass('btn-right').addClass('btn-mid')
     $('label[for="hail"]').show()
+  } else if (title === "Absolute SoulSilver: The End") {
+    gameGen = 4
+    settings.damageGen = 4
+    settings.gameSwitchIn = 4
+    if (!settings.noSwitch) settings.switchIn = 4
+    settings.sourceType = "full"
+    settings.typeChart = 4
+    settings.critGen = 4
+    settings.readIncludes = true
+    showDex = true
+    $('label[for="snow"]').hide()
   } else if (title.includes("Sterling Silver") || title.includes("Sacred Gold")) {
     gameGen = 4
     settings.damageGen = 4
