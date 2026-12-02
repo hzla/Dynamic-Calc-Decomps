@@ -190,6 +190,13 @@ function calculateDPP(gen, attacker, defender, move, field) {
     if (typeEffectiveness === 0) {
         return result;
     }
+    var typeMatchups = [{ type: defender.types[0], eff: type1Effectiveness }];
+    if (defender.types[1]) {
+        typeMatchups.push({ type: defender.types[1], eff: type2Effectiveness });
+        (0, gen4_switch_1.sortG4TypeMatchups)(title, typeChartMove.type, typeMatchups);
+    }
+    var firstEffectiveness = typeMatchups[0].eff;
+    var secondEffectiveness = typeMatchups[1] ? typeMatchups[1].eff : 1;
     // The ROM applies the 13/10 entries to damage without setting a type status flag.
     var typeFlagEffectiveness = title === "Absolute SoulSilver: The End"
         ? (type1Effectiveness === 1.3 ? 1 : type1Effectiveness) * (type2Effectiveness === 1.3 ? 1 : type2Effectiveness)
@@ -659,8 +666,8 @@ function calculateDPP(gen, attacker, defender, move, field) {
         }
         desc.g4Phase2BaseDamage = baseDamage;
         desc.g4Phase2StabMod = stabMod;
-        desc.g4Phase2Type1Effectiveness = type1Effectiveness;
-        desc.g4Phase2Type2Effectiveness = type2Effectiveness;
+        desc.g4Phase2Type1Effectiveness = firstEffectiveness;
+        desc.g4Phase2Type2Effectiveness = secondEffectiveness;
         desc.g4Phase2FilterMod = filterMod;
         desc.g4Phase2ExpertBeltMod = ebeltMod;
         desc.g4Phase2MetronomeMod = metronomeMod;
@@ -670,8 +677,8 @@ function calculateDPP(gen, attacker, defender, move, field) {
         for (var i = 0; i < 16; i++) {
             damage[i] = Math.floor((baseDamage * (85 + i)) / 100);
             damage[i] = Math.floor(damage[i] * stabMod);
-            damage[i] = Math.floor(damage[i] * type1Effectiveness);
-            damage[i] = Math.floor(damage[i] * type2Effectiveness);
+            damage[i] = (0, gen4_switch_1.applyG4TypeEffectiveness)(damage[i], firstEffectiveness);
+            damage[i] = (0, gen4_switch_1.applyG4TypeEffectiveness)(damage[i], secondEffectiveness);
             damage[i] = Math.floor(damage[i] * filterMod);
             damage[i] = Math.floor(damage[i] * ebeltMod);
             damage[i] = Math.floor(damage[i] * metronomeMod);

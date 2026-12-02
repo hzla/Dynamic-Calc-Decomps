@@ -58,6 +58,59 @@ describe('Absolute SoulSilver: The End', () => {
     })
   })
 
+  it('imports the correct levels and forms for party and boxed Rotom', () => {
+    cy.clearLocalStorage()
+    cy.visit('/?data=absolutesoulsilver&view=calculator')
+    cy.window({timeout: 30000}).should(win => {
+      expect(win.eval('initializing || changingSets')).to.eq(false)
+      expect(win.eval('sav_pok_growths[479]')).to.eq(5)
+    })
+
+    const forms = ['Rotom-Heat', 'Rotom-Wash', 'Rotom-Frost', 'Rotom-Fan', 'Rotom-Mow']
+    const levels = [50, 49, 50, 49, 50]
+    cy.window().then(win => {
+      const save = new Uint8Array(0x80000)
+      const view = new DataView(save.buffer)
+      view.setUint32(0xF628 - 16, 1, true)
+      view.setUint32(0xF700 + 0x12310 - 16, 1, true)
+      save[0x94] = 2
+
+      const characterIds = Object.fromEntries(Object.entries(win.textTable).map(([id, char]) => [char, Number(id)]))
+      forms.forEach((_, index) => {
+        const inParty = index < 2
+        const offset = inParty ? 0x98 + index * 236 : 0xF700 + (index - 2) * 136
+        const words = Array(64).fill(0)
+        const exp = levels[index] === 50 ? 156250 : 156249
+        words[0] = 479 // All appliances store the same species ID.
+        words[4] = exp & 0xFFFF
+        words[5] = exp >>> 16
+        words[28] = ((index + 1) << 3) | 4
+        words.splice(32, 6, ...Array.from('Rotom', char => characterIds[char]), 0xFFFF)
+        const checksum = win.getDsPkmChecksum(words)
+        view.setUint16(offset + 6, checksum, true)
+        win.encryptData(words, checksum).forEach((word, i) => view.setUint16(offset + 8 + i * 2, word, true))
+        if (inParty) {
+          const stats = Array(50).fill(0)
+          stats[2] = 53 // A stale party level must not replace the EXP-derived level.
+          win.encryptData(stats, 0, 50).forEach((word, i) => view.setUint16(offset + 136 + i * 2, word, true))
+        }
+      })
+
+      cy.get('#save-upload-g45').selectFile({
+        contents: Cypress.Buffer.from(save), fileName: 'absolute-soulsilver-rotom.sav',
+      }, {force: true})
+    })
+
+    cy.window().should(win => {
+      const sets = JSON.parse(win.localStorage.customsets || '{}')
+      forms.forEach((form, index) => {
+        expect(sets[form]?.['My Box']?.level, form).to.eq(levels[index])
+        if (index < 2) expect(win.partyMons[form], form).to.eq(index)
+        else expect(win.boxPokOffsets[form]?.offset, form).to.eq(0xF700 + (index - 2) * 136)
+      })
+    })
+  })
+
   if (Cypress.env('ddexUrl')) {
     it('loads the bundled English Dex and the Route 29 encounters', () => {
       cy.visit(`${Cypress.env('ddexUrl')}/?game=absolutesoulsilver`)

@@ -6,9 +6,7 @@ var switchResult = require("../result");
 var switchMove = require("../move");
 var switchUtil = require("./util");
 
-// pokeplatinum battle_lib.c: CleanupFaintedMon, CalcMoveDamage, ApplyTypeChart.
-// This is the post-KO AI's calculation, including its two u8 score assignments.
-// Normal battle scripts (entry abilities, berries, Life Orb, etc.) do not run.
+// The battle engine rounds after each matching entry in the ROM's type table.
 var G4_CHART_ORDER = {
     Normal: ["Rock", "Steel", "Ghost"],
     Fire: ["Fire", "Water", "Grass", "Ice", "Bug", "Rock", "Dragon", "Steel"],
@@ -26,6 +24,13 @@ var G4_CHART_ORDER = {
     Ghost: ["Normal", "Psychic", "Dark", "Steel", "Ghost"],
     Dragon: ["Dragon", "Steel"], Dark: ["Fighting", "Psychic", "Ghost", "Dark", "Steel"],
     Steel: ["Fire", "Water", "Electric", "Ice", "Rock", "Steel"]
+};
+// Only these four rows differ from vanilla in Absolute SoulSilver's overlay 12.
+var G4_ABSOLUTE_SOULSILVER_CHART_ORDER = {
+    Poison: ["Grass", "Poison", "Ground", "Rock", "Ghost", "Steel", "Water"],
+    Ghost: ["Normal", "Psychic", "Dark", "Ghost"],
+    Dark: ["Fighting", "Psychic", "Ghost", "Dark"],
+    Steel: ["Fighting", "Fire", "Water", "Electric", "Ice", "Rock", "Steel"]
 };
 var G4_TYPE_IDS = ["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "???",
     "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark", "Fairy"];
@@ -46,6 +51,23 @@ function g4SwitchDivide(value, divisor) {
     return value ? Math.max(1, Math.floor(value / divisor)) : 0;
 }
 
+function sortG4TypeMatchups(title, moveType, matchups) {
+    var order = G4_CHART_ORDER[moveType] || G4_TYPE_IDS;
+    if (title === "Absolute SoulSilver: The End") {
+        order = G4_ABSOLUTE_SOULSILVER_CHART_ORDER[moveType] || order;
+    } else if (title === "Renegade Platinum") {
+        order = G4_TYPE_IDS;
+    }
+    return matchups.sort(function (a, b) { return order.indexOf(a.type) - order.indexOf(b.type); });
+}
+
+function applyG4TypeEffectiveness(damage, effectiveness) {
+    if (damage === 0 || effectiveness === 0) return 0;
+    var scaled = effectiveness === 1.3 ? damage * 13 / 10 : damage * effectiveness;
+    return Math.max(1, Math.floor(scaled));
+}
+
+// The post-KO AI uses two u8 score assignments and skips normal battle scripts.
 function calculateDPPPostKO(gen, attacker, defender, move, field) {
     return calculateDPPAiCore(gen, attacker, defender, move, field, null);
 }
@@ -212,8 +234,7 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
         if (type === "Dark" && chartType === "Psychic" && state.defenderMiracleEye) eff = 1;
         return { type: type, eff: eff };
     });
-    var order = typeof TITLE === "string" && TITLE === "Renegade Platinum" ? G4_TYPE_IDS : G4_CHART_ORDER[chartType] || G4_TYPE_IDS;
-    pairs.sort(function (a, b) { return order.indexOf(a.type) - order.indexOf(b.type); });
+    sortG4TypeMatchups(typeof TITLE === "string" ? TITLE : "", chartType, pairs);
     desc.g4Phase2Type1Effectiveness = pairs[0] ? pairs[0].eff : 1;
     desc.g4Phase2Type2Effectiveness = pairs[1] ? pairs[1].eff : 1;
     if (!move.named("Struggle")) {
@@ -222,15 +243,15 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
         } else {
             pairs.forEach(function (pair) {
                 if (pair.eff === 0) { score = 0; immune = true; se = nve = false; }
+                if (!state.fixedDamage && (pair.eff === 0.5 || pair.eff === 2 || pair.eff === 1.3)) {
+                    score = applyG4TypeEffectiveness(score, pair.eff);
+                }
                 if (pair.eff === 0.5) {
-                    if (!state.fixedDamage) score = g4SwitchDivide(score * 5, 10);
                     if (move.bp) { if (se) se = false; else nve = true; }
                 }
                 if (pair.eff === 2) {
-                    if (!state.fixedDamage) score = g4SwitchDivide(score * 20, 10);
                     if (move.bp) { if (nve) nve = false; else se = true; }
                 }
-                if (pair.eff === 1.3 && !state.fixedDamage) score = g4SwitchDivide(score * 13, 10);
             });
         }
         if (defAbility("Wonder Guard") && !G4_WONDER_GUARD_CHARGE_MOVES.includes(move.name) && (!se || (se && nve)) && move.bp) {
@@ -254,3 +275,5 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
 }
 exports.calculateDPPPostKO = calculateDPPPostKO;
 exports.calculateDPPMoveChoice = calculateDPPMoveChoice;
+exports.sortG4TypeMatchups = sortG4TypeMatchups;
+exports.applyG4TypeEffectiveness = applyG4TypeEffectiveness;

@@ -1467,11 +1467,19 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
     
     
 
-    var exp_table = expTables[resolveDsSavGrowthRateBySpeciesId(decryptedData[mon_data_offset])]
+    var exp_table = expTables[resolveDsSavGrowthRateBySpeciesId(rawSpeciesId)]
     const partyLevel = is_party && useStoredPartyLevel ? decryptedBattleStats[partySlotIndex][2] & 0xFF : 0;
-    var level = partyLevel >= 1 && partyLevel <= 100 ? partyLevel : resolveSavLevelFromExperience(mon_name, exp);
-    if (!Number.isFinite(level)) {
+    var level;
+    if (partyLevel >= 1 && partyLevel <= 100) {
+        level = partyLevel;
+    } else if (exp_table && typeof TITLE === "string" && TITLE === "Absolute SoulSilver: The End") {
+        // HGSS uses the stored species ID for EXP, even when the display name is a form.
         level = get_level(exp_table, exp);
+    } else {
+        level = resolveSavLevelFromExperience(mon_name, exp);
+        if (!Number.isFinite(level)) {
+            level = get_level(exp_table, exp);
+        }
     }
     var ability = getDsSaveEntry(sav_abilities, decryptedData[mon_data_offset + 6] >> 8 & 0xFF, unmapped?.abilities)
     var parsedMoveNames = []
