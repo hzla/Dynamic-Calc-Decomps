@@ -4504,11 +4504,13 @@ var stickyMoves = (function () {
 })();
 
 function isPokeInfoGrounded(pokeInfo) {
-	return $("#gravity").prop("checked") || (
+	const ability = pokeInfo.find(".ability").val();
+	const item = pokeInfo.find(".item").val();
+	return $("#gravity").prop("checked") || (ability === "Eelevate" && calc.hasLevitateEffect(ability) && item === "Iron Ball") || (
 		pokeInfo.find(".type1").val() !== "Flying" &&
         pokeInfo.find(".type2").val() !== "Flying" &&
-        pokeInfo.find(".ability").val() !== "Levitate" &&
-        pokeInfo.find(".item").val() !== "Air Balloon"
+        !calc.hasLevitateEffect(ability) &&
+        item !== "Air Balloon"
 	);
 }
 

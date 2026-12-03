@@ -37,6 +37,23 @@ describe('Hardlove Gold beta', () => {
     })
   })
 
+  it('models Gentleman Edward’s Eelevate and lets Ground moves hit under Gravity', () => {
+    cy.window().then(win => {
+      const team = win.getTrainerSetsById(231)
+      expect(team.find(set => set.speciesName === 'Eelektross-Mega').setData.ability).to.eq('Eelevate')
+      const gen = win.eval('gen')
+      const attacker = new win.calc.Pokemon(gen, 'Garchomp', {ability: 'Rough Skin'})
+      const defender = new win.calc.Pokemon(gen, 'Eelektross-Mega', {ability: 'Eelevate'})
+      const earthquake = new win.calc.Move(gen, 'Earthquake')
+      const field = win.createField()
+      expect(win.calc.calculate(gen, attacker, defender, earthquake, field).range()).to.deep.eq([0, 0])
+      expect(win.canTrap({ability: 'Arena Trap'}, defender, field)).to.eq(false)
+      field.isGravity = true
+      expect(win.calc.calculate(gen, attacker, defender, earthquake, field).range()[0]).to.be.greaterThan(0)
+      expect(win.canTrap({ability: 'Arena Trap'}, defender, field)).to.eq(true)
+    })
+  })
+
   it('links the supplied trainer IDs in order for Prev and Next', () => {
     cy.window().then(win => {
       const order = win.npoint_data.order
@@ -284,6 +301,9 @@ if (Cypress.env('ddexUrl')) {
       cy.window({timeout: 30000}).should(win => {
         expect(win.overrides?.poks?.['Walking Wake']?.name).to.eq('Walking Wake')
         expect(win.BattleMovedex?.meteorassault?.basePower).to.eq(170)
+        expect(win.BattleLearnsets?.venusaur?.learnset?.seedbomb).to.include('M')
+        expect(win.BattleLearnsets?.venusaur?.learnset?.terrainpulse || []).not.to.include('M')
+        expect(win.BattleLearnsets?.ponytagalar?.learnset?.expandingforce || []).not.to.include('T')
         expect(win.localStorage.game).to.eq('hardlove')
         expect(win.BattleSearchIndex?.some(row => row[0] === 'infinitecandy' && row[1] === 'item')).to.eq(true)
       })

@@ -48,10 +48,14 @@ var EV_ITEMS = [
     'Power Lens',
     'Power Weight',
 ];
+function hasLevitateEffect(ability) {
+    return ability === 'Levitate' || (ability === 'Eelevate' && typeof TITLE === 'string' && TITLE === 'Hardlove Gold');
+}
+exports.hasLevitateEffect = hasLevitateEffect;
 function isGrounded(pokemon, field) {
     return (field.isGravity || pokemon.hasItem('Iron Ball') ||
         (!pokemon.hasType('Flying') &&
-            !pokemon.hasAbility('Levitate') &&
+            !hasLevitateEffect(pokemon.ability) &&
             !pokemon.hasItem('Air Balloon')));
 }
 exports.isGrounded = isGrounded;

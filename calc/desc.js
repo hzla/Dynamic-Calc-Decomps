@@ -258,7 +258,7 @@ function getKOChance(gen, attacker, defender, move, field, damageObj, err, norma
     if (damage[0] >= defender.maxHP() && move.timesUsed === 1 && move.timesUsedWithMetronome === 1) {
         return { chance: 1, n: 1, text: 'guaranteed OHKO' };
     }
-    var hazards = getHazards(gen, defender, field.defenderSide);
+    var hazards = getHazards(gen, defender, field);
     var eot = getEndOfTurn(gen, attacker, defender, move, field);
     var toxicCounter = defender.hasStatus('tox') && !defender.hasAbility('Magic Guard', 'Poison Heal') && !blocksIndirect(defender, 1)
         ? defender.toxicCounter : 0;
@@ -412,7 +412,8 @@ function isTrappingMove(move) {
 function blocksIndirect(mon, source) {
     return Boolean(mon.pokewebIndirectImmunity & (1 << source));
 }
-function getHazards(gen, defender, defenderSide) {
+function getHazards(gen, defender, field) {
+    var defenderSide = field.defenderSide;
     var damage = 0;
     var texts = [];
     if (defender.hasItem('Heavy-Duty Boots')) {
@@ -438,6 +439,7 @@ function getHazards(gen, defender, defenderSide) {
     }
     if (!defender.hasType('Flying') &&
         !defender.hasAbility('Magic Guard', 'Levitate') && !blocksIndirect(defender, 9) &&
+        !((0, util_2.hasLevitateEffect)(defender.ability) && !(0, util_2.isGrounded)(defender, field)) &&
         !defender.hasItem('Air Balloon')) {
         if (defenderSide.spikes === 1) {
             damage += Math.floor(defender.maxHP() / 8);

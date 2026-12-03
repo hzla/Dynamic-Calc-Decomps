@@ -1815,7 +1815,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?hardlove-opening';
+  script.src= './js/shared_controls.js?hardlove-eelevate';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);

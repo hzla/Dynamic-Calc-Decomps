@@ -430,6 +430,11 @@ function get_next_in_g4() {
             if (p1.ability == 'Levitate' && mov_data["type"] == "Ground") {
                 isSE = false
             }
+            if (mov_data.type === 'Ground' && p1.ability === 'Eelevate' && calc.hasLevitateEffect(p1.ability) &&
+                !p1field.isGravity && !p1.hasItem('Iron Ball') && mov_name !== 'Thousand Arrows' &&
+                !['Mold Breaker', 'Teravolt', 'Turboblaze'].includes(pok_data.ability)) {
+                isSE = false
+            }
 
             if (isSE && !full_immune) {
                 se_mons.push([trainer_pok, 0, mov_name, sub_index, pok_data["moves"], effectiveness, '', '', expYield, exact_phase1_score_40])

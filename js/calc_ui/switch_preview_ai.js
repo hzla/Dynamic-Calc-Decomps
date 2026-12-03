@@ -1,4 +1,4 @@
-function canTrap(trapper, target) {
+function canTrap(trapper, target, field) {
     if (target.types.includes("Ghost")) return false;
 
     if (trapper.ability == "Shadow Tag") {
@@ -6,7 +6,9 @@ function canTrap(trapper, target) {
     }
 
     if (trapper.ability == "Magnet Pull" && target.types.includes("Steel")) return true;
-    if (trapper.ability == "Arena Trap" && target.ability != "Levitate" && !target.types.includes("Flying")) return true;
+    if (trapper.ability == "Arena Trap" && target.ability != "Levitate" && !target.types.includes("Flying")) {
+        return target.ability !== "Eelevate" || !calc.hasLevitateEffect(target.ability) || field?.isGravity || target.item === "Iron Ball";
+    }
 
     return false;
 }
@@ -157,7 +159,7 @@ function postKoMatchupData(attackerVDefenderResults, defenderVAttackerResults, i
 
     let isRevenge = false
     let isThreaten = false
-    let isTrapper = canTrap(defender, attacker)
+    let isTrapper = canTrap(defender, attacker, attackerField)
     let highestDmgDealt = 0
     let bestMove = "(None)"
     let attackerBestMove = "(None)"

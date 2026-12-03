@@ -2,6 +2,7 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const calc = require("../calc/index");
@@ -50,8 +51,8 @@ function fields(value) {
     }));
 }
 
-function table(file, symbol) {
-    const text = clean(read(file)).replace(/^\s*#.*$/gm, "");
+function parseTable(input, symbol) {
+    const text = clean(input).replace(/^\s*#.*$/gm, "");
     const start = new RegExp("\\b" + symbol + "\\s*(?:\\[[^\\]]*\\]\\s*)*=\\s*\\{").exec(text);
     assert(start, "Table missing: " + symbol);
     const value = text.slice(start.index + start[0].length - 1).split(/^};/m)[0].trimEnd() + "}";
@@ -60,6 +61,26 @@ function table(file, symbol) {
         assert(match, "Unrecognized table entry: " + entry.slice(0, 80));
         return match.slice(1);
     }));
+}
+
+function table(file, symbol) {
+    return parseTable(read(file), symbol);
+}
+
+function buildCompatibilityTables() {
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), "hardlove-compat-"));
+    const machines = path.join(temp, "machines.c");
+    const tutors = path.join(temp, "tutors.c");
+    try {
+        execFileSync("python3", ["scripts/build_learnsets.py", "--learnsets", "data/learnsets/learnsets.json",
+            "--machineout", machines, "--tutorout", tutors], {cwd: source});
+        return {
+            tms: parseTable(fs.readFileSync(machines, "utf8"), "MachineMoveLearnsets"),
+            tutors: parseTable(fs.readFileSync(tutors, "utf8"), "TutorLearnsets"),
+        };
+    } finally {
+        fs.rmSync(temp, {recursive: true, force: true});
+    }
 }
 
 const macros = new Map();
@@ -488,6 +509,7 @@ if (output === "--ddex") {
     const buildDdex = require("./hardlove-ddex.cjs");
     const dex = buildDdex({backup, species, speciesName, speciesNames, moves, movesBySymbol, encounters, encounterNames,
         number, table, fields, initializer, text, readName, itemName, moveName, type, title, id, read,
+        compatibility: buildCompatibilityTables(),
         readStarters: () => execFileSync("git", ["-C", source, "show", "HEAD:src/starters.c"], {encoding: "utf8"})});
     fs.writeFileSync(orderOutput, JSON.stringify(dex) + "\n");
     console.log(`Exported Hardlove Gold Dex data from ${revision} to ${orderOutput}`);

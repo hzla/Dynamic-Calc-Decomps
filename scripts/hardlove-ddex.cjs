@@ -21,13 +21,40 @@ const displayNameExists = name => typeof name === "string" && /[a-z]/i.test(name
 
 module.exports = function buildHardloveDdex(ctx) {
     const {backup, species, speciesName, speciesNames, moves, movesBySymbol, encounters, encounterNames,
-        number, table, fields, initializer, text, readName, itemName, moveName, type, title, id, read, readStarters} = ctx;
+        number, table, fields, initializer, text, readName, itemName, moveName, type, title, id, read, readStarters,
+        compatibility} = ctx;
     const output = {poks: {}, moves: {}, abilities: {}, items: {}, encs: {rates: {}}, sourceRevision: backup.sourceRevision};
     const numById = new Map(backup.includes.poks.flatMap((key, index) => key ? [[key, index]] : []));
-    const learnsetFor = key => {
-        const {ls = [], tms = [], tutors = [], egg = []} = backup.learnsets[key] || {};
+    // Match the slot ordering used by the upstream learnset builder, including unused slots.
+    function moveSlots(file, declaration, firstPerLine) {
+        const source = read(file).split(declaration)[1]?.split("};")[0];
+        assert(source, `Missing move slot table in ${file}`);
+        return source.split(/\r?\n/).flatMap(line => {
+            const matches = line.match(/\bMOVE_[A-Z0-9_]+/g) || [];
+            return firstPerLine ? matches.slice(0, 1) : matches;
+        });
+    }
+    const slots = {
+        tms: moveSlots("data/MachineMoves.c", "const u16 sMachineMoves[]", false),
+        tutors: moveSlots("src/field/move_tutor.c", "TutorMove sTutorMoves[]", true),
+    };
+    function compatibleMoves(kind, symbol) {
+        const row = compatibility[kind][symbol];
+        if (!row) return []; // Uninitialized ROM table entries have no compatibility.
+        const words = initializer(row).map(number);
+        assert.equal(words.length, Math.ceil(slots[kind].length / 32), `${kind} slot count mismatch for ${symbol}`);
+        return [...new Set(slots[kind].flatMap((move, index) => {
+            if (!((words[index >>> 5] >>> (index & 31)) & 1)) return [];
+            assert(movesBySymbol.has(move), `Missing ${kind} move: ${move}`);
+            const name = movesBySymbol.get(move);
+            return Object.hasOwn(backup.moves, name) ? [name] : [];
+        }))];
+    }
+    const learnsetFor = (key, symbol) => {
+        const {ls = [], egg = []} = backup.learnsets[key] || {};
         const actual = name => Object.hasOwn(backup.moves, name);
-        return {learnset: ls.filter(([, name]) => actual(name)), tms: tms.filter(actual), tutors: tutors.filter(actual), eggMoves: egg.filter(actual)};
+        return {learnset: ls.filter(([, name]) => actual(name)), tms: compatibleMoves("tms", symbol),
+            tutors: compatibleMoves("tutors", symbol), eggMoves: egg.filter(actual)};
     };
     for (const [symbol, raw] of Object.entries(species)) {
         const name = speciesNames.get(symbol);
@@ -42,7 +69,7 @@ module.exports = function buildHardloveDdex(ctx) {
             bs: mon.bs, types: mon.types, catchRate: number(data.catchRate), weightkg: mon.weightkg,
             abs: [0, 1, 2].map(slot => mon.abs[slot] === "None" ? "-" : mon.abs[slot] || "-"),
             items: [itemName(held.common) || null, itemName(held.rare) || null, null],
-            learnset_info: learnsetFor(backup.learnsets[key] || !base ? key : id(base)), prevo: "",
+            learnset_info: learnsetFor(backup.learnsets[key] || !base ? key : id(base), symbol), prevo: "",
         };
         if (base) {
             output.poks[name].baseSpecies = base;

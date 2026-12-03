@@ -80,6 +80,8 @@ var index_1 = require("./data/index");
 __createBinding(exports, index_1, "Generations");
 var util_1 = require("./util");
 __createBinding(exports, util_1, "toID");
+var mechanicsUtil = require("./mechanics/util");
+__createBinding(exports, mechanicsUtil, "hasLevitateEffect");
 var abilities_1 = require("./data/abilities");
 __createBinding(exports, abilities_1, "ABILITIES");
 var items_1 = require("./data/items");
