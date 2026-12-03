@@ -1608,7 +1608,7 @@ function setGameSettings(title) {
     settings.typeChart = 5;
     settings.sourceType = "full"
     save_expansion = false,
-    showDex = title == "Vintage White Plus"
+    showDex = true
     showAI = true
     $('label[for="snow"]').hide()
   } else if (title == "Hardlove Gold" || title == "Heart Gold Engine Rom") {

@@ -43,10 +43,8 @@ describe('Vintage White Original variant', () => {
     cy.screenshot('vintage-white-variants')
   })
 
-  it('loads master data and trainer order with Gen 5 mechanics and no Dex', () => {
-    cy.intercept('GET', '**/backups/vw.js*').as('originalData')
+  it('keeps the original Gen 5 data and trainer order and opens its own Dex', () => {
     cy.visit(originalUrl)
-    cy.wait('@originalData').its('response.statusCode').should('be.oneOf', [200, 304])
     waitForCalc('Vintage White')
     cy.window().then(win => {
       const settings = win.eval('settings')
@@ -61,14 +59,16 @@ describe('Vintage White Original variant', () => {
       expect(win.eval('save_expansion')).to.eq(false)
       expect(win.baseGame).to.eq('BW')
       expect(win.eval('baseVersion')).to.eq('BW')
-      expect(win.eval('showDex')).to.eq(false)
+      expect(win.eval('showDex')).to.eq(true)
+      expect(win.getDexGameQuery()).to.eq('game=vintagewhite')
       expect(Object.keys(win.backup_data.poks)).to.have.length(666)
       expect(Object.keys(win.backup_data.order)).to.have.length(391)
       expect(win.backup_data.order[1]).to.deep.eq({ id: 1, next: 2, prev: 64 })
     })
-    cy.get('#main-nav-dex, #open-dex, #dex-show').should('not.be.visible')
     cy.get('#read-save').should('be.visible')
     cy.screenshot('vintage-white-original')
+    cy.get('#main-nav-dex').should('be.visible').click()
+    cy.get('#dex-view-frame-slot iframe').should('have.attr', 'src').and('match', /[?&]game=vintagewhite(&|$)/)
   })
 
   it('navigates forward and backward using the original trainer order', () => {
@@ -93,7 +93,7 @@ describe('Vintage White Original variant', () => {
     waitForCalc('Vintage White')
     cy.window().then(win => {
       expect(win.backup_data.order[2].next).to.eq(85)
-      expect(win.eval('showDex')).to.eq(false)
+      expect(win.getDexGameQuery()).to.eq('game=vintagewhite')
     })
   })
 
@@ -111,3 +111,29 @@ describe('Vintage White Original variant', () => {
     cy.get('#main-nav-dex').should('be.visible')
   })
 })
+
+if (Cypress.env('ddexUrl')) {
+  describe('Vintage White companion Dexes', () => {
+    for (const { slug, title, hp, spin } of [
+      { slug: 'vintagewhite', title: 'Vintage White Dex', hp: 50, spin: 20 },
+      { slug: 'vintagewhiteplus', title: 'Vintage White+ Dex', hp: 110, spin: 50 },
+    ]) {
+      it(`loads ${title} with the correct stats and search index`, () => {
+        cy.visit(`${Cypress.env('ddexUrl')}/?game=${slug}`)
+        cy.title({ timeout: 30000 }).should('eq', title)
+        const checkDex = win => {
+          expect(win.localStorage.game).to.eq(slug)
+          expect(win.BattlePokedex?.delibird?.baseStats?.hp).to.eq(hp)
+          expect(win.BattleMovedex?.rapidspin?.basePower).to.eq(spin)
+          expect(win.BattleSearchIndex?.some(row => row[0] === 'coldstorage' && row[1] === 'location')).to.eq(true)
+        }
+        cy.window({ timeout: 30000 }).should(checkDex)
+        if (slug === 'vintagewhite') {
+          cy.visit(`${Cypress.env('ddexUrl')}/`)
+          cy.title({ timeout: 30000 }).should('eq', title)
+          cy.window({ timeout: 30000 }).should(checkDex)
+        }
+      })
+    }
+  })
+}
