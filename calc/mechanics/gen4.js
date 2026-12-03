@@ -356,7 +356,8 @@ function calculateDPP(gen, attacker, defender, move, field) {
             basePower = Math.floor(basePower * 1.5);
             desc.isHelpingHand = true;
         }
-        if ((attacker.hasAbility('Technician') && basePower <= 60 && !(!isSwitchPreview && move.named('Pursuit') && field.defenderSide.isSwitching))) {
+        if (attacker.hasAbility('Technician') && basePower <= 60 && !move.named('Struggle') &&
+            !(!isSwitchPreview && move.named('Pursuit') && field.defenderSide.isSwitching)) {
             basePower = Math.floor(basePower * 1.5);
             desc.attackerAbility = attacker.ability;
         }
@@ -513,20 +514,27 @@ function calculateDPP(gen, attacker, defender, move, field) {
         desc.defenseEVs = "";
         var defense = defender.rawStats[defenseStat];
         var defenseBoost = defender.boosts[defenseStat];
+        var halveDefense = isPhysical && move.named('Explosion', 'Self-Destruct');
         if (field.defenderSide.isPowerTrick && isPhysical) {
             desc.isPowerTrickDefender = true;
         }
-        if (attacker.hasAbility('Unaware')) {
-            desc.attackerAbility = attacker.ability;
-        }
-        else if (defender.hasAbility('Simple')) {
-            defense = getSimpleModifiedStat(defense, defenseBoost);
-            desc.defenderAbility = defender.ability;
-            desc.defenseBoost = defenseBoost;
-        }
-        else if (defenseBoost < 0 || (!isCritical && defenseBoost > 0)) {
-            defense = (0, util_1.getModifiedStat)(defense, defenseBoost);
-            desc.defenseBoost = defenseBoost;
+        var applyDefenseStage = function (value) {
+            if (attacker.hasAbility('Unaware')) {
+                desc.attackerAbility = attacker.ability;
+            }
+            else if (defender.hasAbility('Simple')) {
+                desc.defenderAbility = defender.ability;
+                desc.defenseBoost = defenseBoost;
+                return getSimpleModifiedStat(value, defenseBoost);
+            }
+            else if (defenseBoost < 0 || (!isCritical && defenseBoost > 0)) {
+                desc.defenseBoost = defenseBoost;
+                return (0, util_1.getModifiedStat)(value, defenseBoost);
+            }
+            return value;
+        };
+        if (!halveDefense) {
+            defense = applyDefenseStage(defense);
         }
         if (defender.hasAbility('Marvel Scale') && defender.status && isPhysical) {
             defense = Math.floor(defense * 1.5);
@@ -555,8 +563,9 @@ function calculateDPP(gen, attacker, defender, move, field) {
             defense = Math.floor(defense * 1.5);
             desc.weather = field.weather;
         }
-        if (move.named('Explosion') || move.named('Self-Destruct')) {
-            defense = Math.floor(defense * 0.5);
+        if (halveDefense) {
+            // The cartridge halves Defense after raw modifiers, before stat stages.
+            defense = applyDefenseStage(Math.floor(defense / 2));
         }
         if (defense < 1) {
             defense = 1;
@@ -619,6 +628,11 @@ function calculateDPP(gen, attacker, defender, move, field) {
             ctx.state.profileModifierApplied = undefined;
             desc.attackerItem = attacker.item;
         }
+        if (!isSwitchPreview && attacker.hasItem('Metronome') && move.timesUsedWithMetronome >= 1) {
+            var metronomeTurns = Math.min(10, Math.floor(move.timesUsedWithMetronome));
+            baseDamage = Math.floor(baseDamage * (10 + metronomeTurns) / 10);
+            desc.attackerItem = attacker.item;
+        }
         if (!isSwitchPreview && move.named('Pursuit') && field.defenderSide.isSwitching) {
             baseDamage = Math.floor(baseDamage * 2);
             desc.isSwitching = 'out';
@@ -647,12 +661,6 @@ function calculateDPP(gen, attacker, defender, move, field) {
             ebeltMod = expertBeltMods[0] || 1.2;
             desc.attackerItem = attacker.item;
         }
-        var metronomeMod = 1;
-        if (attacker.hasItem('Metronome') && move.timesUsedWithMetronome >= 1) {
-            var timesUsedWithMetronome = Math.floor(move.timesUsedWithMetronome);
-            metronomeMod = timesUsedWithMetronome <= 9 ? 1 + timesUsedWithMetronome * 0.1 : 2;
-            desc.attackerItem = attacker.item;
-        }
         var tintedMod = 1;
         if (attacker.hasAbility('Tinted Lens') && typeFlagEffectiveness < 1) {
             tintedMod = 2;
@@ -670,7 +678,6 @@ function calculateDPP(gen, attacker, defender, move, field) {
         desc.g4Phase2Type2Effectiveness = secondEffectiveness;
         desc.g4Phase2FilterMod = filterMod;
         desc.g4Phase2ExpertBeltMod = ebeltMod;
-        desc.g4Phase2MetronomeMod = metronomeMod;
         desc.g4Phase2TintedMod = tintedMod;
         desc.g4Phase2BerryMod = berryMod;
         var damage = [];
@@ -681,7 +688,6 @@ function calculateDPP(gen, attacker, defender, move, field) {
             damage[i] = (0, gen4_switch_1.applyG4TypeEffectiveness)(damage[i], secondEffectiveness);
             damage[i] = Math.floor(damage[i] * filterMod);
             damage[i] = Math.floor(damage[i] * ebeltMod);
-            damage[i] = Math.floor(damage[i] * metronomeMod);
             damage[i] = Math.floor(damage[i] * tintedMod);
             damage[i] = Math.floor(damage[i] * berryMod);
             damage[i] = Math.max(1, damage[i]);

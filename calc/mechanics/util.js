@@ -707,7 +707,7 @@ function isQPActive(pokemon, field) {
         (pokemon.boostedStat !== 'auto'));
 }
 exports.isQPActive = isQPActive;
-function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMod, protect, isFrostbitten) {
+function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMod, protect, isFrostbitten, minimumBeforeFinalMod) {
     
     var damageAmount = Math.floor(OF32(baseAmount * (85 + i)) / 100);
     if (stabMod !== 4096)
@@ -719,7 +719,10 @@ function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMo
         damageAmount = pokeRound(OF32(damageAmount * 1024) / 4096);
 
 
-    return OF16(pokeRound(Math.max(1, OF32(damageAmount * finalMod) / 4096)));
+    // Gen 5 can round back down to zero when a final modifier reduces damage.
+    if (minimumBeforeFinalMod) damageAmount = Math.max(1, damageAmount);
+    var finalDamage = OF32(damageAmount * finalMod) / 4096;
+    return OF16(pokeRound(minimumBeforeFinalMod ? finalDamage : Math.max(1, finalDamage)));
 }
 exports.getFinalDamage = getFinalDamage;
 function getShellSideArmCategory(source, target, wonderRoomActive, weather) {

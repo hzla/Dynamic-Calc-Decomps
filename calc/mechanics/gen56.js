@@ -15,6 +15,7 @@ var pokewebRules = typeof PokewebCalcRules !== "undefined" ? PokewebCalcRules :
 
 function calculateBWXY(gen, attacker, defender, move, field) {
     var _a;
+    var isGen5 = (typeof gameGen === "number" ? gameGen : gen.num) === 5;
     var title = typeof TITLE === "string" ? TITLE : "";
     var hasHardloveGemBoost = (0, util_1.toID)(title).includes("hardlove");
     var sourceId = typeof params !== "undefined" && params && typeof params.get === "function" ? params.get("data") : "";
@@ -385,6 +386,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
     }
     const extraStrike = rules && pokewebRules.extraStrike(rules, fixedDamage, isSpread);
     if (extraStrike) desc.hits = 2;
+    var defenderSwitchingOut = field.defenderSide.isSwitching === true || field.defenderSide.isSwitching === 'out';
     var computeDamageArray = function (hitCount) {
         if (hitCount === void 0) { hitCount = 0; }
         var faster = attacker.stats.spe > defender.stats.spe;
@@ -394,13 +396,13 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         var hitIndex = hitCount + 1;
         switch (rules?.moveRule ? "" : move.name) {
             case 'Payback':
-                basePower = move.bp * (turnOrder === 'last' ? 2 : 1);
+                var targetMoved = turnOrder === 'last' && !(isGen5 && field.defenderSide.isSwitching === 'in');
+                basePower = move.bp * (targetMoved ? 2 : 1);
                 desc.moveBP = basePower;
                 break;
             case 'Pursuit':
-                var switching = field.defenderSide.isSwitching;
-                basePower = move.bp * (switching ? 2 : 1);
-                if (switching)
+                basePower = move.bp * (defenderSwitchingOut ? 2 : 1);
+                if (defenderSwitchingOut)
                     desc.isSwitching = 'out';
                 desc.moveBP = basePower;
                 break;
@@ -562,7 +564,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
             bpMods = (0, romhack_helpers_1.applyValueHooks)(profile, "basePowerMods", ctx, bpMods);
             ctx.state.modifierId = undefined;
         };
-        if ((attacker.hasAbility('Technician') && basePower <= 60 && !(move.named('Pursuit') && field.defenderSide.isSwitching)) ||
+        if ((attacker.hasAbility('Technician') && basePower <= 60 && !(move.named('Pursuit') && defenderSwitchingOut)) ||
             (attacker.hasAbility('Flare Boost') &&
                 attacker.hasStatus('brn') && move.category === 'Special') ||
             (attacker.hasAbility('Toxic Boost') &&
@@ -570,7 +572,8 @@ function calculateBWXY(gen, attacker, defender, move, field) {
             bpMods.push(6144);
             desc.attackerAbility = attacker.ability;
         }
-        else if (attacker.hasAbility('Analytic', "Patient") && turnOrder !== 'first') {
+        else if (turnOrder !== 'first' && (attacker.hasAbility('Patient') ||
+            (attacker.hasAbility('Analytic') && !(isGen5 && move.named('Future Sight', 'Doom Desire'))))) {
             bpMods.push(5325);
             desc.attackerAbility = attacker.ability;
         }
@@ -1123,7 +1126,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         var damage = [];
         for (var i = 0; i < 16; i++) {
             damage[i] =
-                (0, util_2.getFinalDamage)(baseDamage, i, typeEffectiveness, applyBurn, stabMod, finalMod);
+                (0, util_2.getFinalDamage)(baseDamage, i, typeEffectiveness, applyBurn, stabMod, finalMod, false, false, isGen5);
         }
         return { damage: damage, attackStat: attackStat };
     };

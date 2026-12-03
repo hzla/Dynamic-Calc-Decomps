@@ -249,7 +249,6 @@ function getKOChance(gen, attacker, defender, move, field, damageObj, err, norma
         return { chance: 0, n: 0, text: '' };
     }
     if (damage[damage.length - 1] === 0) {
-        (0, util_1.error)(err, 'damage[damage.length - 1] === 0.');
         return { chance: 0, n: 0, text: '' };
     }
     if (move.timesUsed === undefined)
