@@ -349,6 +349,43 @@ function readPokewebOpening(fields, suffix) {
 	return values;
 }
 
+var hardloveOpeningTrainer = null;
+var hardloveOpening = {};
+
+function applyHardloveOpening(set) {
+	const openings = typeof backup_data === "undefined" ? null : backup_data?.hardloveOpenings;
+	const trainer = openings ? set?.tr_id ?? null : null;
+	if (trainer === hardloveOpeningTrainer) return Boolean(hardloveOpening.weather);
+	const previous = hardloveOpening;
+	hardloveOpening = openings?.[trainer] || {};
+	hardloveOpeningTrainer = trainer;
+
+	if (hardloveOpening.weather || previous.weather) {
+		$("#" + (hardloveOpening.weather || "clear")).prop("checked", true);
+		lastManualWeather = $("input[name='weather']:checked").val();
+		lastAutoWeather = ["", ""];
+	}
+	if (hardloveOpening.electricTerrain || previous.electricTerrain) {
+		$("input[name='terrain']").prop("checked", false);
+		$("#electric").prop("checked", Boolean(hardloveOpening.electricTerrain));
+		lastManualTerrain = "No terrain";
+		lastAutoTerrain = ["", ""];
+		getTerrainEffects.call($("#p2 .ability")[0]);
+	}
+	if (hardloveOpening.enemyTailwind || previous.enemyTailwind) {
+		$("#tailwindR").prop("checked", Boolean(hardloveOpening.enemyTailwind));
+	}
+	if (hardloveOpening.playerSpikes || previous.playerSpikes) {
+		$("#spikesL" + (hardloveOpening.playerSpikes || 0)).prop("checked", true);
+	}
+	$("#hardlove-opening-fields").prop("hidden", !hardloveOpening.trickRoom && !hardloveOpening.playerToxicSpikes);
+	$("#hardlove-trick-room-field").prop("hidden", !hardloveOpening.trickRoom);
+	$("#hardlove-trick-room").prop("checked", Boolean(hardloveOpening.trickRoom));
+	$("#hardlove-toxic-spikes-field").prop("hidden", !hardloveOpening.playerToxicSpikes);
+	$("#hardlove-toxic-spikes").val(hardloveOpening.playerToxicSpikes || 0);
+	return Boolean(hardloveOpening.weather);
+}
+
 function normalizeStoredStatus(statusValue) {
 	var normalizedKey = String(statusValue == null ? '' : statusValue).trim().toLowerCase();
 	return STATUS_ALIAS_MAP[normalizedKey] || 'Healthy';
@@ -1439,6 +1476,7 @@ $("#p1 .ability, #p2 .ability").bind("keyup change recalc", detectAutoWeather);
 var lastManualWeather = "";
 var lastAutoWeather = ["", ""];
 function autosetWeather(ability, i) {
+	if (hardloveOpening.weather) return;
 	var currentWeather = $("input:radio[name='weather']:checked").val();
 	if (lastAutoWeather.indexOf(currentWeather) === -1) {
 		lastManualWeather = currentWeather;
@@ -1499,6 +1537,7 @@ function autosetWeather(ability, i) {
 var lastManualTerrain = "";
 var lastAutoTerrain = ["", ""];
 function autosetTerrain(ability, i) {
+	if (hardloveOpening.electricTerrain) return;
 	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
 	if (lastAutoTerrain.indexOf(currentTerrain) === -1) {
 		lastManualTerrain = currentTerrain;
@@ -2830,7 +2869,11 @@ $(".set-selector").change(function () {
 	var selectedSet = setdex && setdex[pokemonName] ? setdex[pokemonName][setName] : null
 	var isTemporaryOpponentSet = $(this).hasClass('opposing') && selectedSet && selectedSet.isTemporaryOpponentSet
 	if ($(this).hasClass('opposing')) {
-		if (!Number.isInteger(selectedSet?.tr_id)) applyPokewebOpening(null);
+		$('#alt-team-bar').hide()
+		if (!Number.isInteger(selectedSet?.tr_id) || isTemporaryOpponentSet) {
+			applyPokewebOpening(null);
+			applyHardloveOpening(null);
+		}
 		syncConfiguredTrainerAi(isTemporaryOpponentSet || !selectedSet ? null : selectedSet.ai, settings.damageGen)
 	}
 
@@ -3018,10 +3061,10 @@ $(".set-selector").change(function () {
 				}
 				
 
-				var pokewebWasSeeded = applyPokewebOpening(selectedSet);
-				if (weather && !pokewebWasSeeded) {
+				var openingWeatherSeeded = applyHardloveOpening(selectedSet) || applyPokewebOpening(selectedSet);
+				if (weather && !openingWeatherSeeded) {
 					$(`#${weather.toLowerCase()}`).prop("checked", true);
-				} else if (!pokewebWasSeeded && shouldAdjustWeather) {
+				} else if (!openingWeatherSeeded && shouldAdjustWeather) {
 					if (!["Drought", "Drizzle", "Sand Stream", "Snow Warning", "Desolate Land", "Primordial Sea", "Delta Stream", "Orichalcum Pulse"].includes(setdex[pokemonName][setName].ability)) {
 						$(`#clear`).prop("checked", true);
 					}
@@ -3994,8 +4037,10 @@ function createField() {
 	var isBadgeSpeed = [$("#SpeL").prop("checked"), $("#SpeR").prop("checked")];
 
 	var createSide = function (i) {
+		var opening = readPokewebOpening(pokewebOpening.side, i === 0 ? "L" : "R");
+		if (i === 0 && hardloveOpening.playerToxicSpikes) opening.toxicspikes = Number($("#hardlove-toxic-spikes").val());
 		return new calc.Side({
-			pokeweb: readPokewebOpening(pokewebOpening.side, i === 0 ? "L" : "R"),
+			pokeweb: opening,
 			pokewebPosition: i,
 			spikes: spikes[i], isSR: isSR[i], steelsurge: steelsurge[i], isPowerTrick: isPowerTrick[i],
 			vinelash: vinelash[i], wildfire: wildfire[i], cannonade: cannonade[i], volcalith: volcalith[i],
@@ -4007,9 +4052,11 @@ function createField() {
 			is10Buff: is10Buff[i], is15Buff: is15Buff[i], is20Buff: is20Buff[i], is25Buff: is25Buff[i], is30Buff: is30Buff[i], is50Buff: is50Buff[i] ? 'out' : undefined
 		});
 	};
+	var opening = readPokewebOpening(pokewebOpening.global, "");
+	if (hardloveOpening.trickRoom) opening.trickroom = $("#hardlove-trick-room").prop("checked");
 	// console.log(is10Buff)
 	return new calc.Field({
-		pokeweb: readPokewebOpening(pokewebOpening.global, ""),
+		pokeweb: opening,
 		gameType: gameType, weather: weather, terrain: terrain, isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity,
 		isTabletsOfRuin: isTabletsOfRuin, isBeadsOfRuin: isBeadsOfRuin, isVesselOfRuin: isVesselOfRuin, isSwordOfRuin: isSwordOfRuin, isInverse: isInverse, isShadowyVeil: isShadowyVeil,
 		attackerSide: createSide(0), defenderSide: createSide(1)
@@ -4192,6 +4239,8 @@ function clearField(options) {
 	options = options || {};
 	$("#pokeweb-opening-fields input").prop("checked", false);
 	$("#pokeweb-opening-fields select").val(0);
+	$("#hardlove-trick-room").prop("checked", false);
+	$("#hardlove-toxic-spikes").val(0);
 	if (!options.preserveFormat) {
 		$("#singles-format").prop("checked", true);
 		$("#doubles-format").prop("checked", false);

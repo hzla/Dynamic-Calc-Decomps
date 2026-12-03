@@ -1184,8 +1184,25 @@ function getTagPartnerIdFromSet(setId) {
     if (!set_data) {
         return false
     }
+    if (set_data.tagPartnerByStarter) {
+        return set_data.tagPartnerByStarter[getHardloveTagStarter(set_data.tagPartnerByStarter)]
+    }
     return set_data.tagPartner || false
 }
+
+function getHardloveTagStarter(choices) {
+    const saved = localStorage.getItem("hardlove:starter")
+    return Object.hasOwn(choices, saved) ? saved : Object.keys(choices)[0]
+}
+
+$(document).on("change", "#tag-partner-starter", function () {
+    const choices = getSetDataBySetId(getSelectedTagPartnerSourceSetId())?.tagPartnerByStarter
+    if (!choices || !Object.hasOwn(choices, this.value)) return
+    localStorage.setItem("hardlove:starter", this.value)
+    clearManualTagPartnerOverride()
+    clearedTagPartnerLockedTrainerIds = []
+    refreshTagPartnerPreview()
+})
 
 function getTrainerSetsById(trainerId) {
     if (!trainerId) {
@@ -1461,6 +1478,12 @@ function refreshTagPartnerPreview() {
     maybeClearManualTagPartnerOverride(selectedSetId)
     maybeClearTagPartnerClearedState(selectedSetId)
     var tagPartnerKey = manualTagPartnerTeamKey || (isTagPartnerClearedForSelectedTrainer(selectedSetId) ? false : getTagPartnerIdFromSet(selectedSetId))
+    const starters = getSetDataBySetId(selectedSetId)?.tagPartnerByStarter
+    const starterSelect = $('#tag-partner-starter').prop('hidden', !starters)
+    if (starters) {
+        starterSelect.empty().append(Object.keys(starters).map(name => new Option(name, name)))
+        starterSelect.val(getHardloveTagStarter(starters))
+    }
 
     destination.html("")
 

@@ -575,6 +575,9 @@ function getTurnOrderSMSSSV(attacker, defender, profile, ctx) {
     if (!ctx) {
         return turnOrder;
     }
+    if (ctx.field.pokeweb?.trickroom) {
+        turnOrder = attacker.stats.spe < defender.stats.spe ? 'first' : 'last';
+    }
     ctx.state.turnOrder = turnOrder;
     turnOrder = (0, romhack_helpers_1.applyValueHooks)(profile, "turnOrder", ctx, turnOrder);
     ctx.state.turnOrder = turnOrder;

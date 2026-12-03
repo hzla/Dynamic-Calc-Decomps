@@ -1154,6 +1154,7 @@
                 <div class="trainer-preview-separator tag-partner-header">
                     <span class="tag-partner-label">Tag Partner</span>
                     <span class="tag-partner-actions">
+                        <select id="tag-partner-starter" aria-label="Your starter" hidden></select>
                         <button type="button" class="tag-partner-change">Change</button>
                         <button type="button" class="tag-partner-clear">Clear</button>
                     </span>
@@ -1499,6 +1500,12 @@
                         <div id="pokeweb-opening-side-l"></div>
                         <div id="pokeweb-opening-side-r"></div>
                     </details>
+                    <div id="hardlove-opening-fields" hidden>
+                        <label id="hardlove-trick-room-field" hidden><input type="checkbox" class="calc-trigger" id="hardlove-trick-room"> Trick Room</label>
+                        <label id="hardlove-toxic-spikes-field" hidden>Player Toxic Spikes
+                            <select class="calc-trigger" id="hardlove-toxic-spikes"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </label>
+                    </div>
                     <div class="g6 g7 g8 cascade-effects" title="Select the current weather condition.">
                         <input class="visually-hidden calc-trigger" type="radio" name="cascade" value="" id="clear-cascade" checked="checked" />
                         <label class="btn btn-small btn-left" for="clear-cascade">None</label>
@@ -2670,7 +2677,7 @@
     <script type="text/javascript" src="./js/calc_ui/utility_functions.js?imperium-preview1"></script>
     <script type="text/javascript" src="./js/calc_ui/master_file_poller.js"></script>
     <script type="text/javascript" src="./js/calc_ui/menu_settings.js?pk-nightmare1"></script>
-    <script type="text/javascript" src="./js/calc_ui/gen5_ui.js?opposing-toolbar1"></script>
+    <script type="text/javascript" src="./js/calc_ui/gen5_ui.js?side-summary"></script>
     <script type="text/javascript" src="./js/fragsheet/aggrid_options.js?mobilefrags1-g5tabs1"></script>
     <script type="text/javascript" src="./js/fragsheet/controls.js?b065caa4"></script>
     <script type="text/javascript" src="./js/fragsheet/move_changes.js?100000"></script>
@@ -2685,12 +2692,12 @@
     <script type="text/javascript" src="./js/calc_ui/main_nav.js?sterling118-label"></script>
     <script type="text/javascript" src="./js/romhack_modal.js?77b29801"></script>
     <script type="text/javascript" src="./js/calc_ui/dex_box_bridge.js"></script>
-    <script type="text/javascript" src="./js/calc_ui/dex.js?absolutesoulsilver"></script>
+    <script type="text/javascript" src="./js/calc_ui/dex.js?hardlove"></script>
     <script type="text/javascript" src="./js/unbound_adapter.js?20260501a"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/hge_includes.js?72ac966b"></script>
     <script type="module" src="./js/calc_ui/shared_calc.mjs?bridge1"></script>
-    <script type="text/javascript" src="./js/initialize.js?gen45-battle-accuracy"></script>
-    <script type="text/javascript" src="./js/calc_ui/player_box.js?g5-abv1"></script>
+    <script type="text/javascript" src="./js/initialize.js?hardlove-dex"></script>
+    <script type="text/javascript" src="./js/calc_ui/player_box.js?hardlove-tag-partner"></script>
     <script type="text/javascript" src="./js/calc_ui/box_filter_colors.js"></script>
 
     <script type="text/javascript" src="./js/calc_ui/switch_preview_ai.js?pk-nightmare1"></script>
@@ -2708,7 +2715,7 @@
     <script type="text/javascript" src="./js/data/null_gauntlets.js?spirit1"></script>
     <script type="text/javascript" src="./js/calc_ui/null_wandering_spirit.js?1"></script>
     <script type="text/javascript" src="./js/calc_ui/trainer_preview.js?spirit1"></script>
-    <script type="text/javascript" src="./js/showdown_hooks.js?hide-zero-frags1"></script>
+    <script type="text/javascript" src="./js/showdown_hooks.js?hardlove-starter"></script>
 
 
 
@@ -2737,7 +2744,7 @@
     <script type="text/javascript" src="./js/savereaders/save_constants/g67_growths.js?f44de0d0"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/g67_pkhex_names.js?d195ce2f"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/orders.js?1007"></script>
-    <script type="text/javascript" src="./js/savereaders/savereader.js?gen4-single-bank"></script>
+    <script type="text/javascript" src="./js/savereaders/savereader.js?hardlove-beta-forms"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/tarnished_platinum.js?2"></script>
     <script type="text/javascript" src="./js/savereaders/savereader_tarnished_platinum.js?2"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/fire_red_deluxe.js?frd-mega-sprites-20261108"></script>
@@ -2777,7 +2784,7 @@
     <script type="text/javascript" src="./calc/mechanics/romhacks/profiles/platinum-redux.js?d9c80af8"></script>
     <script type="text/javascript" src="./calc/mechanics/romhacks/index.js?0ca24f44"></script>
 
-    <script type="text/javascript" src="./calc/mechanics/gen789.js?water-shuriken1"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen789.js?hardlove-trick-room"></script>
 
     <script type="text/javascript" src="./calc/mechanics/vanilla/gen789.js?water-shuriken1"></script>
 
@@ -2792,7 +2799,7 @@
     <script type="text/javascript" src="./calc/result.js?pokeweb-abilities1"></script>
     <script type="text/javascript" src="./calc/adaptable.js?afeb3759"></script>
     <script type="text/javascript" src="./calc/index.js?4025a2a4"></script>
-    <script type="text/javascript" src="./js/shared_controls.js?gen45-battle-accuracy"></script>
+    <script type="text/javascript" src="./js/shared_controls.js?hardlove-opening"></script>
     <script type="text/javascript" src="./js/index_randoms_controls.js?pk-nightmare1"></script>
     <script type="text/javascript" src="./js/moveset_import.js?valid-calc-selection1"></script>
     <script type="text/javascript" src="./js/fragsheet/frags.js?pk-nightmare1"></script>

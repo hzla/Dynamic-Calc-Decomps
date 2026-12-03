@@ -7,6 +7,7 @@ const dexBridgeSlots = {
 let dexBridgeRequestCounter = 0;
 const dexGameIdsByTitle = {
 	'Absolute SoulSilver: The End': 'absolutesoulsilver',
+	'Hardlove Gold': 'hardlove',
 	'Photonic Sun/Prismatic Moon': 'photonicsun',
 	'Photonic Sun Rebalanced': 'photonicsun',
 	'Blaze Black 2/Volt White 2 Redux': 'blazeblack2redux',

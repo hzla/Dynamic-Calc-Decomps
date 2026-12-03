@@ -1296,7 +1296,8 @@
         var table = document.querySelector("#calculator-view table.field");
         if (!table) return "";
         var names = [];
-        var hidden = function (input) { return !!input.closest('.hide, [hidden], [style*="display: none"]'); };
+        // A closed Side Conditions pop-up hides the table, not the active effects it contains.
+        var hidden = function (input) { return table.contains(input.closest('.hide, [hidden], [style*="display: none"]')); };
         table.querySelectorAll((letter === "L" ? ".left" : ".right") + " input:checked").forEach(function (input) {
             if (hidden(input)) return;
             if (input.type === "radio") {

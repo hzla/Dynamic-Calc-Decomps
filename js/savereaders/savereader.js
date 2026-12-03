@@ -1366,7 +1366,8 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
         return ""
     }
 
-    if (mon_name in mon_forms) {
+    const embeddedHgeForms = isHgeSaveReaderMode() && typeof backup_data !== "undefined" && backup_data?.includes?.forms
+    if (!embeddedHgeForms && mon_name in mon_forms) {
         var form_index = (decryptedData[move_data_offset + 12] >> 3 & 0x1F) - 1 
         if (form_index >= 0 ) {
            mon_name += `-${mon_forms[mon_name][form_index]}` 
@@ -2255,13 +2256,7 @@ function getStat(mods, stat, base, iv, ev, level) {
 };
 
 function resolveHgeSaveFormName(monName, genderFormWord) {
-    if (
-        !isHgeSaveReaderMode()
-        || !Number.isInteger(genderFormWord)
-        || typeof pokedex == "undefined"
-        || !pokedex[monName]
-        || !Array.isArray(pokedex[monName]["otherFormes"])
-    ) {
+    if (!isHgeSaveReaderMode() || !Number.isInteger(genderFormWord)) {
         return monName
     }
 
@@ -2271,7 +2266,11 @@ function resolveHgeSaveFormName(monName, genderFormWord) {
     if (formIndex < 0) {
         return monName
     }
-    var candidateFormName = pokedex[monName]["otherFormes"][formIndex]
+    const embeddedForms = typeof backup_data !== "undefined" && backup_data?.includes?.forms
+    const otherFormes = embeddedForms
+        ? embeddedForms[cleanString(monName)]
+        : typeof pokedex !== "undefined" && pokedex[monName]?.otherFormes
+    var candidateFormName = Array.isArray(otherFormes) && otherFormes[formIndex]
     // hg-engine's PokeOtherFormMonsNoGet keeps the base species unless its
     // species/form pair exists in PokeFormDataTbl. The ROM species catalog is
     // our exported equivalent of that check; do not let unrelated global calc

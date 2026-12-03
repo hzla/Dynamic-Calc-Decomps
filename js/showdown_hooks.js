@@ -340,6 +340,9 @@ $(document).ready(function() {
         var set = ""
         const nextIdRaw = $(this).attr('data-next')
         const nextId = parseInt(nextIdRaw, 10)
+        if (TITLE === 'Hardlove Gold' && this.classList.contains('rival')) {
+            localStorage.setItem('hardlove:starter', this.textContent)
+        }
         const pokemonNullOrderReroutes = {
             5000: "Spewpa (Lvl 11 Root Academy Trainer #1 Slot2 |Root Academy|)",
             5001: "Pidgey (Lvl 12 Root Academy Trainer #1 Slot3 |Root Academy|)",

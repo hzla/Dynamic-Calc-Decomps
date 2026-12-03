@@ -1121,6 +1121,7 @@ function getCurrentBackupFileName() {
 }
 
 const backupFileCacheKeys = {
+    hardlove: "beta-4b577985-clean-trainer-names",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
     frd: "20261201",
@@ -1134,6 +1135,7 @@ const backupFileCacheKeys = {
 };
 
 const trainerOrderFileCacheKeys = {
+    hardlove: "beta-4b577985-grunt-33",
     frd: "20261028",
     frdnormal: "20261028",
     pkv5h: "pk-pumpkin2",
@@ -1604,9 +1606,11 @@ function setGameSettings(title) {
     settings.readIncludes = true
     mechanics = "hge"
     save_expansion = true
+    showDex = title === 'Hardlove Gold'
 
     $('label[for="hail"]').hide()
     $('label[for="snow"]').show()
+    if (title === 'Hardlove Gold') $('label[for="fog"]').show()
  } else if (TITLE.includes("Little Emerald")) {
     gameGen = 8
     settings.gameSwitchIn = 8
@@ -1811,7 +1815,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?gen45-battle-accuracy';
+  script.src= './js/shared_controls.js?hardlove-opening';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);
@@ -2025,8 +2029,10 @@ function loadPoksData() {
         }
         applyImportedSpeciesFormData(pokedex[pokName], jsonPok)
         
-        if (jsonPok.hasOwnProperty("abilities"))
+        if (jsonPok.hasOwnProperty("abilities")) {
             pokedex[pok]["abilities"] = jsonPok["abilities"]
+            if (TITLE === "Hardlove Gold") speciesEntry.abilities = jsonPok.abilities
+        }
         
 
         speciesEntry.types = jsonPok["types"]
@@ -2037,8 +2043,9 @@ function loadPoksData() {
     if (settings.customPoks == 1) {
         for (pok in poksData) {
             var pok_id = cleanString(pok)
+            const importedName = TITLE === "Hardlove Gold" && poksData[pok]?.name || pok
 
-            if (typeof SPECIES_BY_ID[gen][pok_id] === "undefined" || SPECIES_BY_ID[gen][pok_id].name != pok ) {
+            if (typeof SPECIES_BY_ID[gen][pok_id] === "undefined" || SPECIES_BY_ID[gen][pok_id].name != importedName) {
 
                 if (!poksData[pok]) {
                     console.log(pok)
@@ -2050,10 +2057,10 @@ function loadPoksData() {
                 poksData[pok]["baseStats"] = toImportedBaseStats(poksData[pok]["bs"])
                 poksData[pok]["id"] = pok_id
                 poksData[pok]["kind"] = "Species"
-                poksData[pok]["name"] = pok
+                poksData[pok]["name"] = importedName
                 applyImportedSpeciesFormData(poksData[pok], poksData[pok])
                 SPECIES_BY_ID[gen][pok_id] = poksData[pok]
-                pokedex[pok] = poksData[pok]
+                pokedex[importedName] = poksData[pok]
             }     
         }
     }
@@ -2502,6 +2509,17 @@ function loadDataSource(data) {
           : mechanics === "tarnished-platinum"
             ? window.TARNISHED_PLATINUM_SAVE_INCLUDES
             : null
+
+      if (TITLE === "Hardlove Gold" && hasCompleteEmbeddedIncludes) {
+        const romAbilities = new Set(Object.values(data.poks).flatMap(pok => Object.values(pok.abilities || {})))
+        const extraAbilities = [...romAbilities].filter(name => !abilities.includes(name))
+        if (extraAbilities.length) {
+          abilities = [...abilities, ...extraAbilities]
+          $("select.ability").each(function() {
+            for (const name of extraAbilities) this.add(new Option(name, name))
+          })
+        }
+      }
 
       if (includeSource) {
         if (mechanics == "hge") {
