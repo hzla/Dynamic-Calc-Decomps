@@ -4863,6 +4863,14 @@ th {
     display: inline-block;
     width: 5em;
 }
+:is(#p1, #p2) .info-selectors .blitz-rage-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    line-height: normal;
+}
 .poke-info input:not([type]), .poke-info input[type="text"] {
     display: inline-block;
     width: 2.5em;

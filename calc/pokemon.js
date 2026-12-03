@@ -118,6 +118,7 @@ var Pokemon = (function () {
         //     ? (options.dynamaxLevel === undefined ? 10 : options.dynamaxLevel) : undefined;
         this.isSaltCure = !!options.isSaltCure;
         this.alliesFainted = options.alliesFainted;
+        if (options.blitzRageFistHit) this.blitzRageFistHit = true;
         this.boostedStat = options.boostedStat;
         // this.teraType = options.teraType;
         this.item = this.itemOn ? options.item : '';
@@ -309,6 +310,7 @@ var Pokemon = (function () {
             dynamaxLevel: this.dynamaxLevel,
             isSaltCure: this.isSaltCure,
             alliesFainted: this.alliesFainted,
+            blitzRageFistHit: this.blitzRageFistHit,
             boostedStat: this.boostedStat,
             item: this.item,
             gender: this.gender,

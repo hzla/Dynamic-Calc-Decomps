@@ -49,7 +49,8 @@ var EV_ITEMS = [
     'Power Weight',
 ];
 function hasLevitateEffect(ability) {
-    return ability === 'Levitate' || (ability === 'Eelevate' && typeof TITLE === 'string' && TITLE === 'Hardlove Gold');
+    return ability === 'Levitate' || (ability === 'Eelevate' && typeof TITLE === 'string' &&
+        (TITLE === 'Hardlove Gold' || TITLE === 'Emerald Blitz'));
 }
 exports.hasLevitateEffect = hasLevitateEffect;
 function isGrounded(pokemon, field) {
@@ -146,7 +147,8 @@ exports.computeFinalStats = computeFinalStats;
 function getFinalSpeed(gen, pokemon, field, side, extraMods, ignoresParalysis) {
     var weather = field.weather || '';
     var terrain = field.terrain;
-    var speed = getModifiedStat(pokemon.rawStats.spe, pokemon.boosts.spe, gen);
+    var blitz = TITLE === 'Emerald Blitz';
+    var speed = getModifiedStat(pokemon.rawStats.spe, blitz ? Math.min(1, pokemon.boosts.spe) : pokemon.boosts.spe, gen);
     var speedMods = [];
     
     if (TITLE.includes("Cascade")) {
@@ -167,7 +169,9 @@ function getFinalSpeed(gen, pokemon, field, side, extraMods, ignoresParalysis) {
         (pokemon.hasAbility('Sand Rush') && weather === 'Sand') ||
         (pokemon.hasAbility('Swift Swim') && weather.includes('Rain')) ||
         (pokemon.hasAbility('Slush Rush') && ['Hail', 'Snow'].includes(weather)) ||
-        (pokemon.hasAbility('Surge Surfer') && terrain === 'Electric')) {
+        (pokemon.hasAbility('Surge Surfer') && (blitz
+            ? field.hasWeather('Rain', 'Heavy Rain') && !pokemon.hasItem('Utility Umbrella')
+            : terrain === 'Electric'))) {
         speedMods.push(8192);
     }
     else if ((pokemon.named('Cherrim') && pokemon.hasAbility('Flower Gift') && weather.includes('Sun') && settings.damageGen >= 8) ||

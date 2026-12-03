@@ -181,6 +181,7 @@ for (const [index, row] of table('src/data/moves_info.h', 'gMovesInfo', [])) {
         accuracy: number(row.accuracy), priority: number(row.priority),
         ...(targets[number(row.target)] && { target: targets[number(row.target)] }),
         ...(row.criticalHitStage && { critRatio: number(row.criticalHitStage) + 1 }),
+        ...(symbol === 'FREEZE_DRY' && { secondaries: !!row.additionalEffects }),
         willCrit: !!number(row.alwaysCriticalHit),
         flags: Object.fromEntries(Object.entries(flags).map(([flag, field]) => [flag, !!number(row[field])])) };
 }

@@ -135,6 +135,58 @@ describe('Emerald Blitz', () => {
     cy.get('#doubles-format').should('be.checked')
   })
 
+  it('uses the ROM Mega abilities and limits positive boosts to one stage', () => {
+    cy.window().then(win => {
+      expect(win.calc.getMechanicsProfile('Emerald Blitz', 8).id).to.eq('emerald-blitz')
+      const abilities = {
+        'Feraligatr-Mega': 'Dragonize',
+        'Excadrill-Mega': 'Piercing Drill',
+        'Eelektross-Mega': 'Eelevate',
+        'Pyroar-Mega': 'Fire Mane',
+      }
+      for (const [species, ability] of Object.entries(abilities)) {
+        expect(new win.calc.Pokemon(win.gen, species).ability).to.eq(ability)
+        expect(win.$('#abilityL1 option').toArray().map(option => option.value)).to.include(ability)
+      }
+      expect(win.moves['Freeze-Dry'].secondaries).to.eq(false)
+    })
+    cy.get('#p1 .at .boost option[value="2"]').should('be.disabled')
+    cy.get('#p1 .at .boost option[value="-6"]').should('not.be.disabled')
+    cy.get('#abilityL1').select('Eelevate')
+    cy.get('#p1 .blitz-ability-state').should('be.visible').and('have.text', 'After KO')
+    cy.get('#abilityL1').select('Forecast')
+    cy.get('#p1 .blitz-ability-state').should('be.visible').and('have.text', 'Switch-in')
+  })
+
+  it('passes Rage Fist and Last Respects battle state into the engine', () => {
+    cy.get('#p1 .blitz-rage-fist, #blitz-run-faints-field').each(control => {
+      expect(control).to.have.attr('hidden')
+    })
+    cy.window().then(win => {
+      for (const [side, move] of [['#p1', 'Rage Fist'], ['#p2', 'Last Respects']]) {
+        const select = win.$(`${side} .move1 select.move-selector`)
+        win.ensureFullSelectOptions(select[0])
+        select.val(move).trigger('change')
+      }
+    })
+    cy.get('#p1 .blitz-rage-hit').should('be.visible').check()
+    cy.get('#blitz-run-faints').should('be.visible').clear().type('4').blur()
+    cy.window().then(win => {
+      const left = win.createPokemon(win.$('#p1'))
+      const right = win.createPokemon(win.$('#p2'))
+      const field = win.createField()
+      expect(left.blitzRageFistHit).to.eq(true)
+      expect(field.clone().blitzRunFaints).to.eq(4)
+      // Use a target without a Ghost immunity to exercise both move power formulas.
+      const target = new win.calc.Pokemon(win.gen, 'Blastoise')
+      const damageGen = win.eval('settings.damageGen')
+      expect(left.moves[0]).to.include({name: 'Rage Fist', bp: 50, category: 'Physical'})
+      expect(right.moves[0]).to.include({name: 'Last Respects', bp: 50, category: 'Physical'})
+      expect(win.calc.calculate(damageGen, left, target, left.moves[0], field).rawDesc.moveBP).to.eq(100)
+      expect(win.calc.calculate(damageGen, right, target, right.moves[0], field).rawDesc.moveBP).to.eq(110)
+    })
+  })
+
   it('imports expanded party and PC records, including a slot that crosses flash sectors', () => {
     const bytes = makeBlitzSave()
     cy.get('#read-save').should('have.attr', 'for', 'save-upload')

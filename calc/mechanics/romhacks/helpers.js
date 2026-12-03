@@ -2,7 +2,10 @@
 exports.__esModule = true;
 
 var HOOK_NAMES = [
+    "beforeWeather",
     "beforeStats",
+    "limitBoosts",
+    "breaksProtect",
     "criticalHit",
     "turnOrder",
     "afterMoveType",

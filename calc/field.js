@@ -25,6 +25,7 @@ var Field = (function () {
         this.gameType = field.gameType || 'Singles';
         this.terrain = field.terrain;
         this.weather = field.weather;
+        if (Number.isFinite(field.blitzRunFaints)) this.blitzRunFaints = field.blitzRunFaints;
         this.pokeweb = field.pokeweb && {...field.pokeweb};
         this.g4Phase2State = field.g4Phase2State ? Object.assign({}, field.g4Phase2State) : undefined;
         this.isMagicRoom = !!field.isMagicRoom;
@@ -67,6 +68,7 @@ var Field = (function () {
         return new Field({
             gameType: this.gameType,
             weather: this.weather,
+            blitzRunFaints: this.blitzRunFaints,
             pokeweb: this.pokeweb,
             g4Phase2State: this.g4Phase2State,
             terrain: this.terrain,

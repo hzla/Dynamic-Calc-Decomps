@@ -1122,7 +1122,7 @@ function getCurrentBackupFileName() {
 }
 
 const backupFileCacheKeys = {
-    emeraldblitz: "save-reader1",
+    emeraldblitz: "mechanics1",
     hardlove: "beta-4b577985-clean-trainer-names",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
@@ -1829,7 +1829,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?emeraldblitz';
+  script.src= './js/shared_controls.js?emeraldblitz-mechanics1';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);
@@ -1998,6 +1998,16 @@ function applyImportedSpeciesFormData(target, jsonPok) {
     }
 }
 
+function registerImportedAbilityOptions(speciesData) {
+    const romAbilities = new Set(Object.values(speciesData).flatMap(pok => Object.values(pok.abilities || {})));
+    const extraAbilities = [...romAbilities].filter(name => !abilities.includes(name));
+    if (!extraAbilities.length) return;
+    abilities = [...abilities, ...extraAbilities];
+    $("select.ability").each(function() {
+        for (const name of extraAbilities) this.add(new Option(name, name));
+    });
+}
+
 // Allows both explicit pokemon names "Rotom-Heat" or smogon ID style "rotomheat"
 function loadPoksData() {
     console.log("patching changed mons...")
@@ -2045,7 +2055,7 @@ function loadPoksData() {
         
         if (jsonPok.hasOwnProperty("abilities")) {
             pokedex[pok]["abilities"] = jsonPok["abilities"]
-            if (TITLE === "Hardlove Gold") speciesEntry.abilities = jsonPok.abilities
+            if (TITLE === "Hardlove Gold" || TITLE === EMERALD_BLITZ_TITLE) speciesEntry.abilities = jsonPok.abilities
         }
         
 
@@ -2499,6 +2509,7 @@ function loadDataSource(data) {
     if (settings.sourceType == "full") {
       poksData = data["poks"]
       if (!isBlankSlateData) loadPoksData()
+      if (TITLE === EMERALD_BLITZ_TITLE) registerImportedAbilityOptions(poksData)
 
       moveData = data["moves"]
       backup_moves = data["moves"]
@@ -2525,14 +2536,7 @@ function loadDataSource(data) {
             : null
 
       if (TITLE === "Hardlove Gold" && hasCompleteEmbeddedIncludes) {
-        const romAbilities = new Set(Object.values(data.poks).flatMap(pok => Object.values(pok.abilities || {})))
-        const extraAbilities = [...romAbilities].filter(name => !abilities.includes(name))
-        if (extraAbilities.length) {
-          abilities = [...abilities, ...extraAbilities]
-          $("select.ability").each(function() {
-            for (const name of extraAbilities) this.add(new Option(name, name))
-          })
-        }
+        registerImportedAbilityOptions(data.poks)
       }
 
       if (includeSource) {

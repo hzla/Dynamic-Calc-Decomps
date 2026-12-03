@@ -1099,13 +1099,13 @@ html.gen5ui #calculator-view .info-group.info-selectors {
   margin: 22px 0 12px;
 }
 
-html.gen5ui #calculator-view .info-group.info-selectors > div:not(.hide) {
+html.gen5ui #calculator-view .info-group.info-selectors > div:not(.hide, .blitz-rage-fist[hidden]) {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-html.gen5ui #calculator-view .info-group.info-selectors label:not(.switch) {
+html.gen5ui #calculator-view .info-group.info-selectors label:not(.switch, .blitz-rage-label) {
   display: none;
 }
 
@@ -5561,7 +5561,7 @@ html.gen5ui #calculator-view :is(.g5-tile, .g5-battlebar) {
 
   /* The fields name themselves here: their labels stay in the page for screen readers, out of sight. */
   html.gen5ui.g5-band #calculator-view :is(.player-panel-content, .opposing-panel-content) > .info-group.top > div:is(:nth-child(1), :nth-child(2), :nth-child(3)) > label,
-  html.gen5ui.g5-band #calculator-view .info-group.info-selectors > div > label:not(.switch) {
+  html.gen5ui.g5-band #calculator-view .info-group.info-selectors > div > label:not(.switch, .blitz-rage-label) {
     position: absolute !important;
     width: 1px !important;
     min-width: 0 !important;
@@ -6091,7 +6091,7 @@ html.gen5ui #calculator-view :is(.g5-tile, .g5-battlebar) {
     margin: 0;
   }
 
-  html.gen5ui.g5-band #calculator-view .info-group.info-selectors > div:not(.hide) {
+  html.gen5ui.g5-band #calculator-view .info-group.info-selectors > div:not(.hide, .blitz-rage-fist[hidden]) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

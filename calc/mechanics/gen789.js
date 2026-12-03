@@ -44,6 +44,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         state: {}
     };
     (0, util_2.checkNeutralizingGas)(attacker, defender);
+    (0, romhack_helpers_1.runHooks)(profile, "beforeWeather", ctx);
     (0, util_2.checkAirLock)(attacker, field);
     (0, util_2.checkAirLock)(defender, field);
     (0, util_2.checkTeraformZero)(attacker, field);
@@ -78,6 +79,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                 : attacker.hasAbility('Contrary') ? -1
                     : 1;
         attacker.boosts.spa = Math.min(6, Math.max(-6, attacker.boosts.spa));
+    }
+    if (profile.hooks.limitBoosts.length) {
+        (0, romhack_helpers_1.runHooks)(profile, "limitBoosts", ctx);
+        (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'def', 'spd', 'spe');
     }
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'atk', 'spa');
     (0, util_2.checkInfiltrator)(attacker, field.defenderSide);
@@ -135,11 +140,14 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
 
     var breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
         (attacker.hasAbility('Unseen Fist') && move.flags.contact);
+    breaksProtect = (0, romhack_helpers_1.applyValueHooks)(profile, "breaksProtect", ctx, breaksProtect);
     if (field.defenderSide.isProtected && !breaksProtect) {
         desc.isProtected = true;
         return result;
     }
     var defenderIgnoresAbility = defender.hasAbility('Full Metal Body', 'Neutralizing Gas', 'Prism Armor', 'Shadow Shield', 'Primal Armor');
+    // Blitz's Eelevate is not flagged as breakable in the ROM ability table.
+    defenderIgnoresAbility = defenderIgnoresAbility || (profile.id === 'emerald-blitz' && defender.hasAbility('Eelevate'));
     var attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
     
     var moveIgnoresAbility = move.named('G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe', 'Light That Burns the Sky', 'Menacing Moonraze Maelstrom', 'Moongeist Beam', 'Photon Geyser', 'Searing Sunraze Smash', 'Sunsteel Strike', 'Shell Side Arm');
@@ -306,6 +314,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         type = attacker.teraType;
     }
     move.type = type;
+    ctx.state.abilityTypeChangeAllowed = !move.isZ && !noTypeChange && !isDynamicTypeBugActive;
     if ((attacker.hasAbility('Triage') && move.drain) ||
         (attacker.hasAbility('Gale Wings') &&
             move.hasType('Flying') &&
@@ -541,6 +550,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         var damageMatrix = [damage];
         for (var times = 1; times < numAttacks; times++) {
             usedItems = (0, util_2.checkMultihitBoost)(gen, attacker, defender, move, field, desc, usedItems[0], usedItems[1]);
+            if (profile.hooks.limitBoosts.length) {
+                (0, romhack_helpers_1.runHooks)(profile, "limitBoosts", ctx);
+                (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'def', 'spd', 'spe', 'atk', 'spa');
+            }
             ctx.state.hitCount = times;
             var newAttack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical, profile, ctx);
             var newDefense = calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCritical, profile, ctx);
@@ -1300,6 +1313,7 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
         desc.defenderAbility = defender.ability;
     }
     else if (defender.hasAbility('Grass Pelt') &&
+        profile?.id !== 'emerald-blitz' &&
         field.hasTerrain('Grassy') &&
         hitsPhysical) {
         dfMods.push(6144);

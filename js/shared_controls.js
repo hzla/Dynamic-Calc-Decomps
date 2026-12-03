@@ -1396,15 +1396,18 @@ function showAbilityExtras(abilityObj, resetMoveTypeToggle) {
 	syncPokewebAbilityControls(pokeObj, data, recipe, abilityToggle);
 	if (!recipe) {
 		const previousToggleAbility = abilityToggle.attr("data-ability");
-		const showToggle = TOGGLE_ABILITIES.includes(ability);
-		if (["Imposter", "Electromorphosis"].includes(ability) && (resetMoveTypeToggle || previousToggleAbility !== ability)) {
+		const blitzToggle = TITLE === EMERALD_BLITZ_TITLE && {Forecast: "Switch-in", Eelevate: "After KO"}[ability];
+		const showToggle = !!blitzToggle || TOGGLE_ABILITIES.includes(ability);
+		if ((blitzToggle || ["Imposter", "Electromorphosis"].includes(ability)) && (resetMoveTypeToggle || previousToggleAbility !== ability)) {
 			abilityToggle.prop("checked", ability === "Imposter");
 		}
+		const blitzLabel = blitzToggle ? ability + ": " + blitzToggle : "";
 		abilityToggle.attr({
 			"data-ability": ability,
-			"title": ability === "Electromorphosis" ? "Charged: boost the next Electric move" : "Is this ability active?",
-			"aria-label": ability === "Electromorphosis" ? "Electromorphosis charged" : "Ability active"
+			"title": blitzLabel || (ability === "Electromorphosis" ? "Charged: boost the next Electric move" : "Is this ability active?"),
+			"aria-label": blitzLabel || (ability === "Electromorphosis" ? "Electromorphosis charged" : "Ability active")
 		});
+		abilityToggle.siblings(".blitz-ability-state").text(blitzToggle || "").prop("hidden", !blitzToggle);
 		abilityToggle.parent().prop("hidden", !showToggle);
 	}
 	var boostedStat = $(abilityObj).closest(".poke-info").find(".boostedStat");
@@ -1859,9 +1862,20 @@ function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 }
 
 
+function syncEmeraldBlitzMoveControls(poke) {
+	if (TITLE !== EMERALD_BLITZ_TITLE) return;
+	const hasRageFist = poke.find("select.move-selector").toArray().some(select => select.value === "Rage Fist");
+	poke.find(".blitz-rage-fist").prop("hidden", !hasRageFist);
+	if (!hasRageFist) poke.find(".blitz-rage-hit").prop("checked", false);
+	const hasLastRespects = $("#p1 select.move-selector, #p2 select.move-selector").toArray()
+		.some(select => select.value === "Last Respects");
+	$("#blitz-run-faints-field").prop("hidden", !hasLastRespects);
+}
+
 // auto-update move details on select
 $(".move-selector").change(function () {
-	showMoveExtras(this)
+	showMoveExtras(this);
+	syncEmeraldBlitzMoveControls($(this).closest(".poke-info"));
 });
 
 $(".move-type-toggle").change(function () {
@@ -3151,6 +3165,7 @@ $(".set-selector").change(function () {
 			pokeObj.find("." + LEGACY_STATS[gen][i] + " .base").val(pokemon.bs[LEGACY_STATS[gen][i]]);
 		}
 		pokeObj.find(".boost").val(0);
+		if (TITLE === EMERALD_BLITZ_TITLE) pokeObj.find(".blitz-rage-hit").prop("checked", false);
 		pokeObj.find(".percent-hp").val(100);
 		// pokeObj.find(".status").val("Healthy").change();
 
@@ -3260,6 +3275,7 @@ $(".set-selector").change(function () {
 			}
 		}
 
+		syncEmeraldBlitzMoveControls(pokeObj);
 		var formeObj = $(this).siblings().find(".forme").parent();
 		itemObj.prop("disabled", false);
 		var baseForme;
@@ -3853,6 +3869,7 @@ function createPokemon(pokeInfo, customMoves=false, ignoreStatMods=false) {
 			evs: evs,
 			isDynamaxed: isDynamaxed,
 			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
+			blitzRageFistHit: TITLE === EMERALD_BLITZ_TITLE && pokeInfo.find(".blitz-rage-hit").prop("checked"),
 			boostedStat: boostedStat,
 			boosts: boosts,
 			curHP: curHP,
@@ -4057,6 +4074,7 @@ function createField() {
 	// console.log(is10Buff)
 	return new calc.Field({
 		pokeweb: opening,
+		blitzRunFaints: TITLE === EMERALD_BLITZ_TITLE ? Number($("#blitz-run-faints").val()) : undefined,
 		gameType: gameType, weather: weather, terrain: terrain, isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity,
 		isTabletsOfRuin: isTabletsOfRuin, isBeadsOfRuin: isBeadsOfRuin, isVesselOfRuin: isVesselOfRuin, isSwordOfRuin: isSwordOfRuin, isInverse: isInverse, isShadowyVeil: isShadowyVeil,
 		attackerSide: createSide(0), defenderSide: createSide(1)
@@ -4200,7 +4218,10 @@ $(".gen").change(function () {
 	var displayGen = gameGen === 9 ? 8 : gameGen;
 	$(".gen-specific.g" + displayGen).show();
 	$(".gen-specific").not(".g" + displayGen).hide();
-	if (TITLE === EMERALD_BLITZ_TITLE) $("#terrain-bar").hide();
+	if (TITLE === EMERALD_BLITZ_TITLE) {
+		$("#terrain-bar").hide();
+		$("select.boost option").filter((_, option) => Number(option.value) > 1).prop({disabled: true, hidden: true});
+	}
 	var typeOptions = getSelectOptions(Object.keys(typeChart));
 	$("select.type1, select.move-type").find("option").remove().end().append(typeOptions);
 	$("select.type2").find("option").remove().end().append("<option value=\"\">(none)</option>" + typeOptions);
@@ -4211,6 +4232,9 @@ $(".gen").change(function () {
 	$("select.move-selector").not(LAZY_MOVE_SELECTS).find("option").remove().end().append(moveOptions);
 	var abilityOptions = getSelectOptions(abilities, true);
 	$("select.ability").find("option").remove().end().append("<option value=\"\">(other)</option>" + abilityOptions);
+	if (TITLE === EMERALD_BLITZ_TITLE && typeof backup_data !== "undefined" && backup_data.poks) {
+		registerImportedAbilityOptions(backup_data.poks);
+	}
 	var itemOptions = getSelectOptions(items, true);
 	$("select.item").find("option").remove().end().append("<option value=\"\">(none)</option>" + itemOptions);
 	if (typeof backup_data !== "undefined") addPokewebEffectOptions(backup_data);
