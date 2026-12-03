@@ -1463,6 +1463,35 @@ html.gen5ui #calculator-view .player-poks img.trainer-pok.faster { box-shadow: i
 html.gen5ui #calculator-view .player-poks img.trainer-pok.active,
 html.gen5ui #calculator-view .player-poks img.trainer-pok.selected { outline: 2px solid var(--g5-text); outline-offset: -2px; }
 
+/* Box tile hover (anywhere on the card, value plate included): the tile takes the menu edge,
+   like a hovered party card, and the icon hops like the picked icon in BW2's party menu.
+   A selected tile keeps its white outline. */
+html.gen5ui #calculator-view .player-poks img.trainer-pok {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  html.gen5ui #calculator-view .player-poks .box-sort-card:hover > img.trainer-pok {
+    animation: g5-box-hop 0.5s steps(1) infinite;
+  }
+
+  html.gen5ui #calculator-view .player-poks .box-sort-card:hover > img.trainer-pok:not(.active, .selected) {
+    outline: 2px solid var(--g5-menu-edge);
+    outline-offset: -2px;
+  }
+}
+
+@keyframes g5-box-hop {
+  0% { object-position: 50% 50%; }
+  50% { object-position: 50% calc(50% - 3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.gen5ui #calculator-view .player-poks .box-sort-card:hover > img.trainer-pok {
+    animation: none;
+  }
+}
+
 html.gen5ui #calculator-view #tooltip {
   margin: 6px 0;
   color: var(--g5-muted);
