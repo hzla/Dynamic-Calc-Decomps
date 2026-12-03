@@ -5,6 +5,7 @@ const GEN5_BOXES_TO_IMPORT = 7
 const GEN5_BOX_SLOT_COUNT = GEN5_BOXES_TO_IMPORT * DS_SAVE_SLOTS_PER_BOX
 const GEN5_TOTAL_BOXES = 24
 const GEN5_TOTAL_BOX_SLOT_COUNT = GEN5_TOTAL_BOXES * DS_SAVE_SLOTS_PER_BOX
+const GEN4_SAVE_BANK_SIZE = 0x40000
 
 var invalidSavSpeciesDebugCount = 0
 var gen5SaveBattleLogMons = []
@@ -71,7 +72,13 @@ function ensureHgeSaveIncludeTables() {
 }
 
 function isEmptyOrInvalidDsSaveCounter(value) {
-    return value === 0xFFFFFFFF || value === 0x00000000
+    return value === null || value === 0xFFFFFFFF || value === 0x00000000
+}
+
+function readDsSaveBlockCounter(bytes, start, size) {
+    // Some exports include only the first bank. A missing backup is not a read error.
+    if (start + size > bytes.length) return null
+    return read32BitIntegerFromUint8Array(bytes, start + size - 16)
 }
 
 function getDsSaveLocationGameKey() {
@@ -98,8 +105,8 @@ function chooseDsPairedBlockOffset(preferredSaveCount, block1SaveCount, block2Sa
     const block1Invalid = isEmptyOrInvalidDsSaveCounter(block1SaveCount)
     const block2Invalid = isEmptyOrInvalidDsSaveCounter(block2SaveCount)
 
-    if (forceBlock2) {
-        return 0x40000
+    if (forceBlock2 && !block2Invalid) {
+        return GEN4_SAVE_BANK_SIZE
     }
 
     if (!block1Invalid && block1SaveCount === preferredSaveCount) {
@@ -107,11 +114,11 @@ function chooseDsPairedBlockOffset(preferredSaveCount, block1SaveCount, block2Sa
     }
 
     if (!block2Invalid && block2SaveCount === preferredSaveCount) {
-        return 0x40000
+        return GEN4_SAVE_BANK_SIZE
     }
 
     if (block1Invalid && !block2Invalid) {
-        return 0x40000
+        return GEN4_SAVE_BANK_SIZE
     }
 
     if (!block1Invalid && block2Invalid) {
@@ -119,7 +126,7 @@ function chooseDsPairedBlockOffset(preferredSaveCount, block1SaveCount, block2Sa
     }
 
     if (!block1Invalid && !block2Invalid && block2SaveCount > block1SaveCount) {
-        return 0x40000
+        return GEN4_SAVE_BANK_SIZE
     }
 
     return 0
@@ -261,24 +268,30 @@ $(document).ready(function() {
                     smallBlockStart = 0
 
                     if (baseGame == "DP" || baseGame == "Pt" || baseGame == "HGSS") {
-                        smallBlock1SaveCount = read32BitIntegerFromUint8Array(view,  smallBlockSize - 16)
-                        smallBlock2SaveCount = read32BitIntegerFromUint8Array(view,  smallBlockSize + 0x40000 - 16)
+                        smallBlock1SaveCount = readDsSaveBlockCounter(view, 0, smallBlockSize)
+                        smallBlock2SaveCount = readDsSaveBlockCounter(view, GEN4_SAVE_BANK_SIZE, smallBlockSize)
+                        if (smallBlock1SaveCount === null && smallBlock2SaveCount === null) {
+                            throw new Error("The save does not contain a complete trainer block.")
+                        }
+                        var bigBlock1SaveCount = readDsSaveBlockCounter(view, bigBlockStart, bigBlockSize)
+                        var bigBlock2SaveCount = readDsSaveBlockCounter(view, bigBlockStart + GEN4_SAVE_BANK_SIZE, bigBlockSize)
+                        if (bigBlock1SaveCount === null && bigBlock2SaveCount === null) {
+                            throw new Error("The save does not contain a complete PC block.")
+                        }
                         var smallBlock1Invalid = isEmptyOrInvalidDsSaveCounter(smallBlock1SaveCount)
                         var smallBlock2Invalid = isEmptyOrInvalidDsSaveCounter(smallBlock2SaveCount)
-                        if (smallBlock1Invalid || forceBlock2 || (!smallBlock2Invalid && smallBlock2SaveCount > smallBlock1SaveCount)) {
-                            partyCountOffset += 0x40000
+                        if (!smallBlock2Invalid && (smallBlock1Invalid || forceBlock2 || smallBlock2SaveCount > smallBlock1SaveCount)) {
+                            partyCountOffset += GEN4_SAVE_BANK_SIZE
                             console.log("now reading party from block 2")
-                            smallBlockStart = 0x40000
+                            smallBlockStart = GEN4_SAVE_BANK_SIZE
                         } else {
                             console.log("now reading party from block 1")
                         }
-                        var selectedSmallBlockSaveCount = smallBlockStart === 0x40000 ? smallBlock2SaveCount : smallBlock1SaveCount
-                        var bigBlock1SaveCount = read32BitIntegerFromUint8Array(view,  bigBlockStart + bigBlockSize - 16)
-                        var bigBlock2SaveCount = read32BitIntegerFromUint8Array(view,  bigBlockStart + 0x40000 + bigBlockSize - 16)
+                        var selectedSmallBlockSaveCount = smallBlockStart === GEN4_SAVE_BANK_SIZE ? smallBlock2SaveCount : smallBlock1SaveCount
                         var bigBlockOffset = chooseDsPairedBlockOffset(selectedSmallBlockSaveCount, bigBlock1SaveCount, bigBlock2SaveCount, forceBlock2)
-                        if (bigBlockOffset === 0x40000) {
-                            boxDataOffset += 0x40000
-                            bigBlockStart += 0x40000
+                        if (bigBlockOffset === GEN4_SAVE_BANK_SIZE) {
+                            boxDataOffset += GEN4_SAVE_BANK_SIZE
+                            bigBlockStart += GEN4_SAVE_BANK_SIZE
                             console.log("now reading box from block 2")
                         } else {
                             console.log("now reading box from block 1")
@@ -408,6 +421,10 @@ $(document).ready(function() {
                 try {
                     importedSnapshot = processSaveFile(forceBlock2);
                 } catch (error) {
+                    if (baseGame !== "BW" &&
+                        isEmptyOrInvalidDsSaveCounter(readDsSaveBlockCounter(view, GEN4_SAVE_BANK_SIZE, smallBlockSize))) {
+                        throw error;
+                    }
                     console.log('First attempt failed, retrying with forceBlock2=true');
                     
                     // Reset any modified offsets before retry

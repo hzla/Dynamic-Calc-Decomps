@@ -16,6 +16,7 @@ var pokewebRules = typeof PokewebCalcRules !== "undefined" ? PokewebCalcRules :
 function calculateBWXY(gen, attacker, defender, move, field) {
     var _a;
     var isGen5 = (typeof gameGen === "number" ? gameGen : gen.num) === 5;
+    var usesSwappedDefense = isGen5 && field.isWonderRoom;
     var title = typeof TITLE === "string" ? TITLE : "";
     var hasHardloveGemBoost = (0, util_1.toID)(title).includes("hardlove");
     var sourceId = typeof params !== "undefined" && params && typeof params.get === "function" ? params.get("data") : "";
@@ -54,8 +55,9 @@ function calculateBWXY(gen, attacker, defender, move, field) {
     const customItem = mon => rules?.providers.some(entry => entry.kind === "item" && entry.owner === mon && !entry.suppressed);
     const customAttackerItem = customItem(attacker);
     const customDefenderItem = customItem(defender);
-    (0, util_2.checkRawStatChanges)(attacker, field.attackerSide.isPowerTrick, field.isWonderRoom);
-    (0, util_2.checkRawStatChanges)(defender, field.defenderSide.isPowerTrick, field.isWonderRoom);
+    var swapRawDefense = field.isWonderRoom && !usesSwappedDefense;
+    (0, util_2.checkRawStatChanges)(attacker, field.attackerSide.isPowerTrick, swapRawDefense);
+    (0, util_2.checkRawStatChanges)(defender, field.defenderSide.isPowerTrick, swapRawDefense);
     (0, util_2.checkSeedBoost)(attacker, field);
     (0, util_2.checkSeedBoost)(defender, field);
     (0, romhack_helpers_1.runHooks)(profile, "beforeStats", ctx);
@@ -71,8 +73,8 @@ function calculateBWXY(gen, attacker, defender, move, field) {
     }
     if (!rules || !pokewebRules.applyIntimidate(rules, attacker, defender)) (0, util_2.checkIntimidate)(gen, attacker, defender);
     if (!rules || !pokewebRules.applyIntimidate(rules, defender, attacker)) (0, util_2.checkIntimidate)(gen, defender, attacker);
-    (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
-    (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
+    (0, util_2.checkDownload)(attacker, defender, swapRawDefense);
+    (0, util_2.checkDownload)(defender, attacker, swapRawDefense);
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'atk', 'spa');
     (0, util_2.checkInfiltrator)(attacker, field.defenderSide);
     (0, util_2.checkInfiltrator)(defender, field.attackerSide);
@@ -127,7 +129,9 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         desc.pokewebBlocked = "Move prerequisites or held item prevent use";
         return result;
     }
-    if (move.category === 'Status' && !move.named('Nature Power')) {
+    var isPainSplit = isGen5 && !rules?.moveRule && move.named('Pain Split');
+    var hitsThroughProtect = isGen5 && !rules?.moveRule && move.named('Future Sight', 'Doom Desire');
+    if (move.category === 'Status' && !move.named('Nature Power') && !isPainSplit) {
         if (rules) {
             rules.ignoreDefender = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze') ||
                 pokewebRules.flag(rules, "ignoreAbilities");
@@ -139,7 +143,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
 
     if (field.defenderSide.isProtected) {
         const bypass = rules && pokewebRules.protection(rules);
-        if (!move.breaksProtect && !bypass) {
+        if (!move.breaksProtect && !hitsThroughProtect && !bypass) {
             desc.isProtected = true;
             return result;
         }
@@ -149,6 +153,18 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         if (rules) rules.ignoreDefender = true;
         defender.ability = '';
         if (stockBypass) desc.attackerAbility = attacker.ability;
+    }
+    if (isPainSplit) {
+        result.damage = Math.max(0, defender.curHP() - Math.floor((attacker.curHP() + defender.curHP()) / 2));
+        return result;
+    }
+    if (isGen5 && !rules?.moveRule) {
+        if (move.named('Explosion', 'Self-Destruct') && (attacker.hasAbility('Damp') || defender.hasAbility('Damp'))) {
+            if (attacker.hasAbility('Damp')) desc.attackerAbility = attacker.ability;
+            else desc.defenderAbility = defender.ability;
+            return result;
+        }
+        if (move.named('Snore') && !attacker.hasStatus('slp')) return result;
     }
     const criticalAllowed = !field.defenderSide.pokeweb?.luckychant && !defender.hasAbility('Battle Armor', 'Shell Armor') &&
         !pokewebRules?.nativePassive(rules, "criticalGuard", defender) && move.timesUsed === 1;
@@ -322,7 +338,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
     }
 
     if ((move.named('Sky Drop') &&
-        (defender.hasType('Flying') || defender.weightkg >= 200 || field.isGravity)) ||
+        (defender.hasType('Flying') || (!isGen5 && defender.weightkg >= 200) || field.isGravity)) ||
         (move.named('Synchronoise') && !defender.hasType(attacker.types[0]) &&
             (!attacker.types[1] || !defender.hasType(attacker.types[1]))) ||
         (move.named('Dream Eater') && !defender.hasStatus('slp') && !isCascadeProfile)) {
@@ -436,6 +452,11 @@ function calculateBWXY(gen, attacker, defender, move, field) {
                     desc.moveBP = basePower;
                     break;
                 }
+                if (isGen5 && move.bp === 0) {
+                    basePower = Math.floor(attacker.species.baseStats.atk / 10) + 5;
+                    desc.moveBP = basePower;
+                    break;
+                }
             case "Infernal Parade":
             case "Barb Barrage":
             case "Bitter Malice":
@@ -481,7 +502,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
                 desc.moveBP = basePower;
                 break;
             case 'Fling':
-                basePower = (0, items_1.getFlingPower)(attacker.item);
+                basePower = (0, items_1.getFlingPower)(attacker.item, isGen5 ? 5 : undefined, attacker.name);
                 desc.moveBP = basePower;
                 desc.attackerItem = attacker.item;
                 break;
@@ -881,10 +902,12 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         if (rules) pokewebRules.modifiers(rules, "attack", atMods);
         attack = (0, util_2.OF16)(Math.max(1, (0, util_2.pokeRound)((attack * (0, util_2.chainMods)(atMods, 410, 131072)) / 4096)));
         var defense;
-        var defenseStat = move.overrideDefensiveStat || move.category === 'Physical' ? 'def' : 'spd';
+        var usualDefenseStat = move.overrideDefensiveStat || (move.category === 'Physical' ? 'def' : 'spd');
+        // BW2 changes which stat is read, including the stage and modifiers attached to it.
+        var defenseStat = usesSwappedDefense ? (usualDefenseStat === 'def' ? 'spd' : 'def') : usualDefenseStat;
         var hitsPhysical = defenseStat === 'def';
-        desc.defenseEVs = (0, util_2.getStatDescriptionText)(gen, defender, defenseStat, field.defenderSide.isPowerTrick, field.isWonderRoom);
-        if (field.defenderSide.isPowerTrick && (field.isWonderRoom !== hitsPhysical)) {
+        desc.defenseEVs = (0, util_2.getStatDescriptionText)(gen, defender, usualDefenseStat, field.defenderSide.isPowerTrick, field.isWonderRoom);
+        if (field.defenderSide.isPowerTrick && (field.isWonderRoom !== (usualDefenseStat === 'def'))) {
             desc.isPowerTrickDefender = true;
         }
         var boosts = defender.boosts[defenseStat];

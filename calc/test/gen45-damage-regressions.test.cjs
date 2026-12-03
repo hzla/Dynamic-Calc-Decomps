@@ -80,3 +80,135 @@ test("Gen 5 applies minimum damage before final modifiers instead of after them"
     const resisted = { game: 5, attacker: ["Yanmega", { level: 1, ability: "Tinted Lens" }], defender: ["Moltres", { level: 100 }], move: "Struggle Bug" };
     assert.deepEqual(matchup(resisted).damage, Array(16).fill(2));
 });
+
+test("Gen 4 Simple still obeys both critical-hit stage rules", () => {
+    const crit = { isCrit: true };
+    const defender = { game: 4, attacker: ["Machamp"], move: "Cross Chop", moveOptions: crit };
+    const bibarel = (def) => ["Bibarel", { ability: "Simple", boosts: { def } }];
+    assert.deepEqual(matchup({ ...defender, defender: bibarel(2) }).range(), [426, 504]);
+    assert.deepEqual(matchup({ ...defender, defender: bibarel(2), moveOptions: {} }).range(), [72, 86]);
+    assert.deepEqual(matchup({ ...defender, defender: bibarel(-2) }).range(),
+        matchup({ ...defender, defender: ["Bibarel", { boosts: { def: -4 } }] }).range());
+
+    const attacker = { game: 4, defender: ["Mew"], move: "Return", moveOptions: crit };
+    assert.deepEqual(matchup({ ...attacker, attacker: ["Bibarel", { ability: "Simple", boosts: { atk: -2 } }] }).range(), [103, 123]);
+    assert.deepEqual(matchup({ ...attacker, attacker: ["Bibarel", { ability: "Simple", boosts: { atk: 2 } }] }).range(),
+        matchup({ ...attacker, attacker: ["Bibarel", { boosts: { atk: 4 } }] }).range());
+});
+
+test("Gen 5 Wonder Room reads the selected stat, its stages, and its defense modifiers", () => {
+    const spec = {
+        game: 5, attacker: ["Mewtwo"], defender: ["Blissey", { boosts: { def: 2 } }],
+        move: "Psychic", field: { isWonderRoom: true },
+    };
+    assert.deepEqual(matchup(spec).range(), [147, 174]);
+    assert.deepEqual(matchup({ ...spec, dataGen: 8 }).range(), matchup({ ...spec, moveOptions: { overrides: { basePower: 90 } } }).range());
+    assert.deepEqual(matchup({ ...spec, game: 6 }).range(), [294, 346]);
+    assert.deepEqual(matchup({ ...spec, move: "Psyshock" }).range(),
+        matchup({ ...spec, field: {}, move: "Psychic", moveOptions: { overrides: { basePower: 80 } } }).range());
+
+    const sand = { ...spec, attacker: ["Mew"], defender: ["Tyranitar"], move: "Tackle" };
+    assert.ok(matchup({ ...sand, field: { isWonderRoom: true, weather: "Sand" } }).range()[1] < matchup(sand).range()[1]);
+});
+
+test("Gen 4 applies raw modifiers before stages and Light Ball before Heatproof", () => {
+    assert.deepEqual(matchup({
+        game: 4, attacker: ["Garchomp", { item: "Choice Band", boosts: { atk: 2 }, ivs: { atk: 29 } }],
+        defender: ["Mew", { level: 51 }], move: "Earthquake",
+    }).range(), [205, 243]);
+    assert.deepEqual(matchup({
+        game: 4, attacker: ["Pikachu", { item: "Light Ball" }], defender: ["Bronzong", { level: 52, ability: "Heatproof" }],
+        move: "Hidden Power Fire", moveOptions: { overrides: { basePower: 69 } },
+    }).range(), [28, 34]);
+});
+
+test("Gen 4 Gyro Ball, Payback, and Pursuit use the correct power and switching state", () => {
+    const spec = { game: 4, attacker: ["Weavile"], defender: ["Mew"] };
+    assert.equal(matchup({ ...spec, attacker: ["Bronzong"], move: "Gyro Ball" }).rawDesc.moveBP, 57);
+    const switchingIn = { defenderSide: { isSwitching: "in" } };
+    assert.deepEqual(matchup({ ...spec, move: "Payback", field: switchingIn }).range(), [134, 158]);
+    assert.deepEqual(matchup({ ...spec, move: "Payback" }).range(), [66, 80]);
+    assert.deepEqual(matchup({ ...spec, move: "Pursuit", field: switchingIn }).damage, matchup({ ...spec, move: "Pursuit" }).damage);
+    assert.notDeepEqual(matchup({ ...spec, move: "Pursuit", field: { defenderSide: { isSwitching: true } } }).damage,
+        matchup({ ...spec, move: "Pursuit" }).damage);
+});
+
+test("Gen 4 Feint requires Protect, and move sleep prerequisites are honored", () => {
+    const protect = { defenderSide: { isProtected: true } };
+    const feint = { game: 4, attacker: ["Hitmontop", { ability: "Technician" }], defender: ["Mew"], move: "Feint" };
+    assert.deepEqual(matchup(feint).range(), [0, 0]);
+    assert.deepEqual(matchup({ ...feint, field: protect }).range(), [28, 33]);
+    assert.ok(matchup({ ...feint, game: 5 }).range()[1] > 0);
+    const dreamEater = { ...feint, attacker: ["Hypno"], move: "Dream Eater" };
+    assert.equal(matchup(dreamEater).damage, 0);
+    assert.ok(matchup({ ...dreamEater, defender: ["Mew", { status: "slp" }] }).range()[1] > 0);
+    for (const game of [4, 5]) {
+        const snore = { game, attacker: ["Snorlax"], defender: ["Mew"], move: "Snore" };
+        assert.equal(matchup(snore).damage, 0);
+        assert.deepEqual(matchup({ ...snore, attacker: ["Snorlax", { status: "slp" }] }).range(), [16, 21]);
+    }
+});
+
+test("Gen 4 and 5 Pain Split averages current HP unless the target is protected", () => {
+    for (const game of [4, 5]) {
+        const spec = { game, attacker: ["Dusclops", { curHP: 20 }], defender: ["Mew", { curHP: 121 }], move: "Pain Split" };
+        assert.equal(matchup(spec).damage, 51);
+        assert.equal(matchup({ ...spec, field: { defenderSide: { isProtected: true } } }).damage, 0);
+        assert.equal(matchup({ ...spec, defender: ["Mew", { curHP: 5 }] }).damage, 0);
+    }
+});
+
+test("Gen 4 and 5 delayed attacks hit through Protect, and Gen 4 cannot crit or use Life Orb", () => {
+    const protect = { defenderSide: { isProtected: true } };
+    const spec = { game: 4, attacker: ["Xatu"], defender: ["Umbreon"], move: "Future Sight" };
+    assert.deepEqual(matchup({ ...spec, field: protect, moveOptions: { isCrit: true }, attacker: ["Xatu", { item: "Life Orb" }] }).range(), [23, 28]);
+    for (const game of [4, 5]) {
+        for (const move of ["Future Sight", "Doom Desire"]) {
+            const delayed = { game, attacker: ["Jirachi"], defender: ["Mew"], move };
+            assert.deepEqual(matchup({ ...delayed, field: protect }).damage, matchup(delayed).damage);
+        }
+    }
+    assert.deepEqual(matchup({ game: 5, attacker: ["Reuniclus"], defender: ["Mew"], move: "Future Sight", field: protect }).range(), [34, 41]);
+});
+
+test("Damp stops self-KO attacks in both generations unless the attacker bypasses it", () => {
+    for (const game of [4, 5]) {
+        for (const move of ["Explosion", "Self-Destruct"]) {
+            const spec = { game, attacker: ["Golem"], defender: ["Golduck", { ability: "Damp" }], move };
+            assert.equal(matchup(spec).damage, 0);
+            assert.ok(matchup({ ...spec, attacker: ["Golem", { ability: "Mold Breaker" }] }).range()[1] > 0);
+            assert.equal(matchup({ ...spec, attacker: ["Golem", { ability: "Damp" }], defender: ["Mew"] }).damage, 0);
+        }
+    }
+});
+
+test("Early-generation Fling reads ROM item power and honors Gen 5 form item locks", () => {
+    for (const game of [4, 5]) {
+        assert.deepEqual(matchup({ game, attacker: ["Weavile", { item: "Grip Claw" }], defender: ["Mew"], move: "Fling" }).range(), [120, 144]);
+    }
+    const spec = { game: 5, attacker: ["Weavile", { item: "Burn Drive" }], defender: ["Mew"], move: "Fling" };
+    assert.equal(matchup(spec).rawDesc.moveBP, 70);
+    assert.equal(matchup({ ...spec, attacker: ["Genesect", { item: "Burn Drive" }] }).damage, 0);
+});
+
+test("Gen 5 Sky Drop has no weight limit and Beat Up defaults to the user only", () => {
+    const skyDrop = { game: 5, attacker: ["Aerodactyl"], defender: ["Snorlax"], move: "Sky Drop" };
+    assert.deepEqual(matchup(skyDrop).range(), [51, 60]);
+    assert.equal(matchup({ ...skyDrop, game: 6 }).damage, 0);
+    assert.equal(matchup({ ...skyDrop, defender: ["Pidgeot"] }).damage, 0);
+    const beatUp = { game: 5, attacker: ["Weavile"], defender: ["Mew"], move: "Beat Up" };
+    assert.deepEqual(matchup(beatUp).range(), [24, 30]);
+    const party = [{ baseAttack: 120 }, { baseAttack: 60 }];
+    const result = matchup({ ...beatUp, moveOptions: { beatUpParty: party } });
+    assert.equal(result.damage.length, 2);
+    assert.deepEqual(result.damage[0], matchup(beatUp).damage);
+});
+
+test("Dynamic Calc already handled Gen 4 Triple Kick, Smelling Salts, and the nonzero type floor", () => {
+    const triple = matchup({ game: 4, attacker: ["Hitmontop"], defender: ["Mew"], move: "Triple Kick", moveOptions: { hits: 3 } });
+    assert.deepEqual(triple.damage.map(rolls => [rolls[0], rolls[15]]), [[3, 4], [6, 7], [8, 10]]);
+    assert.deepEqual(matchup({ game: 4, attacker: ["Exploud"], defender: ["Mew", { status: "par" }], move: "Smelling Salts" }).range(), [63, 75]);
+    assert.deepEqual(matchup({ game: 4, attacker: ["Squirtle", { level: 5 }], defender: ["Torterra", { level: 100 }], move: "Water Gun" }).damage, Array(16).fill(2));
+    assert.equal(matchup({ game: 4, attacker: ["Mew"], defender: ["Mew"], move: "Endure" }).move.priority, 3);
+    assert.equal(matchup({ game: 5, attacker: ["Mew"], defender: ["Mew"], move: "Endure" }).move.priority, 4);
+});

@@ -369,9 +369,31 @@ var FLING_10 = new Set([
     'TR88',
     'TR91',
 ]);
-function getFlingPower(item) {
+const GEN4_FLING_POWER = {
+    'Bright Powder': 10, 'Big Root': 10, 'Shell Bell': 30, Metronome: 30,
+    'Sticky Barb': 80, 'Grip Claw': 90
+};
+const GEN5_FLING_POWER = {
+    'Binding Band': 30, 'Float Stone': 30, 'Big Nugget': 30, 'Pretty Feather': 20,
+    'Griseous Orb': 60, 'Burn Drive': 70, 'Chill Drive': 70, 'Douse Drive': 70, 'Shock Drive': 70
+};
+function getFlingPower(item, gameGen, species) {
     if (!item)
         return 0;
+    if (item === 'Big Nugget' && typeof TITLE === 'string' && (0, util_1.isPlatinumKaizoTitle)(TITLE)) {
+        return 250;
+    }
+    if (gameGen === 4 || gameGen === 5) {
+        if (gameGen === 5) {
+            if ((species?.startsWith('Giratina') && item === 'Griseous Orb') ||
+                (species?.startsWith('Arceus') && item.endsWith(' Plate')) ||
+                (species?.startsWith('Genesect') && item.endsWith(' Drive'))) {
+                return 0;
+            }
+            if (Object.hasOwn(GEN5_FLING_POWER, item)) return GEN5_FLING_POWER[item];
+        }
+        if (Object.hasOwn(GEN4_FLING_POWER, item)) return GEN4_FLING_POWER[item];
+    }
     if (['Iron Ball', 'TR43', 'TR71'].includes(item))
         return 130;
     if (FLING_120.has(item))
@@ -407,9 +429,6 @@ function getFlingPower(item) {
     }
     if (item == "Town Map") {
         return 120;
-    }
-    if (item == "Big Nugget" && typeof TITLE === "string" && (0, util_1.isPlatinumKaizoTitle)(TITLE)) {
-        return 250;
     }
     return 0;
 }

@@ -1811,7 +1811,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?meissamoon1';
+  script.src= './js/shared_controls.js?gen45-battle-accuracy';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);

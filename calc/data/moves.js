@@ -579,6 +579,7 @@ var ADV_PATCH = {
 };
 var ADV = (0, util_1.extend)(true, {}, GSC, ADV_PATCH);
 var DPP_PATCH = {
+    Endure: { priority: 3 },
     Absorb: { category: 'Special' },
     'Arm Thrust': { category: 'Physical' },
     Barrage: { category: 'Physical' },
@@ -1182,6 +1183,7 @@ var DPP_PATCH = {
 };
 var DPP = (0, util_1.extend)(true, {}, ADV, DPP_PATCH);
 var BW_PATCH = {
+    Endure: { priority: 4 },
     'Air Slash': { secondaries: true },
     Blizzard: { secondaries: true },
     'Body Slam': { secondaries: true },

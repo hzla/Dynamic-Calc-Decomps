@@ -3984,8 +3984,9 @@ function createField() {
 	var is25Buff = [$("#is25BuffL").prop("checked"), $("#is25BuffR").prop("checked")];
 	var is30Buff = [$("#is30BuffL").prop("checked"), $("#is30BuffR").prop("checked")];
 	var is50Buff = [$("#is50BuffL").prop("checked"), $("#is50BuffR").prop("checked")];
-	// TODO: support switching in as well!
 	var isSwitchingOut = [$("#switchingL").prop("checked"), $("#switchingR").prop("checked")];
+	var isSwitchingIn = (gameGen === 4 || gameGen === 5)
+		? [$("#switchingInL").prop("checked"), $("#switchingInR").prop("checked")] : [];
 
 	var isBadgeAtk = [$("#AtkL").prop("checked"), $("#AtkR").prop("checked")];
 	var isBadgeSpec = [$("#SpecL").prop("checked"), $("#SpecR").prop("checked")];
@@ -4001,7 +4002,9 @@ function createField() {
 			isReflect: isReflect[i], isLightScreen: isLightScreen[i],
 			isProtected: isProtected[i], isSeeded: isSeeded[i], isForesight: isForesight[i], isFlowerGift: isFlowerGift[i],
 			isTailwind: isTailwind[i], isHelpingHand: isHelpingHand[i], isFriendGuard: isFriendGuard[i], isBadgeAtk: isBadgeAtk[i],isBadgeSpec: isBadgeSpec[i], isBadgeDef: isBadgeDef[i], isBadgeSpeed: isBadgeSpeed[i],
-			isAuroraVeil: isAuroraVeil[i], isBattery: isBattery[i], isPowerSpot: isPowerSpot[i], isSwitching: isSwitchingOut[i], is10Buff: is10Buff[i], is15Buff: is15Buff[i], is20Buff: is20Buff[i], is25Buff: is25Buff[i], is30Buff: is30Buff[i], is50Buff: is50Buff[i] ? 'out' : undefined
+			isAuroraVeil: isAuroraVeil[i], isBattery: isBattery[i], isPowerSpot: isPowerSpot[i],
+			isSwitching: isSwitchingIn[i] ? 'in' : isSwitchingOut[i],
+			is10Buff: is10Buff[i], is15Buff: is15Buff[i], is20Buff: is20Buff[i], is25Buff: is25Buff[i], is30Buff: is30Buff[i], is50Buff: is50Buff[i] ? 'out' : undefined
 		});
 	};
 	// console.log(is10Buff)
@@ -4012,6 +4015,17 @@ function createField() {
 		attackerSide: createSide(0), defenderSide: createSide(1)
 	});
 }
+
+["L", "R"].forEach(function (side) {
+	var switchingOut = $("#switching" + side);
+	var switchingIn = $("#switchingIn" + side);
+	switchingOut.off("change.switchingState").on("change.switchingState", function () {
+		if (this.checked) switchingIn.prop("checked", false);
+	});
+	switchingIn.off("change.switchingState").on("change.switchingState", function () {
+		if (this.checked) switchingOut.prop("checked", false);
+	});
+});
 
 function calcHP(poke) {
 	var total = calcStat(poke, "hp");
@@ -4242,8 +4256,7 @@ function clearField(options) {
 	$("#batteryR").prop("checked", false);
 	$("#powerSpotL").prop("checked", false);
 	$("#powerSpotR").prop("checked", false);
-	$("#switchingL").prop("checked", false);
-	$("#switchingR").prop("checked", false);
+	$("#switchingL, #switchingR, #switchingInL, #switchingInR").prop("checked", false);
 	if (!options.preserveBadgeBoosts) {
 		$("#AtkL").prop("checked", false);
 		$("#AtkR").prop("checked", false);

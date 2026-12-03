@@ -82,12 +82,25 @@ function calculateDPP(gen, attacker, defender, move, field) {
         move.named('Future Sight', 'Doom Desire');
     ctx.desc = desc;
     var result = new result_1.Result(gen, attacker, defender, move, field, 0, desc);
-    if (move.category === 'Status' && !move.named('Nature Power')) {
+    var isDelayedAttack = !isSwitchPreview && move.named('Future Sight', 'Doom Desire');
+    var switchingOut = field.defenderSide.isSwitching === true || field.defenderSide.isSwitching === 'out';
+    if (move.category === 'Status' && !move.named('Nature Power', 'Pain Split')) {
         return result;
     }
-    if (field.defenderSide.isProtected && !move.breaksProtect) {
+    if (field.defenderSide.isProtected && !move.breaksProtect && !isDelayedAttack) {
         desc.isProtected = true;
         return result;
+    }
+    if (!isSwitchPreview) {
+        if (move.named('Pain Split')) {
+            result.damage = Math.max(0, defender.curHP() - Math.floor((attacker.curHP() + defender.curHP()) / 2));
+            return result;
+        }
+        if ((move.named('Feint') && !field.defenderSide.isProtected) ||
+            (move.named('Dream Eater') && !defender.hasStatus('slp')) ||
+            (move.named('Snore') && !attacker.hasStatus('slp'))) {
+            return result;
+        }
     }
     if (!isSwitchPreview && move.named('Beat Up') && Array.isArray(move.beatUpParty)) {
         if (move.hits > 1)
@@ -99,7 +112,14 @@ function calculateDPP(gen, attacker, defender, move, field) {
         defender.ability = '';
         desc.attackerAbility = attacker.ability;
     }
-    var isCritical = !isSwitchPreview && move.isCrit && !defender.hasAbility('Battle Armor', 'Shell Armor');
+    if (!isSwitchPreview && move.named('Explosion', 'Self-Destruct') &&
+        (attacker.hasAbility('Damp') || defender.hasAbility('Damp'))) {
+        if (attacker.hasAbility('Damp')) desc.attackerAbility = attacker.ability;
+        else desc.defenderAbility = defender.ability;
+        return result;
+    }
+    var isCritical = !isSwitchPreview && !isDelayedAttack && move.isCrit &&
+        !defender.hasAbility('Battle Armor', 'Shell Armor');
     var basePower = move.bp;
     var phase2WeatherBallType;
     if (move.named('Weather Ball')) {
@@ -275,7 +295,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
                 desc.moveBP = basePower;
                 break;
             case 'Fling':
-                basePower = (0, items_1.getFlingPower)(attacker.item);
+                basePower = (0, items_1.getFlingPower)(attacker.item, 4, attacker.name);
                 desc.moveBP = basePower;
                 desc.attackerItem = attacker.item;
                 break;
@@ -286,11 +306,11 @@ function calculateDPP(gen, attacker, defender, move, field) {
                 desc.moveBP = basePower;
                 break;
             case 'Gyro Ball':
-                basePower = Math.min(150, Math.floor((25 * defender.stats.spe) / attacker.stats.spe));
+                basePower = Math.min(150, 1 + Math.floor((25 * defender.stats.spe) / Math.max(1, attacker.stats.spe)));
                 desc.moveBP = basePower;
                 break;
             case 'Payback':
-                if (!isSwitchPreview && turnOrder !== 'first') {
+                if (!isSwitchPreview && (turnOrder !== 'first' || field.defenderSide.isSwitching === 'in')) {
                     basePower *= 2;
                     desc.moveBP = basePower;
                 }
@@ -357,7 +377,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
             desc.isHelpingHand = true;
         }
         if (attacker.hasAbility('Technician') && basePower <= 60 && !move.named('Struggle') &&
-            !(!isSwitchPreview && move.named('Pursuit') && field.defenderSide.isSwitching)) {
+            !(!isSwitchPreview && move.named('Pursuit') && switchingOut)) {
             basePower = Math.floor(basePower * 1.5);
             desc.attackerAbility = attacker.ability;
         }
@@ -381,6 +401,10 @@ function calculateDPP(gen, attacker, defender, move, field) {
             basePower = Math.floor(basePower * 1.5);
         }
         var isPhysical = move.category === 'Physical';
+        if (attacker.hasItem('Light Ball') && attacker.named('Pikachu')) {
+            basePower *= 2;
+            desc.attackerItem = attacker.item;
+        }
         if ((attacker.hasItem('Muscle Band') && isPhysical) ||
             (attacker.hasItem('Wise Glasses') && !isPhysical)) {
             ctx.state.modifierId = "muscleWiseBoost";
@@ -452,37 +476,9 @@ function calculateDPP(gen, attacker, defender, move, field) {
         if (field.attackerSide.isPowerTrick && isPhysical) {
             desc.isPowerTrickAttacker = true;
         }
-        if (defender.hasAbility('Unaware')) {
-            desc.defenderAbility = defender.ability;
-        }
-        else if (attacker.hasAbility('Simple')) {
-            attack = getSimpleModifiedStat(attack, attackBoost);
-            desc.attackerAbility = attacker.ability;
-            desc.attackBoost = attackBoost;
-        }
-        else if (attackBoost > 0 || (!isCritical && attackBoost < 0)) {
-            attack = (0, util_1.getModifiedStat)(attack, attackBoost);
-            desc.attackBoost = attackBoost;
-        }
+        // Gen 4 applies held item and ability modifiers to raw stats before stages.
         if (isPhysical && attacker.hasAbility('Pure Power', 'Huge Power')) {
             attack *= 2;
-            desc.attackerAbility = attacker.ability;
-        }
-        else if (field.hasWeather('Sun') &&
-            (attacker.hasAbility(isPhysical ? 'Flower Gift' : 'Solar Power'))) {
-            attack = Math.floor(attack * 1.5);
-            desc.attackerAbility = attacker.ability;
-            desc.weather = field.weather;
-        }
-        else if (field.attackerSide.isFlowerGift && field.hasWeather('Sun') && isPhysical) {
-            attack = Math.floor(attack * 1.5);
-            desc.weather = field.weather;
-            desc.isFlowerGiftAttacker = true;
-        }
-        else if ((isPhysical &&
-            (attacker.hasAbility('Hustle') || (attacker.hasAbility('Guts') && attacker.status)) ||
-            (!isPhysical && attacker.abilityOn && attacker.hasAbility('Plus', 'Minus')))) {
-            attack = Math.floor(attack * 1.5);
             desc.attackerAbility = attacker.ability;
         }
         else if (isPhysical && attacker.hasAbility('Slow Start') && attacker.abilityOn) {
@@ -504,11 +500,38 @@ function calculateDPP(gen, attacker, defender, move, field) {
             attack = Math.floor(attack * 1.5);
             desc.attackerItem = attacker.item;
         }
-        else if ((attacker.hasItem('Light Ball') && attacker.named('Pikachu')) ||
-            (attacker.hasItem('Thick Club') && attacker.named('Cubone', 'Marowak') && isPhysical) ||
+        else if ((attacker.hasItem('Thick Club') && attacker.named('Cubone', 'Marowak') && isPhysical) ||
             (attacker.hasItem('Deep Sea Tooth') && attacker.named('Clamperl') && !isPhysical)) {
             attack *= 2;
             desc.attackerItem = attacker.item;
+        }
+        if ((isPhysical && (attacker.hasAbility('Hustle') || (attacker.hasAbility('Guts') && attacker.status))) ||
+            (!isPhysical && attacker.abilityOn && attacker.hasAbility('Plus', 'Minus'))) {
+            attack = Math.floor(attack * 1.5);
+            desc.attackerAbility = attacker.ability;
+        }
+        if (field.hasWeather('Sun') && attacker.hasAbility(isPhysical ? 'Flower Gift' : 'Solar Power')) {
+            attack = Math.floor(attack * 1.5);
+            desc.attackerAbility = attacker.ability;
+            desc.weather = field.weather;
+        }
+        else if (field.attackerSide.isFlowerGift && field.hasWeather('Sun') && isPhysical) {
+            attack = Math.floor(attack * 1.5);
+            desc.weather = field.weather;
+            desc.isFlowerGiftAttacker = true;
+        }
+        if (defender.hasAbility('Unaware')) {
+            desc.defenderAbility = defender.ability;
+        }
+        else if (attackBoost !== 0 && (!isCritical || attackBoost > 0)) {
+            if (attacker.hasAbility('Simple')) {
+                attack = getSimpleModifiedStat(attack, attackBoost);
+                desc.attackerAbility = attacker.ability;
+            }
+            else {
+                attack = (0, util_1.getModifiedStat)(attack, attackBoost);
+            }
+            desc.attackBoost = attackBoost;
         }
         var defenseStat = isPhysical ? 'def' : 'spd';
         desc.defenseEVs = "";
@@ -517,38 +540,6 @@ function calculateDPP(gen, attacker, defender, move, field) {
         var halveDefense = isPhysical && move.named('Explosion', 'Self-Destruct');
         if (field.defenderSide.isPowerTrick && isPhysical) {
             desc.isPowerTrickDefender = true;
-        }
-        var applyDefenseStage = function (value) {
-            if (attacker.hasAbility('Unaware')) {
-                desc.attackerAbility = attacker.ability;
-            }
-            else if (defender.hasAbility('Simple')) {
-                desc.defenderAbility = defender.ability;
-                desc.defenseBoost = defenseBoost;
-                return getSimpleModifiedStat(value, defenseBoost);
-            }
-            else if (defenseBoost < 0 || (!isCritical && defenseBoost > 0)) {
-                desc.defenseBoost = defenseBoost;
-                return (0, util_1.getModifiedStat)(value, defenseBoost);
-            }
-            return value;
-        };
-        if (!halveDefense) {
-            defense = applyDefenseStage(defense);
-        }
-        if (defender.hasAbility('Marvel Scale') && defender.status && isPhysical) {
-            defense = Math.floor(defense * 1.5);
-            desc.defenderAbility = defender.ability;
-        }
-        else if (defender.hasAbility('Flower Gift') && field.hasWeather('Sun') && !isPhysical) {
-            defense = Math.floor(defense * 1.5);
-            desc.defenderAbility = defender.ability;
-            desc.weather = field.weather;
-        }
-        else if (field.defenderSide.isFlowerGift && field.hasWeather('Sun') && !isPhysical) {
-            defense = Math.floor(defense * 1.5);
-            desc.weather = field.weather;
-            desc.isFlowerGiftDefender = true;
         }
         if ((defender.hasItem('Soul Dew') && defender.named('Latios', 'Latias') && !isPhysical) || (defender.hasItem('Eviolite') && ((_a = gen.species.get((0, util_1.toID)(defender.name))) === null || _a === void 0 ? void 0 : _a.nfe))) {
             defense = Math.floor(defense * 1.5);
@@ -559,13 +550,39 @@ function calculateDPP(gen, attacker, defender, move, field) {
             defense *= 2;
             desc.defenderItem = defender.item;
         }
+        if (defender.hasAbility('Marvel Scale') && defender.status && isPhysical) {
+            defense = Math.floor(defense * 1.5);
+            desc.defenderAbility = defender.ability;
+        }
         if (field.hasWeather('Sand') && defender.hasType('Rock') && !isPhysical) {
             defense = Math.floor(defense * 1.5);
             desc.weather = field.weather;
         }
+        if (defender.hasAbility('Flower Gift') && field.hasWeather('Sun') && !isPhysical) {
+            defense = Math.floor(defense * 1.5);
+            desc.defenderAbility = defender.ability;
+            desc.weather = field.weather;
+        }
+        else if (field.defenderSide.isFlowerGift && field.hasWeather('Sun') && !isPhysical) {
+            defense = Math.floor(defense * 1.5);
+            desc.weather = field.weather;
+            desc.isFlowerGiftDefender = true;
+        }
         if (halveDefense) {
-            // The cartridge halves Defense after raw modifiers, before stat stages.
-            defense = applyDefenseStage(Math.floor(defense / 2));
+            defense = Math.floor(defense / 2);
+        }
+        if (attacker.hasAbility('Unaware')) {
+            desc.attackerAbility = attacker.ability;
+        }
+        else if (defenseBoost !== 0 && (!isCritical || defenseBoost < 0)) {
+            if (defender.hasAbility('Simple')) {
+                defense = getSimpleModifiedStat(defense, defenseBoost);
+                desc.defenderAbility = defender.ability;
+            }
+            else {
+                defense = (0, util_1.getModifiedStat)(defense, defenseBoost);
+            }
+            desc.defenseBoost = defenseBoost;
         }
         if (defense < 1) {
             defense = 1;
@@ -628,12 +645,12 @@ function calculateDPP(gen, attacker, defender, move, field) {
             ctx.state.profileModifierApplied = undefined;
             desc.attackerItem = attacker.item;
         }
-        if (!isSwitchPreview && attacker.hasItem('Metronome') && move.timesUsedWithMetronome >= 1) {
+        if (!isSwitchPreview && !isDelayedAttack && attacker.hasItem('Metronome') && move.timesUsedWithMetronome >= 1) {
             var metronomeTurns = Math.min(10, Math.floor(move.timesUsedWithMetronome));
             baseDamage = Math.floor(baseDamage * (10 + metronomeTurns) / 10);
             desc.attackerItem = attacker.item;
         }
-        if (!isSwitchPreview && move.named('Pursuit') && field.defenderSide.isSwitching) {
+        if (!isSwitchPreview && move.named('Pursuit') && switchingOut) {
             baseDamage = Math.floor(baseDamage * 2);
             desc.isSwitching = 'out';
         }
@@ -699,10 +716,10 @@ function calculateDPP(gen, attacker, defender, move, field) {
         return result;
     }
     var damage = hitResult.damage;
-    var attackStat = hitResult.attackStat;
     result.damage = damage;
-    desc.attackBoost =
-        move.named('Foul Play') ? defender.boosts[attackStat] : attacker.boosts[attackStat];
+    if (move.named('Foul Play')) {
+        desc.attackBoost = defender.boosts[hitResult.attackStat];
+    }
     // The post-KO routine calls CalcMoveDamage once, without executing any
     // multi-hit/turn scripts (including Triple Kick's increasing hit power).
     if (!isSwitchPreview && (move.timesUsed > 1 || move.hits > 1)) {
