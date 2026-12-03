@@ -567,6 +567,13 @@ function get_next_in() {
         return
     }
 
+    if (TITLE === EMERALD_BLITZ_TITLE) {
+        return CURRENT_TRAINER_POKS.flatMap(setId => {
+            const set = getSetDataFromSetId(setId)
+            return set ? [[setId, 0, "", set.sub_index, set.moves.slice(), ""]] : []
+        }).sort(sort_subindex)
+    }
+
     if (typeof expYields === "undefined") {
         if (isPlatinumKaizoTitle(TITLE)) {
             expYields = pkExpYields

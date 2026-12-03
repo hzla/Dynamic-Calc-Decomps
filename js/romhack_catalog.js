@@ -157,6 +157,21 @@
                 }
             ]
         },
+        "emerald-blitz": {
+            id: "emerald-blitz",
+            title: "Emerald Blitz",
+            coverImage: "./img/boxart/emeraldblitz.png",
+            description: "",
+            sourceTitle: "Emerald Blitz",
+            variants: [
+                {
+                    label: "Emerald Base Rom",
+                    source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=emeraldblitz&gen=8&dmgGen=8&types=6&noSwitch=1&evs=0&view=calculator",
+                    coverImage: "",
+                    description: ""
+                }
+            ]
+        },
         "emerald-but-bad": {
             id: "emerald-but-bad",
             title: "Emerald but Bad",
@@ -885,6 +900,7 @@
                 "blinding-white-2",
                 "brutal-black",
                 "cascade-white",
+                "emerald-blitz",
                 "emerald-but-bad",
                 "fire-red-deluxe",
                 "firered-omega",

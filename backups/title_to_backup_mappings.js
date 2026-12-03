@@ -13,6 +13,7 @@ backupFiles = {
 	"Wishy Washy White 2 Redux": "wishywashywhite2redux",
 	"Ancestral X": "ax",
 	"Brutal Black": "brutalblack",
+	"Emerald Blitz": "emeraldblitz",
 	"Emerald but Bad": "badem",
 	"Rising Ruby/Sinking Saphire": "rrss",
 	"Emerald Kaizo": "ek2",

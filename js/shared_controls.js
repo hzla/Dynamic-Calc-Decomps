@@ -1508,7 +1508,7 @@ function autosetWeather(ability, i) {
 	case "Snow Warning":
 		var coldWeather = settings.blankDevMode
 			? getBlankDevColdWeather()
-			: (settings.damageGen >= 8 ? "Snow" : "Hail");
+			: (settings.damageGen >= 8 && TITLE !== EMERALD_BLITZ_TITLE ? "Snow" : "Hail");
 		if (coldWeather) {
 			lastAutoWeather[i] = coldWeather;
 			$("#" + coldWeather.toLowerCase()).prop("checked", true);
@@ -1537,7 +1537,7 @@ function autosetWeather(ability, i) {
 var lastManualTerrain = "";
 var lastAutoTerrain = ["", ""];
 function autosetTerrain(ability, i) {
-	if (hardloveOpening.electricTerrain) return;
+	if (hardloveOpening.electricTerrain || TITLE === EMERALD_BLITZ_TITLE) return;
 	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
 	if (lastAutoTerrain.indexOf(currentTerrain) === -1) {
 		lastManualTerrain = currentTerrain;
@@ -4200,6 +4200,7 @@ $(".gen").change(function () {
 	var displayGen = gameGen === 9 ? 8 : gameGen;
 	$(".gen-specific.g" + displayGen).show();
 	$(".gen-specific").not(".g" + displayGen).hide();
+	if (TITLE === EMERALD_BLITZ_TITLE) $("#terrain-bar").hide();
 	var typeOptions = getSelectOptions(Object.keys(typeChart));
 	$("select.type1, select.move-type").find("option").remove().end().append(typeOptions);
 	$("select.type2").find("option").remove().end().append("<option value=\"\">(none)</option>" + typeOptions);

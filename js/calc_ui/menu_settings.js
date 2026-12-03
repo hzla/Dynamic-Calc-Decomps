@@ -142,7 +142,7 @@ function setSettingsDefaults() {
   }
 
   if (typeof settings !== 'undefined' && settings) {
-    settings.hasEvs = localStorage.calcHasEvs == '1'
+    settings.hasEvs = getRuntimeTitle() !== EMERALD_BLITZ_TITLE && localStorage.calcHasEvs == '1'
     settings.physSpecSplit = getPhysSpecSplitUrlOverride() ?? (localStorage.physSpecSplit == '1')
     settings.invertTypes = localStorage.invertTypes == '1'
   }
@@ -491,10 +491,12 @@ function applyAutoImportMegasVisibility() {
 }
 
 function canShowSwitchPreviewToggle() {
-    return Boolean(settings && settings.damageGen >= 3 && settings.damageGen <= 8)
+    return Boolean(settings && settings.damageGen >= 3 && settings.damageGen <= 8 && getRuntimeTitle() !== EMERALD_BLITZ_TITLE)
 }
 
 function applySwitchPreviewVisibility() {
+    var orderOnly = getRuntimeTitle() === EMERALD_BLITZ_TITLE
+    $('#toggle-switch-info, #toggle-use-evs').toggle(!orderOnly)
     $('#toggle-switch-preview').toggle(canShowSwitchPreviewToggle())
 }
 

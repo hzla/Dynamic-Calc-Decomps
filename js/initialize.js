@@ -73,6 +73,7 @@ const WISHY_WASHY_WHITE_2_TITLE = "Wishy Washy White 2";
 const WISHY_WASHY_WHITE_2_REDUX_TITLE = "Wishy Washy White 2 Redux";
 const MEISSA_MOON_TITLE = "Meissa Moon";
 const FIRE_RED_OMEGA_SYMBOL_TITLE = "FireRed ω";
+const EMERALD_BLITZ_TITLE = "Emerald Blitz";
 const POKEMON_COLORS_NORMAL_TITLE = "Pokemon Colors Normal";
 const POKEMON_COLORS_CLASSIC_TITLE = "Pokemon Colors Classic";
 const CHALLENGE_MODE_LEVEL_POPUP = "There is a bug in BW2 Challenge mode where the stats of a pokemon do not match it's displayed level. The calc will adjust the level to show it's true stats. However, the damage formula in this game uses Pokemon level as one of the inputs and this formula uses the incorrect displayed level. So the true power level of a pokemon is somewhere between the bugged displayed level, and the non challenge mode level. The challenge mode version of this calc takes into account this bug and adjusts the calculations accordingly.";
@@ -315,7 +316,7 @@ function canUseChallengeModeSetting(title) {
 function getSwitchPreviewEnabled(title, options) {
     var resolvedTitle = typeof title === "string" ? title : getRuntimeTitle();
     var respectUrlNoSwitch = !options || options.respectUrlNoSwitch !== false;
-    if (respectUrlNoSwitch && params.get("noSwitch") === "1") {
+    if (resolvedTitle === EMERALD_BLITZ_TITLE || (respectUrlNoSwitch && params.get("noSwitch") === "1")) {
         return false;
     }
 
@@ -1121,6 +1122,7 @@ function getCurrentBackupFileName() {
 }
 
 const backupFileCacheKeys = {
+    emeraldblitz: "save-reader1",
     hardlove: "beta-4b577985-clean-trainer-names",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
@@ -1166,7 +1168,7 @@ function applyUploadedDataTitle(data) {
 
 async function loadTrainerOrderFallbackForCurrentTitle() {
     const backupFileName = getCurrentBackupFileName();
-    if (!backupFileName) {
+    if (!backupFileName || typeof backup_data.order !== "undefined") {
         return;
     }
 
@@ -1328,6 +1330,7 @@ function setGameSettings(title) {
   $('#redux-lvl').hide()
   $('#sync-lua, #desmume-icon').hide()
   $('.unbound-effects').hide()
+  $('#terrain-bar').toggleClass('hide', title === EMERALD_BLITZ_TITLE)
   $('#maxL').next().remove()
   $('#maxR').next().remove() 
   if (isSharedCalc) {
@@ -1437,6 +1440,15 @@ function setGameSettings(title) {
     save_expansion = false
     showDex = title == "Brutal Black";
     showAI = true;
+    $('label[for="snow"]').hide()
+  } else if (title === EMERALD_BLITZ_TITLE) {
+    gameGen = settings.damageGen = 8
+    settings.gameSwitchIn = 8
+    settings.sourceType = "full"
+    settings.typeChart = settings.critGen = 6
+    settings.hasEvs = false
+    $('input[name="terrain"], #snow').prop('checked', false)
+    $('label[for="hail"]').show()
     $('label[for="snow"]').hide()
   } else if (TITLE.includes(" Null")) {
     gameGen = 8
@@ -1717,6 +1729,8 @@ function setBaseGame(title) {
             window.baseGame = "rad_red"
         } else if (title.includes("Inclement") ) {
             window.baseGame = "inc_em"
+        } else if (title === EMERALD_BLITZ_TITLE) {
+            window.baseGame = "emerald_blitz"
         } else if (title.includes("Imperium")) {
             window.baseGame = "imp"
 
@@ -1815,7 +1829,7 @@ function initCalc() {
 
   var head= document.getElementsByTagName('head')[0];
   var script= document.createElement('script');
-  script.src= './js/shared_controls.js?hardlove-eelevate';
+  script.src= './js/shared_controls.js?emeraldblitz';
   head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);
