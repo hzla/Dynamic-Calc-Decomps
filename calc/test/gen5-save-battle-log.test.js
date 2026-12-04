@@ -363,7 +363,7 @@ describe("Gen 5 save-file battle log decoder", function () {
         expect(sessions.map((session) => session.events.find((event) => event.type === "aiKo").aiSpecies))
             .toEqual(["Banette", "Ludicolo"]);
         expect(runtime.helpers.getCurrentTrainerOrder()).toBe(data.order);
-        expect(sessions.map((session) => session.saveFileSplitIndex)).toEqual([1, 2]);
+        expect(sessions.map((session) => session.trainerOrderSplitIndex)).toEqual([1, 2]);
 
         runtime.window.encounters = { Bulbasaur: { setData: { "My Box": {} }, frags: [] } };
         runtime.helpers.rebuildEncounterFragsFromBattleLog(sessions, sessions);

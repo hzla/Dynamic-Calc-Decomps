@@ -50196,7 +50196,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 25 Swimmer M Frankie": {
+            "Lvl 25 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -50515,7 +50515,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #8": {
+            "Lvl 56 Team Rocket Grunt 14": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51019,7 +51019,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Team Rocket F Grunt3": {
+            "Lvl 69 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51050,7 +51050,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #6": {
+            "Lvl 57 Team Rocket Grunt 12": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51147,7 +51147,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 59 Team Rocket Grunt #23": {
+            "Lvl 59 Team Rocket Grunt 22": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51589,7 +51589,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 68 Team Rocket Grunt14": {
+            "Lvl 68 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51907,7 +51907,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #5": {
+            "Lvl 57 Team Rocket Grunt 11": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -52510,7 +52510,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #9": {
+            "Lvl 56 Team Rocket Grunt 15": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -52735,7 +52735,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket Grunt6": {
+            "Lvl 67 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64192,7 +64192,7 @@ backup_data = {
             }
         },
         "Growlithe": {
-            "Lvl 19 Executive Ariana Ariana": {
+            "Lvl 19 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64225,7 +64225,7 @@ backup_data = {
             }
         },
         "Tangela": {
-            "Lvl 18 Executive Ariana Ariana": {
+            "Lvl 18 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64289,7 +64289,7 @@ backup_data = {
             }
         },
         "Swablu": {
-            "Lvl 20 Executive Ariana Ariana": {
+            "Lvl 20 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64322,7 +64322,7 @@ backup_data = {
             }
         },
         "Raticate-Alola": {
-            "Lvl 18 Team Rocket F Grunt": {
+            "Lvl 18 Team Rocket Grunt 2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64353,7 +64353,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket Grunt7": {
+            "Lvl 67 Team Rocket Grunt 39": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64386,7 +64386,7 @@ backup_data = {
             }
         },
         "Gothorita": {
-            "Lvl 18 Team Rocket F Grunt": {
+            "Lvl 18 Team Rocket Grunt 2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64419,7 +64419,7 @@ backup_data = {
             }
         },
         "Sandygast": {
-            "Lvl 18 Team Rocket F Grunt": {
+            "Lvl 18 Team Rocket Grunt 2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64452,7 +64452,7 @@ backup_data = {
             }
         },
         "Vanillish": {
-            "Lvl 18 Team Rocket F Grunt": {
+            "Lvl 18 Team Rocket Grunt 2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64547,7 +64547,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #33": {
+            "Lvl 57 Team Rocket Grunt 23": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64739,7 +64739,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 1 Biker Markey": {
+            "Lvl 1 Team Rocket Grunt 25": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64865,7 +64865,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Aiden": {
+            "Lvl 63 Team Rocket Grunt 27": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -65371,7 +65371,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 70 Executive Proton Proton3": {
+            "Lvl 70 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -65594,7 +65594,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #24": {
+            "Lvl 57 Team Rocket Grunt 17": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -66038,7 +66038,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket F Grunt2": {
+            "Lvl 66 Team Rocket Grunt 34": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67630,7 +67630,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67853,7 +67853,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #3": {
+            "Lvl 57 Team Rocket Grunt 18": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -68402,7 +68402,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt15": {
+            "Lvl 68 Team Rocket Grunt 43": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -68749,7 +68749,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt3": {
+            "Lvl 66 Team Rocket Grunt 37": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69579,7 +69579,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #33": {
+            "Lvl 57 Team Rocket Grunt 23": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70473,7 +70473,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Biker Teddy": {
+            "Lvl 61 Team Rocket Grunt 30": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70888,7 +70888,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 58 Executive Petrel Petrel2": {
+            "Lvl 58 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70952,7 +70952,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt9": {
+            "Lvl 66 Team Rocket Grunt 40": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71047,7 +71047,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Ernest": {
+            "Lvl 63 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71369,7 +71369,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #23": {
+            "Lvl 57 Team Rocket Grunt 22": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71559,7 +71559,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71623,7 +71623,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Ernest": {
+            "Lvl 63 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71718,7 +71718,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72199,7 +72199,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #1": {
+            "Lvl 57 Team Rocket Grunt 19": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72484,7 +72484,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Ariana Ariana3": {
+            "Lvl 69 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72864,7 +72864,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Executive Petrel Petrel2": {
+            "Lvl 57 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72959,7 +72959,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #24": {
+            "Lvl 57 Team Rocket Grunt 17": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73023,7 +73023,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 69 Team Rocket Grunt14": {
+            "Lvl 69 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73401,7 +73401,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 59 Executive Petrel Petrel2": {
+            "Lvl 59 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74326,7 +74326,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket Grunt15": {
+            "Lvl 67 Team Rocket Grunt 43": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74452,7 +74452,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 66 Team Rocket Grunt5": {
+            "Lvl 66 Team Rocket Grunt 36": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75362,7 +75362,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 19 Executive Proton Proton": {
+            "Lvl 19 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75492,7 +75492,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 1 Team Rocket Grunt #8": {
+            "Lvl 1 Team Rocket Grunt 14": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -76076,7 +76076,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket F Grunt4": {
+            "Lvl 67 Team Rocket Grunt 41": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -76873,7 +76873,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt6": {
+            "Lvl 66 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -77414,7 +77414,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 14 Swimmer M Tucker": {
+            "Lvl 14 Team Rocket Grunt East": {
                 "ivs": {
                     "hp": 31,
                     "at": 30,
@@ -77542,7 +77542,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Team Rocket F": {
+            "Lvl 47 Team Rocket Grunt 4": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -77705,7 +77705,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 66 Team Rocket Grunt5": {
+            "Lvl 66 Team Rocket Grunt 36": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -77831,7 +77831,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 56 Team Rocket Grunt #12": {
+            "Lvl 56 Team Rocket Grunt 16": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78213,7 +78213,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt13": {
+            "Lvl 68 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78498,7 +78498,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #24": {
+            "Lvl 56 Team Rocket Grunt 17": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78785,7 +78785,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Biker Theron": {
+            "Lvl 64 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78944,7 +78944,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket Grunt10": {
+            "Lvl 67 Team Rocket Grunt 42": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79037,7 +79037,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Teddy": {
+            "Lvl 62 Team Rocket Grunt 30": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79291,7 +79291,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #33": {
+            "Lvl 57 Team Rocket Grunt 23": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79448,7 +79448,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket F Admin Shelly": {
+            "Lvl 57 Team Rocket Admin Shelly": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79958,7 +79958,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80590,7 +80590,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket Grunt15": {
+            "Lvl 67 Team Rocket Grunt 43": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80782,7 +80782,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Theron": {
+            "Lvl 63 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81133,7 +81133,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt10": {
+            "Lvl 66 Team Rocket Grunt 42": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81449,7 +81449,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket F Grunt2": {
+            "Lvl 66 Team Rocket Grunt 34": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81608,7 +81608,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt14": {
+            "Lvl 68 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81829,7 +81829,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #22": {
+            "Lvl 57 Team Rocket Grunt 8": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82081,7 +82081,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #12": {
+            "Lvl 57 Team Rocket Grunt 16": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82492,7 +82492,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Dan": {
+            "Lvl 63 Team Rocket Grunt 28": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82587,7 +82587,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket F Grunt #1": {
+            "Lvl 56 Team Rocket Grunt 7": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82841,7 +82841,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt4": {
+            "Lvl 66 Team Rocket Grunt 35": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83157,7 +83157,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt12": {
+            "Lvl 68 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83252,7 +83252,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 58 Executive Petrel Petrel2": {
+            "Lvl 58 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83347,7 +83347,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket F Admin Shelly": {
+            "Lvl 57 Team Rocket Admin Shelly": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83762,7 +83762,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 66 Team Rocket Grunt7": {
+            "Lvl 66 Team Rocket Grunt 39": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83950,7 +83950,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket F Admin Shelly": {
+            "Lvl 57 Team Rocket Admin Shelly": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84045,7 +84045,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket Grunt9": {
+            "Lvl 67 Team Rocket Grunt 40": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84330,7 +84330,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt8": {
+            "Lvl 68 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84617,7 +84617,7 @@ backup_data = {
             }
         },
         "Koffing": {
-            "Lvl 18 Team Rocket Grunt": {
+            "Lvl 18 Team Rocket Grunt 1": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84650,7 +84650,7 @@ backup_data = {
             }
         },
         "Skrelp": {
-            "Lvl 18 Team Rocket Grunt": {
+            "Lvl 18 Team Rocket Grunt 1": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84683,7 +84683,7 @@ backup_data = {
             }
         },
         "Cacnea": {
-            "Lvl 19 Team Rocket Grunt": {
+            "Lvl 19 Team Rocket Grunt 1": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85032,7 +85032,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 69 Executive Ariana Ariana3": {
+            "Lvl 69 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85476,7 +85476,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Aiden": {
+            "Lvl 63 Team Rocket Grunt 27": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85540,7 +85540,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket Grunt11": {
+            "Lvl 67 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85699,7 +85699,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket F Grunt3": {
+            "Lvl 68 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85761,7 +85761,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Proton Proton3": {
+            "Lvl 69 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86015,7 +86015,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket F Grunt4": {
+            "Lvl 67 Team Rocket Grunt 41": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86240,7 +86240,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86436,7 +86436,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #2": {
+            "Lvl 57 Team Rocket Grunt 20": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86626,7 +86626,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 56 Team Rocket Grunt #3": {
+            "Lvl 56 Team Rocket Grunt 18": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87167,7 +87167,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87584,7 +87584,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 58 Team Rocket F Admin Shelly": {
+            "Lvl 58 Team Rocket Admin Shelly": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88352,7 +88352,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt12": {
+            "Lvl 68 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88544,7 +88544,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Theron": {
+            "Lvl 63 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88639,7 +88639,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #23": {
+            "Lvl 57 Team Rocket Grunt 22": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88767,7 +88767,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket F Grunt #1": {
+            "Lvl 56 Team Rocket Grunt 7": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89085,7 +89085,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 67 Team Rocket Grunt9": {
+            "Lvl 67 Team Rocket Grunt 40": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89244,7 +89244,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #1": {
+            "Lvl 57 Team Rocket Grunt 19": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89405,7 +89405,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket F Grunt3": {
+            "Lvl 68 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89661,7 +89661,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt11": {
+            "Lvl 68 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89851,7 +89851,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Team Rocket Grunt8": {
+            "Lvl 69 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89913,7 +89913,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #9": {
+            "Lvl 56 Team Rocket Grunt 15": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90008,7 +90008,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Executive Petrel Petrel": {
+            "Lvl 67 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90167,7 +90167,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt9": {
+            "Lvl 66 Team Rocket Grunt 40": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90262,7 +90262,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 65 Team Rocket F Grunt2": {
+            "Lvl 65 Team Rocket Grunt 34": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90576,7 +90576,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Archer Archer": {
+            "Lvl 69 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90704,7 +90704,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Team Rocket Grunt8": {
+            "Lvl 69 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90799,7 +90799,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #1": {
+            "Lvl 57 Team Rocket Grunt 19": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90956,7 +90956,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 66 Team Rocket Grunt5": {
+            "Lvl 66 Team Rocket Grunt 36": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91175,7 +91175,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 70 Executive Ariana Ariana3": {
+            "Lvl 70 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91332,7 +91332,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #5": {
+            "Lvl 56 Team Rocket Grunt 11": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91586,7 +91586,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Biker Ernest": {
+            "Lvl 64 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91650,7 +91650,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #7": {
+            "Lvl 57 Team Rocket Grunt 13": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91811,7 +91811,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Biker Ernest": {
+            "Lvl 64 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91875,7 +91875,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 65 Team Rocket F Grunt2": {
+            "Lvl 65 Team Rocket Grunt 34": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92003,7 +92003,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #9": {
+            "Lvl 56 Team Rocket Grunt 15": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92422,7 +92422,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 66 Team Rocket Grunt3": {
+            "Lvl 66 Team Rocket Grunt 37": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92453,7 +92453,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Teddy": {
+            "Lvl 62 Team Rocket Grunt 30": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92738,7 +92738,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92835,7 +92835,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 62 Biker Jacob": {
+            "Lvl 62 Team Rocket Grunt 24": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92994,7 +92994,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket F Grunt3": {
+            "Lvl 67 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93312,7 +93312,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 68 Team Rocket Grunt11": {
+            "Lvl 68 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93343,7 +93343,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Team Rocket F": {
+            "Lvl 47 Team Rocket Grunt 4": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93407,7 +93407,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 56 Team Rocket Grunt #4": {
+            "Lvl 56 Team Rocket Grunt 10": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93632,7 +93632,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Joel": {
+            "Lvl 62 Team Rocket Grunt 26": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93663,7 +93663,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Proton Proton3": {
+            "Lvl 69 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93822,7 +93822,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt13": {
+            "Lvl 68 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94404,7 +94404,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #4": {
+            "Lvl 57 Team Rocket Grunt 10": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94786,7 +94786,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt12": {
+            "Lvl 68 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94817,7 +94817,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #2": {
+            "Lvl 57 Team Rocket Grunt 20": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94848,7 +94848,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket F Grunt #1": {
+            "Lvl 56 Team Rocket Grunt 7": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94943,7 +94943,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 58 Team Rocket Grunt #33": {
+            "Lvl 58 Team Rocket Grunt 23": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95040,7 +95040,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 65 Team Rocket Grunt4": {
+            "Lvl 65 Team Rocket Grunt 35": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95389,7 +95389,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #1": {
+            "Lvl 57 Team Rocket Grunt 19": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95420,7 +95420,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket Grunt10": {
+            "Lvl 67 Team Rocket Grunt 42": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95771,7 +95771,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 64 Executive Ariana Ariana2": {
+            "Lvl 64 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95841,7 +95841,7 @@ backup_data = {
             }
         },
         "Comfey": {
-            "Lvl 57 Team Rocket Grunt #1": {
+            "Lvl 57 Team Rocket Grunt 19": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95998,7 +95998,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Dan": {
+            "Lvl 63 Team Rocket Grunt 28": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96126,7 +96126,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt11": {
+            "Lvl 68 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96252,7 +96252,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket F Grunt3": {
+            "Lvl 68 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96345,7 +96345,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 13 Swimmer F Debbie": {
+            "Lvl 13 Team Rocket Grunt South": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96376,7 +96376,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Jacob": {
+            "Lvl 62 Team Rocket Grunt 24": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96568,7 +96568,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #2": {
+            "Lvl 57 Team Rocket Grunt 20": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96694,7 +96694,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 56 Team Rocket Grunt #7": {
+            "Lvl 56 Team Rocket Grunt 13": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96950,7 +96950,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Team Rocket Grunt #23": {
+            "Lvl 57 Team Rocket Grunt 22": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -96981,7 +96981,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Jacob": {
+            "Lvl 63 Team Rocket Grunt 24": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97014,7 +97014,7 @@ backup_data = {
             }
         },
         "Garbodor": {
-            "Lvl 66 Team Rocket Grunt3": {
+            "Lvl 66 Team Rocket Grunt 37": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97078,7 +97078,7 @@ backup_data = {
             }
         },
         "Jellicent": {
-            "Lvl 66 Team Rocket Grunt3": {
+            "Lvl 66 Team Rocket Grunt 37": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97142,7 +97142,7 @@ backup_data = {
             }
         },
         "Wigglytuff": {
-            "Lvl 67 Team Rocket Grunt3": {
+            "Lvl 67 Team Rocket Grunt 37": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97173,7 +97173,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #8": {
+            "Lvl 56 Team Rocket Grunt 14": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97237,7 +97237,7 @@ backup_data = {
             }
         },
         "Skuntank": {
-            "Lvl 66 Team Rocket Grunt4": {
+            "Lvl 66 Team Rocket Grunt 35": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97301,7 +97301,7 @@ backup_data = {
             }
         },
         "Carnivine": {
-            "Lvl 66 Team Rocket Grunt4": {
+            "Lvl 66 Team Rocket Grunt 35": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97334,7 +97334,7 @@ backup_data = {
             }
         },
         "Pawmot": {
-            "Lvl 66 Team Rocket Grunt4": {
+            "Lvl 66 Team Rocket Grunt 35": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97398,7 +97398,7 @@ backup_data = {
             }
         },
         "Crobat": {
-            "Lvl 66 Team Rocket Grunt5": {
+            "Lvl 66 Team Rocket Grunt 36": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97739,7 +97739,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 62 Biker Aiden": {
+            "Lvl 62 Team Rocket Grunt 27": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97772,7 +97772,7 @@ backup_data = {
             }
         },
         "Grapploct": {
-            "Lvl 66 Team Rocket Grunt5": {
+            "Lvl 66 Team Rocket Grunt 36": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97836,7 +97836,7 @@ backup_data = {
             }
         },
         "Honchkrow": {
-            "Lvl 66 Team Rocket Grunt6": {
+            "Lvl 66 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97867,7 +97867,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt12": {
+            "Lvl 68 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97962,7 +97962,7 @@ backup_data = {
             }
         },
         "Crabominable": {
-            "Lvl 66 Team Rocket Grunt6": {
+            "Lvl 66 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97993,7 +97993,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Joel": {
+            "Lvl 62 Team Rocket Grunt 26": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98119,7 +98119,7 @@ backup_data = {
             }
         },
         "Gallade": {
-            "Lvl 66 Team Rocket Grunt6": {
+            "Lvl 66 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98152,7 +98152,7 @@ backup_data = {
             }
         },
         "Lapras": {
-            "Lvl 66 Team Rocket Grunt6": {
+            "Lvl 66 Team Rocket Grunt 38": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98216,7 +98216,7 @@ backup_data = {
             }
         },
         "Weezing": {
-            "Lvl 66 Team Rocket Grunt7": {
+            "Lvl 66 Team Rocket Grunt 39": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98278,7 +98278,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 48 Team Rocket Grunt17": {
+            "Lvl 48 Team Rocket Grunt 6": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98311,7 +98311,7 @@ backup_data = {
             }
         },
         "Reuniclus": {
-            "Lvl 66 Team Rocket Grunt7": {
+            "Lvl 66 Team Rocket Grunt 39": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98437,7 +98437,7 @@ backup_data = {
             }
         },
         "Ninjask": {
-            "Lvl 67 Team Rocket Grunt7": {
+            "Lvl 67 Team Rocket Grunt 39": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98470,7 +98470,7 @@ backup_data = {
             }
         },
         "Raticate": {
-            "Lvl 70 Team Rocket Grunt8": {
+            "Lvl 70 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98503,7 +98503,7 @@ backup_data = {
             }
         },
         "Meloetta": {
-            "Lvl 69 Team Rocket Grunt8": {
+            "Lvl 69 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98536,7 +98536,7 @@ backup_data = {
             }
         },
         "Ribombee": {
-            "Lvl 68 Team Rocket Grunt8": {
+            "Lvl 68 Team Rocket Grunt 49": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98600,7 +98600,7 @@ backup_data = {
             }
         },
         "Lycanroc-Midnight": {
-            "Lvl 66 Team Rocket Grunt9": {
+            "Lvl 66 Team Rocket Grunt 40": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98664,7 +98664,7 @@ backup_data = {
             }
         },
         "Glimmora": {
-            "Lvl 68 Team Rocket Grunt10": {
+            "Lvl 68 Team Rocket Grunt 42": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98790,7 +98790,7 @@ backup_data = {
             }
         },
         "Slowking": {
-            "Lvl 68 Team Rocket Grunt10": {
+            "Lvl 68 Team Rocket Grunt 42": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98883,7 +98883,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Joel": {
+            "Lvl 62 Team Rocket Grunt 26": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98916,7 +98916,7 @@ backup_data = {
             }
         },
         "Glalie": {
-            "Lvl 68 Team Rocket Grunt11": {
+            "Lvl 68 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98980,7 +98980,7 @@ backup_data = {
             }
         },
         "Bibarel": {
-            "Lvl 69 Team Rocket Grunt11": {
+            "Lvl 69 Team Rocket Grunt 44": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99075,7 +99075,7 @@ backup_data = {
             }
         },
         "Gumshoos": {
-            "Lvl 69 Team Rocket Grunt12": {
+            "Lvl 69 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99106,7 +99106,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Team Rocket F": {
+            "Lvl 47 Team Rocket Grunt 4": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99139,7 +99139,7 @@ backup_data = {
             }
         },
         "Guzzlord": {
-            "Lvl 69 Team Rocket Grunt12": {
+            "Lvl 69 Team Rocket Grunt 46": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99172,7 +99172,7 @@ backup_data = {
             }
         },
         "Mudsdale": {
-            "Lvl 68 Team Rocket Grunt13": {
+            "Lvl 68 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99329,7 +99329,7 @@ backup_data = {
             }
         },
         "Ditto": {
-            "Lvl 70 Team Rocket Grunt13": {
+            "Lvl 70 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99391,7 +99391,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #24": {
+            "Lvl 57 Team Rocket Grunt 17": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99455,7 +99455,7 @@ backup_data = {
             }
         },
         "Lickilicky": {
-            "Lvl 69 Team Rocket Grunt13": {
+            "Lvl 69 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99519,7 +99519,7 @@ backup_data = {
             }
         },
         "Pheromosa": {
-            "Lvl 69 Team Rocket Grunt13": {
+            "Lvl 69 Team Rocket Grunt 47": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99552,7 +99552,7 @@ backup_data = {
             }
         },
         "Cofagrigus": {
-            "Lvl 66 Team Rocket F Grunt2": {
+            "Lvl 66 Team Rocket Grunt 34": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99647,7 +99647,7 @@ backup_data = {
             }
         },
         "Flygon": {
-            "Lvl 68 Team Rocket F Grunt3": {
+            "Lvl 68 Team Rocket Grunt 45": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99678,7 +99678,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 58 Team Rocket Grunt #33": {
+            "Lvl 58 Team Rocket Grunt 23": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99742,7 +99742,7 @@ backup_data = {
             }
         },
         "Cinccino": {
-            "Lvl 67 Team Rocket F Grunt4": {
+            "Lvl 67 Team Rocket Grunt 41": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99775,7 +99775,7 @@ backup_data = {
             }
         },
         "Chandelure": {
-            "Lvl 66 Team Rocket F Grunt4": {
+            "Lvl 66 Team Rocket Grunt 41": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99899,7 +99899,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Aiden": {
+            "Lvl 63 Team Rocket Grunt 27": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99932,7 +99932,7 @@ backup_data = {
             }
         },
         "Dragonite": {
-            "Lvl 66 Team Rocket F Grunt4": {
+            "Lvl 66 Team Rocket Grunt 41": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100316,7 +100316,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 56 Team Rocket F Grunt #1": {
+            "Lvl 56 Team Rocket Grunt 7": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100477,7 +100477,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100543,7 +100543,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Executive Proton Proton3": {
+            "Lvl 68 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101309,7 +101309,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #8": {
+            "Lvl 56 Team Rocket Grunt 14": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101373,7 +101373,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Team Rocket Grunt15": {
+            "Lvl 67 Team Rocket Grunt 43": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101466,7 +101466,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 48 Team Rocket Grunt17": {
+            "Lvl 48 Team Rocket Grunt 6": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101497,7 +101497,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Markey": {
+            "Lvl 62 Team Rocket Grunt 25": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101592,7 +101592,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 65 Team Rocket Grunt #25": {
+            "Lvl 65 Team Rocket Grunt 32": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101695,7 +101695,7 @@ backup_data = {
             }
         },
         "Dudunsparce": {
-            "Lvl 57 Team Rocket Grunt #3": {
+            "Lvl 57 Team Rocket Grunt 18": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101728,7 +101728,7 @@ backup_data = {
             }
         },
         "Mabosstiff": {
-            "Lvl 57 Team Rocket Grunt #3": {
+            "Lvl 57 Team Rocket Grunt 18": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101759,7 +101759,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Team Rocket Grunt15": {
+            "Lvl 68 Team Rocket Grunt 43": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101854,7 +101854,7 @@ backup_data = {
             }
         },
         "Meowscarada": {
-            "Lvl 57 Team Rocket Grunt #3": {
+            "Lvl 57 Team Rocket Grunt 18": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101885,7 +101885,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Team Rocket Grunt #13": {
+            "Lvl 64 Team Rocket Grunt 31": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101918,7 +101918,7 @@ backup_data = {
             }
         },
         "Dhelmise": {
-            "Lvl 57 Team Rocket Grunt #2": {
+            "Lvl 57 Team Rocket Grunt 20": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101951,7 +101951,7 @@ backup_data = {
             }
         },
         "Vanilluxe": {
-            "Lvl 57 Team Rocket Grunt #2": {
+            "Lvl 57 Team Rocket Grunt 20": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102046,7 +102046,7 @@ backup_data = {
             }
         },
         "Carbink": {
-            "Lvl 57 Team Rocket Grunt #12": {
+            "Lvl 57 Team Rocket Grunt 16": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102079,7 +102079,7 @@ backup_data = {
             }
         },
         "Armarouge": {
-            "Lvl 56 Team Rocket Grunt #12": {
+            "Lvl 56 Team Rocket Grunt 16": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102110,7 +102110,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Executive Ariana Ariana2": {
+            "Lvl 64 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102209,7 +102209,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102244,7 +102244,7 @@ backup_data = {
             }
         },
         "Stunfisk-Galar": {
-            "Lvl 56 Team Rocket Grunt #12": {
+            "Lvl 56 Team Rocket Grunt 16": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102374,7 +102374,7 @@ backup_data = {
             }
         },
         "Ampharos": {
-            "Lvl 56 Team Rocket Grunt #22": {
+            "Lvl 56 Team Rocket Grunt 8": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102438,7 +102438,7 @@ backup_data = {
             }
         },
         "Lokix": {
-            "Lvl 56 Team Rocket Grunt #32": {
+            "Lvl 56 Team Rocket Grunt 9": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102471,7 +102471,7 @@ backup_data = {
             }
         },
         "Spinda": {
-            "Lvl 57 Team Rocket Grunt #32": {
+            "Lvl 57 Team Rocket Grunt 9": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102535,7 +102535,7 @@ backup_data = {
             }
         },
         "Duraludon": {
-            "Lvl 69 Team Rocket Grunt14": {
+            "Lvl 69 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102568,7 +102568,7 @@ backup_data = {
             }
         },
         "Buzzwole": {
-            "Lvl 69 Team Rocket Grunt14": {
+            "Lvl 69 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102601,7 +102601,7 @@ backup_data = {
             }
         },
         "Zoroark": {
-            "Lvl 69 Team Rocket Grunt14": {
+            "Lvl 69 Team Rocket Grunt 48": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102923,7 +102923,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Ariana Ariana3": {
+            "Lvl 69 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103152,7 +103152,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #23": {
+            "Lvl 57 Team Rocket Grunt 22": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104826,7 +104826,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Biker Theron": {
+            "Lvl 64 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105431,7 +105431,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 62 Biker Markey": {
+            "Lvl 62 Team Rocket Grunt 25": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105844,7 +105844,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Executive Petrel Petrel": {
+            "Lvl 67 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105939,7 +105939,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Dan": {
+            "Lvl 63 Team Rocket Grunt 28": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106067,7 +106067,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 64 Executive Ariana Ariana2": {
+            "Lvl 64 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106393,7 +106393,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Team Rocket Grunt #13": {
+            "Lvl 63 Team Rocket Grunt 31": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106424,7 +106424,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Executive Ariana Ariana4": {
+            "Lvl 60 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107355,7 +107355,7 @@ backup_data = {
             }
         },
         "Machop": {
-            "Lvl 12 Swimmer F Debbie": {
+            "Lvl 12 Team Rocket Grunt South": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107388,7 +107388,7 @@ backup_data = {
             }
         },
         "Kirlia": {
-            "Lvl 13 Swimmer F Debbie": {
+            "Lvl 13 Team Rocket Grunt South": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107421,7 +107421,7 @@ backup_data = {
             }
         },
         "Sandy Shocks": {
-            "Lvl 64 Team Rocket Grunt #13": {
+            "Lvl 64 Team Rocket Grunt 31": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107454,7 +107454,7 @@ backup_data = {
             }
         },
         "Mew": {
-            "Lvl 65 Team Rocket Grunt #13": {
+            "Lvl 65 Team Rocket Grunt 31": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107518,7 +107518,7 @@ backup_data = {
             }
         },
         "Skarmory-Mega": {
-            "Lvl 66 Executive Ariana Ariana2": {
+            "Lvl 66 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107751,7 +107751,7 @@ backup_data = {
             }
         },
         "Electrode": {
-            "Lvl 64 Biker Joel": {
+            "Lvl 64 Team Rocket Grunt 26": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109245,7 +109245,7 @@ backup_data = {
             }
         },
         "Stufful": {
-            "Lvl 12 Swimmer M Tucker": {
+            "Lvl 12 Team Rocket Grunt East": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109278,7 +109278,7 @@ backup_data = {
             }
         },
         "Pancham": {
-            "Lvl 13 Swimmer M Tucker": {
+            "Lvl 13 Team Rocket Grunt East": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109701,7 +109701,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 63 Biker Theron": {
+            "Lvl 63 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110289,7 +110289,7 @@ backup_data = {
             }
         },
         "Sableye-Mega": {
-            "Lvl 58 Team Rocket F Admin Shelly": {
+            "Lvl 58 Team Rocket Admin Shelly": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110549,7 +110549,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 57 Team Rocket Grunt #24": {
+            "Lvl 57 Team Rocket Grunt 17": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110972,7 +110972,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #6": {
+            "Lvl 56 Team Rocket Grunt 12": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111069,7 +111069,7 @@ backup_data = {
             }
         },
         "Torkoal": {
-            "Lvl 47 Team Rocket Grunt17": {
+            "Lvl 47 Team Rocket Grunt 6": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111100,7 +111100,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Executive Petrel Petrel": {
+            "Lvl 67 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111133,7 +111133,7 @@ backup_data = {
             }
         },
         "Scovillain": {
-            "Lvl 48 Team Rocket Grunt17": {
+            "Lvl 48 Team Rocket Grunt 6": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111166,7 +111166,7 @@ backup_data = {
             }
         },
         "Absol": {
-            "Lvl 48 Team Rocket Grunt17": {
+            "Lvl 48 Team Rocket Grunt 6": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111426,7 +111426,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket F Grunt #1": {
+            "Lvl 56 Team Rocket Grunt 7": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111589,7 +111589,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 62 Biker Teddy": {
+            "Lvl 62 Team Rocket Grunt 30": {
                 "ivs": {
                     "hp": 31,
                     "at": 30,
@@ -111754,7 +111754,7 @@ backup_data = {
             }
         },
         "Latios": {
-            "Lvl 70 Executive Ariana Ariana3": {
+            "Lvl 70 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111787,7 +111787,7 @@ backup_data = {
             }
         },
         "Barbaracle-Mega": {
-            "Lvl 70 Executive Ariana Ariana3": {
+            "Lvl 70 Executive Ariana Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112051,7 +112051,7 @@ backup_data = {
             }
         },
         "Groudon": {
-            "Lvl 71 Executive Archer Archer": {
+            "Lvl 71 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112084,7 +112084,7 @@ backup_data = {
             }
         },
         "Houndoom-Mega": {
-            "Lvl 72 Executive Archer Archer": {
+            "Lvl 72 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112117,7 +112117,7 @@ backup_data = {
             }
         },
         "Togekiss": {
-            "Lvl 70 Executive Archer Archer": {
+            "Lvl 70 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112181,7 +112181,7 @@ backup_data = {
             }
         },
         "Hydreigon": {
-            "Lvl 69 Executive Archer Archer": {
+            "Lvl 69 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112214,7 +112214,7 @@ backup_data = {
             }
         },
         "Iron Moth": {
-            "Lvl 70 Executive Archer Archer": {
+            "Lvl 70 Executive Archer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112247,7 +112247,7 @@ backup_data = {
             }
         },
         "Sealeo": {
-            "Lvl 18 Executive Proton Proton": {
+            "Lvl 18 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112280,7 +112280,7 @@ backup_data = {
             }
         },
         "Mawile": {
-            "Lvl 20 Executive Proton Proton": {
+            "Lvl 20 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112313,7 +112313,7 @@ backup_data = {
             }
         },
         "Pyroar-Mega": {
-            "Lvl 68 Executive Petrel Petrel": {
+            "Lvl 68 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112346,7 +112346,7 @@ backup_data = {
             }
         },
         "Basculegion-F": {
-            "Lvl 66 Executive Petrel Petrel": {
+            "Lvl 66 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112379,7 +112379,7 @@ backup_data = {
             }
         },
         "Victini": {
-            "Lvl 67 Executive Petrel Petrel": {
+            "Lvl 67 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112412,7 +112412,7 @@ backup_data = {
             }
         },
         "Nihilego": {
-            "Lvl 60 Executive Petrel Petrel2": {
+            "Lvl 60 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112445,7 +112445,7 @@ backup_data = {
             }
         },
         "Sharpedo-Mega": {
-            "Lvl 60 Executive Petrel Petrel2": {
+            "Lvl 60 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112542,7 +112542,7 @@ backup_data = {
             }
         },
         "Scolipede": {
-            "Lvl 47 Team Rocket F": {
+            "Lvl 47 Team Rocket Grunt 4": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112606,7 +112606,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 56 Team Rocket Grunt #9": {
+            "Lvl 56 Team Rocket Grunt 15": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112637,7 +112637,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Jacob": {
+            "Lvl 62 Team Rocket Grunt 24": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112765,7 +112765,7 @@ backup_data = {
             }
         },
         "Klinklang": {
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112831,7 +112831,7 @@ backup_data = {
             }
         },
         "Mawile-Mega": {
-            "Lvl 60 Executive Proton Proton2": {
+            "Lvl 60 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112895,7 +112895,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 63 Biker Ernest": {
+            "Lvl 63 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113025,7 +113025,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 64 Biker Theron": {
+            "Lvl 64 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113320,7 +113320,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Biker Markey": {
+            "Lvl 62 Team Rocket Grunt 25": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113518,7 +113518,7 @@ backup_data = {
             }
         },
         "Qwilfish": {
-            "Lvl 57 Team Rocket Grunt #9": {
+            "Lvl 57 Team Rocket Grunt 15": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113551,7 +113551,7 @@ backup_data = {
             }
         },
         "Zygarde-10%": {
-            "Lvl 62 Biker Aiden": {
+            "Lvl 62 Team Rocket Grunt 27": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113584,7 +113584,7 @@ backup_data = {
             }
         },
         "Flutter Mane": {
-            "Lvl 62 Biker Dan": {
+            "Lvl 62 Team Rocket Grunt 28": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113617,7 +113617,7 @@ backup_data = {
             }
         },
         "Boldore": {
-            "Lvl 66 Biker Markey": {
+            "Lvl 66 Team Rocket Grunt 25": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113650,7 +113650,7 @@ backup_data = {
             }
         },
         "Ursaluna-Bloodmoon": {
-            "Lvl 60 Biker Teddy": {
+            "Lvl 60 Team Rocket Grunt 30": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113683,7 +113683,7 @@ backup_data = {
             }
         },
         "Tornadus-Therian": {
-            "Lvl 63 Biker Ernest": {
+            "Lvl 63 Executive Proton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113879,7 +113879,7 @@ backup_data = {
             }
         },
         "Decidueye-Hisui": {
-            "Lvl 64 Team Rocket Grunt #25": {
+            "Lvl 64 Team Rocket Grunt 32": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113918,7 +113918,7 @@ backup_data = {
             }
         },
         "Meowstic-Mega": {
-            "Lvl 65 Team Rocket Grunt #25": {
+            "Lvl 65 Team Rocket Grunt 32": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114186,7 +114186,7 @@ backup_data = {
             }
         },
         "Heatran": {
-            "Lvl 69 Executive Proton Proton3": {
+            "Lvl 69 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114219,7 +114219,7 @@ backup_data = {
             }
         },
         "Scolipede-Mega": {
-            "Lvl 70 Executive Proton Proton3": {
+            "Lvl 70 Executive Proton Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,

@@ -1123,7 +1123,7 @@ function getCurrentBackupFileName() {
 
 const backupFileCacheKeys = {
     emeraldblitz: "mechanics1",
-    hardlove: "beta-4b577985-clean-trainer-names",
+    hardlove: "beta-4b577985-rocket-names1",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
     frd: "20261201",
@@ -1178,9 +1178,10 @@ async function loadTrainerOrderFallbackForCurrentTitle() {
                 backup_data.order = trainerOrders
                 npoint_data = backup_data
                 console.log("loaded harcoded trainer orders")
-                // Cached save logs may have rendered before this async fallback.
+                // Cached logs may have rendered before this async fallback.
                 // Rebuild their splits now that the authoritative order is ready.
-                if (typeof window.isSaveFileBattleLogActive === "function" && window.isSaveFileBattleLogActive()
+                if (((typeof window.isSaveFileBattleLogActive === "function" && window.isSaveFileBattleLogActive())
+                    || window.battleLogSplitRules?.getProgressionForTitle(TITLE)?.includeEmulatorLogs)
                     && typeof window.renderBattleLogView === "function") {
                     window.renderBattleLogView(true)
                 }

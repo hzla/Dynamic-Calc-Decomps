@@ -109,6 +109,12 @@ splitData = {
 		"titles": ["Roxanne", "Brawly", "Wattson", "Flannery", "Norman", "Winona", "Tate&Liza", "Wallace", "Elite 4"],
 		"types": ["rock", "fighting", "electric", "fire", "normal", "flying", "psychic", "water"]
 	},
+	"Hardlove Gold": {
+		// Gym team levels are a fallback for old entries that lack trainer-order metadata.
+		"lvls": [16, 25, 35, 39, 47, 54, 66, 77, 100],
+		"titles": ["Falkner", "Bugsy", "Whitney", "Morty", "Chuck", "Jasmine", "Pryce", "Clair", "Elite 4"],
+		"types": ["flying", "bug", "normal", "ghost", "fighting", "steel", "ice", "dragon"]
+	},
 	"Sacred Gold/Storm Silver": {
 		"lvls": [15, 21, 22, 29, 35, 40, 44, 50, 55],
 		"titles": ["Falkner", "Bugsy", "Whitney", "Morty", "Chuck", "Jasmine", "Pryce", "Clair", "Elite 4"],

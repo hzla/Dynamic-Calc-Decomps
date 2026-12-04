@@ -27,6 +27,10 @@
     const PROGRESSION_BY_TITLE = Object.freeze({
         "Cascade White": CASCADE_WHITE_PROGRESSION,
         "Cascade White Dev": CASCADE_WHITE_PROGRESSION,
+        "Hardlove Gold": Object.freeze({
+            gymLeaderTrainerIds: Object.freeze([20, 21, 30, 31, 34, 33, 32, 35]),
+            includeEmulatorLogs: true,
+        }),
     });
 
     function getProgressionForTitle(title) {

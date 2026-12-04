@@ -407,8 +407,13 @@ for (const [rawId, raw] of Object.entries(trainers)) {
     const sourceLabel = id(className).endsWith(id(rawName)) ? className : `${className} ${rawName}`;
     const legacyLabel = oldTrainerLabels.get(tid);
     const cleanLabel = legacyLabel?.split("//", 1)[0].trim();
-    // The updated route identifies trainer 185 by its current ROM name.
-    let label = (tid === 185 ? sourceLabel : cleanLabel || sourceLabel).trim();
+    // Repurposed Rocket slots inherit unrelated names in older calc exports.
+    const rocket = /^TRAINERCLASS_(?:TEAM_ROCKET(?:_[MF])?|EXECUTIVE_\w+)$/.test(data.trainerClass);
+    const sourceKey = id(sourceLabel);
+    const legacyKey = id(cleanLabel || "");
+    const rematchSuffix = !/\d$/.test(rawName) && legacyKey.startsWith(sourceKey) &&
+        /^\d+$/.test(legacyKey.slice(sourceKey.length));
+    let label = (rocket && !rematchSuffix ? sourceLabel : cleanLabel || sourceLabel).trim();
     if (legacyLabel?.includes("//") && id(cleanLabel) === id(className)) {
         const group = rivalGroups.findIndex(ids => ids.includes(tid));
         // Some legacy rivals used the comment as their only team identifier.

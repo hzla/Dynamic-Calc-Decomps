@@ -1,6 +1,9 @@
 "use strict";
 
 const rules = require("../../js/fragsheet/battle_log_split_rules.js");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
 function makeOrder(ids) {
     const order = {};
@@ -58,5 +61,14 @@ describe("save-file battle log split rules", function () {
             11: { id: 11, prev: 10, next: 10 },
         };
         expect(rules.assignSplitIndexes([10], order, progression)).toEqual([0]);
+    });
+
+    test("Hardlove puts the early Petrel fight before Falkner based on the bundled route", function () {
+        const scope = {};
+        vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, "../../backups/trainer_orders/hardlove.js"), "utf8"), scope);
+        const hardlove = rules.getProgressionForTitle("Hardlove Gold");
+        expect(hardlove.includeEmulatorLogs).toBe(true);
+        expect(rules.assignSplitIndexes([371, 291, 373, 20, 49, 35, 152], scope.trainerOrders, hardlove))
+            .toEqual([0, 0, 0, 0, 1, 7, 8]);
     });
 });

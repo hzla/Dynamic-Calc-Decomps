@@ -37,6 +37,47 @@ describe('Hardlove Gold beta', () => {
     })
   })
 
+  it('uses the beta Rocket names and route for the same KOs in the battle log and fragsheet', () => {
+    const fights = [
+      [393, 'Super Nerd Teru', 'Yamask-Galar'],
+      [371, 'Team Rocket Grunt East', 'Stufful'],
+      [291, 'Team Rocket Grunt South', 'Machop'],
+      [373, 'Executive Petrel', 'Golbat'],
+      [49, null, null],
+    ]
+    cy.window().then(win => {
+      win.encounters = { Poochyena: { alive: true, setData: {}, frags: [], fragCount: 0 } }
+      win.localStorage.encounters = JSON.stringify(win.encounters)
+      expect(win.getManualFragTrainerSplitIndex(373)).to.eq(0)
+      expect(win.getManualFragTrainerSplitIndex(49)).to.eq(1)
+      expect(win.getTrainerSetsById(573)[0].setId).to.include('Team Rocket Grunt 24')
+    })
+    cy.get('#main-nav-battle-log').click()
+    cy.get('#battle-log-file-input').selectFile({
+      contents: Cypress.Buffer.from(JSON.stringify({
+        events: fights.flatMap(([enemyTrainerIdA, label, aiSpecies]) => [
+          { type: 'session_start', enemyTrainerIdA, pParty: [{ species: 'Poochyena', level: 13 }] },
+          ...(label ? [{ type: 'pKo', pSlot: 0, pSpecies: 'Poochyena', aiSpecies, turn: 1 }] : []),
+          { type: 'session_end' },
+        ]),
+      })),
+      fileName: 'hardlove-rocket-fights.json',
+    }, { force: true })
+    for (const [, name] of fights.filter(fight => fight[1])) {
+      cy.contains('.battle-session-title-text', name).should('be.visible')
+    }
+    cy.get('.battle-log-split-tab[data-battle-log-split="0"]').should('contain.text', 'Falkner').click()
+    cy.get('.battle-session').should('have.length', 4)
+    cy.get('.main-view-tab[data-view="fragsheet"]').click()
+    cy.get('#split-0-tab').should('be.visible').and('have.text', 'Falkner')
+    cy.window().should(win => {
+      const entry = win.encounters.Poochyena
+      expect(entry.frags).to.include('Golbat (Lvl 25 Executive Petrel)')
+      expect(Object.values(entry.fragSplitIndexes)).to.deep.eq([0, 0, 0, 0])
+      expect(win.gridApi.getDisplayedRowAtIndex(0).data.split0).to.eq(4)
+    })
+  })
+
   it('models Gentleman Edward’s Eelevate and lets Ground moves hit under Gravity', () => {
     cy.window().then(win => {
       const team = win.getTrainerSetsById(231)

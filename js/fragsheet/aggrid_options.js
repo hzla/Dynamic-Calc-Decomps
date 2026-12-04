@@ -28,7 +28,7 @@ function getFragsheetSplitData(title) {
     const progression = saveFileActive && rules && typeof rules.getProgressionForTitle === "function"
         ? rules.getProgressionForTitle(title)
         : null;
-    if (progression) {
+    if (progression && progression.splitTitles) {
         // Save logs carry trainer-order splits, not historical Pokemon levels.
         // Share the Battle Log tab's titles without requiring a level-cap table.
         return { titles: progression.splitTitles, lvls: [], types: [] };

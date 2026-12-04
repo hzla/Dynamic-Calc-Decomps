@@ -236,10 +236,11 @@
         return null;
     }
 
-    function assignSaveFileBattleLogSplitIndexes(sessions) {
+    function assignTrainerOrderBattleLogSplitIndexes(sessions, isSaveFile) {
         const rules = window.battleLogSplitRules;
         const progression = getBattleLogProgressionConfig();
-        if (!rules || typeof rules.assignSplitIndexes !== "function" || !progression) {
+        if (!rules || typeof rules.assignSplitIndexes !== "function" || !progression ||
+            (!isSaveFile && !progression.includeEmulatorLogs)) {
             return;
         }
 
@@ -250,7 +251,7 @@
             progression
         );
         normalizedSessions.forEach((session, index) => {
-            session.saveFileSplitIndex = splitIndexes[index];
+            session.trainerOrderSplitIndex = splitIndexes[index];
         });
     }
 
@@ -258,13 +259,15 @@
         const rules = window.battleLogSplitRules;
         const progression = getBattleLogProgressionConfig();
         if (!rules || !progression || !Number.isInteger(Number(trainerId)) || Number(trainerId) <= 0) return null;
+        const order = getCurrentTrainerOrder();
+        if (progression.includeEmulatorLogs && !order?.[trainerId]) return null;
         const payload = isSaveFileBattleLogActive() ? readLocalStorageJson(SAVE_FILE_BATTLE_LOG_STORAGE_KEY) : null;
         const ids = (getBattleLogRecordsArray(payload) || [])
             .filter((event) => event && event.type === "session_start")
             .map((start) => getSessionTrainerId({ start }));
-        // Use the same order-first / latest recorded gym fallback as save logs.
+        // Share the linked route with logged battles.
         ids.push(Number(trainerId));
-        return rules.assignSplitIndexes(ids, getCurrentTrainerOrder(), progression).pop();
+        return rules.assignSplitIndexes(ids, order, progression).pop();
     }
 
     function cleanSpeciesKey(speciesName) {
@@ -311,6 +314,9 @@
     }
 
     function getCustomLeadsMap() {
+        if (getCurrentTitle() === "Hardlove Gold" && typeof customLeads !== "undefined" && customLeads) {
+            return customLeads;
+        }
         const customLeadsMap = readLocalStorageJson("customLeads");
         return (customLeadsMap && typeof customLeadsMap === "object") ? customLeadsMap : null;
     }
@@ -2029,9 +2035,7 @@
         const normalizedSessions = payload && payload.preserveDuplicateTrainers
             ? sessions
             : dedupeSessionsByTrainerId(sessions);
-        if (payloadVersion === "gen5-save-v2") {
-            assignSaveFileBattleLogSplitIndexes(normalizedSessions);
-        }
+        assignTrainerOrderBattleLogSplitIndexes(normalizedSessions, payloadVersion === "gen5-save-v2");
         return normalizedSessions;
     }
 
@@ -2293,9 +2297,9 @@
     }
 
     function getBattleLogSessionSplitIndex(session) {
-        const saveFileSplitIndex = Number(session && session.saveFileSplitIndex);
-        if (Number.isInteger(saveFileSplitIndex) && saveFileSplitIndex >= 0) {
-            return saveFileSplitIndex;
+        const trainerOrderSplitIndex = session && session.trainerOrderSplitIndex;
+        if (Number.isInteger(trainerOrderSplitIndex) && trainerOrderSplitIndex >= 0) {
+            return trainerOrderSplitIndex;
         }
 
         const badgeSplitIndex = getBattleLogSplitIndexForBadgeCount(getBattleLogSessionBadgeCount(session));

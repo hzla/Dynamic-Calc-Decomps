@@ -25,6 +25,7 @@ function loadFragsheet(saveFileActive = true, width = 1920) {
         document: {
             addEventListener: () => {},
             body: { classList: { contains: () => false } },
+            documentElement: { classList: { contains: () => false } },
         },
         gridApi: { setGridOption: jest.fn() },
         $: (selector) => {
