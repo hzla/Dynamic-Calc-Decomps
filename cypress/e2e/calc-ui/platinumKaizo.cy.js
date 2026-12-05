@@ -175,6 +175,33 @@ describe('Platinum Kaizo calc configuration', () => {
     })
   })
 
+  it('links the three Clamberclaw fights from the Pumpkin Patch ROM into Prev and Next', () => {
+    cy.wrap([
+      [66, 70, 71, 'Carpo', ['Omastar', 'Cleffa', 'Gengar', 'Infernape', 'Chansey', 'Qwilfish']],
+      [71, 488, 67, 'Adrastea', ['Roserade', 'Smeargle', 'Bastiodon', 'Dusknoir', 'Muk', 'Pinsir']],
+      [74, 80, 78, 'Lysithea', ['Clefable', 'Ninjask', 'Gallade', 'Ursaring', 'Mamoswine', 'Skarmory']],
+    ]).each(([prev, id, next, name, party]) => {
+      cy.window().should(win => expect(win.eval('changingSets')).to.eq(false)).then(win => {
+        const team = win.getTrainerSetsById(id)
+        expect(team.map(set => set.speciesName)).to.deep.eq(party)
+        expect(team.every(set => set.setId.includes(`Galactic ${name} |Clamberclaw Cliffs|`))).to.eq(true)
+        expect(win.trainerOrders[id]).to.deep.eq({ id, prev, next })
+        expect(win.trainerOrders[next].prev).to.eq(id)
+        win.setOpposing(win.getTrainerSetsById(prev)[0].setId)
+      })
+      cy.get('#nav-tags .next').should('be.visible').and('have.attr', 'data-next', String(id)).click()
+      cy.window().should(win => {
+        expect(win.get_current_in(false).tr_id).to.eq(id)
+        expect(win.createField().weather).to.eq('Fog')
+      })
+      cy.get('#nav-tags .prev').should('have.attr', 'data-next', String(prev)).click()
+      cy.window().should(win => expect(win.get_current_in(false).tr_id).to.eq(prev))
+    })
+    cy.window().then(win => {
+      expect(win.getTrainerSetsById(73)[0].setId).to.include('Galactic Venus |Clamberclaw Cliffs|')
+    })
+  })
+
   it('keeps the existing URLs on Pumpkin Patch and loads Nightmare separately', () => {
     cy.window().then(win => {
       const variants = win.romhackCatalog.games['platinum-kaizo'].variants

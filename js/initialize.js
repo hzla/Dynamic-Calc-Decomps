@@ -1131,7 +1131,7 @@ const backupFileCacheKeys = {
     null12: "forms-20261026",
     null125: "nulldex-20261201",
     badem: "1.0.8.3-full",
-    pkv5h: "pk-pumpkin-121-jak7",
+    pkv5h: "pk-pumpkin-121-clamberclaw",
     ek: "cf296d42",
     ek2: "508955ac"
 };
@@ -1140,7 +1140,7 @@ const trainerOrderFileCacheKeys = {
     hardlove: "beta-4b577985-grunt-33",
     frd: "20261028",
     frdnormal: "20261028",
-    pkv5h: "pk-pumpkin2",
+    pkv5h: "pk-pumpkin-clamberclaw",
     ek2: "ff68841b"
 };
 
