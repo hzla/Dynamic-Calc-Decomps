@@ -2644,6 +2644,9 @@ function loadDataSource(data) {
             localStorage.customsets = JSON.stringify(customSets)
             console.log("[HGE] Removed persisted Mega sets that are not present in the loaded ROM data.")
         }
+        if (typeof repairImperiumAutoMegaAbilities === "function") {
+            repairImperiumAutoMegaAbilities(customSets)
+        }
         updateDex(customSets)
     }
 

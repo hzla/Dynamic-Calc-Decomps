@@ -1466,8 +1466,14 @@ function inferImperiumRandomizedAbilitySlotIndex(baseSpeciesName, currentAbility
 	return null;
 }
 
+function getImperium13MegaAbility(speciesName) {
+	if (TITLE !== "Emerald Imperium 1.3") return undefined;
+	return getImperiumAbilityList(speciesName).find(ability => ability && ability !== "None" && ability !== "-");
+}
+
 function getDerivedMegaAbility(baseSetData, megaSpeciesName, baseSpeciesName) {
-	var fallbackAbility = getMegaPrimaryAbility(megaSpeciesName, baseSetData && baseSetData.ability);
+	var fallbackAbility = getImperium13MegaAbility(megaSpeciesName) ||
+		getMegaPrimaryAbility(megaSpeciesName, baseSetData && baseSetData.ability);
 	if (
 		!baseSetData ||
 		!TITLE.includes("Imperium") ||
@@ -1494,6 +1500,16 @@ function getDerivedMegaAbility(baseSetData, megaSpeciesName, baseSpeciesName) {
 	}
 
 	return resolveImperiumRandomizedAbility(megaSpeciesName, rawAbilitySlotIndex, trainerIdSecret) || fallbackAbility;
+}
+
+function repairImperiumAutoMegaAbilities(customsets) {
+	if (TITLE !== "Emerald Imperium 1.3" || localStorage.randomized == "1") return;
+	for (const [speciesName, sets] of Object.entries(customsets || {})) {
+		const set = sets?.["My Box"];
+		if (!isMegaSpeciesName(speciesName) || set?.megaImportMode !== "auto") continue;
+		const ability = getImperium13MegaAbility(speciesName);
+		if (ability) set.ability = ability;
+	}
 }
 
 function buildDerivedMegaSet(baseSetData, megaSpeciesName, baseSpeciesName) {
