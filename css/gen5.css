@@ -1376,6 +1376,11 @@ html.gen5ui #calculator-view #search-row select {
   width: 150px;
   height: 28px;
 }
+
+html.gen5ui #calculator-view #search-row #box-stat-mode {
+  flex: none;
+  width: 76px;
+}
 }
 
 /* Box tiles: as large as eight to a row allows, never smaller than 52px. */
@@ -2730,6 +2735,10 @@ html.gen5ui .g5-pop-name {
     flex: 0 0 150px;
     min-width: 0;
     max-width: none;
+  }
+
+  html.gen5ui #calculator-view #search-row #box-stat-mode {
+    flex: 0 0 76px;
   }
 
   html.gen5ui #calculator-view #search-row #box-sort-direction {

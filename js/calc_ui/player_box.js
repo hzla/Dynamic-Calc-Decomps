@@ -4,6 +4,7 @@ var BOX_SORT_DEFAULT_KEY = "species_name"
 var BOX_SORT_DEFAULT_DIRECTION = "asc"
 var BOX_SORT_STORAGE_KEY = "boxSortKey"
 var BOX_SORT_DIRECTION_STORAGE_KEY = "boxSortDirection"
+var BOX_SORT_STAT_MODE_STORAGE_KEY = "boxSortStatMode"
 var BOX_SORT_ALLOWED_KEYS = {
     species_name: true,
     species_id: true,
@@ -19,8 +20,20 @@ var BOX_SORT_ALLOWED_KEYS = {
 }
 var BOX_SORT_STATE = {
     key: BOX_SORT_DEFAULT_KEY,
-    direction: BOX_SORT_DEFAULT_DIRECTION
+    direction: BOX_SORT_DEFAULT_DIRECTION,
+    // Stat sorts compare the species' base stat or the box Pokemon's actual ("raw") stat.
+    statMode: "base"
 }
+var BOX_SORT_LABELS = {
+    bst: "BST",
+    hp: "HP",
+    atk: "Atk",
+    def: "Def",
+    spa: "SpA",
+    spd: "SpD",
+    spe: "Spe"
+}
+var BOX_RAW_STAT_CACHE = {}
 var BOX_STAT_KEY_MAP = {
     hp: "hp",
     atk: "at",
@@ -185,13 +198,67 @@ function getSavedBoxSortDirection() {
     return savedDirection == "desc" ? "desc" : BOX_SORT_DEFAULT_DIRECTION
 }
 
+function getSavedBoxSortStatMode() {
+    return localStorage.getItem(BOX_SORT_STAT_MODE_STORAGE_KEY) == "raw" ? "raw" : "base"
+}
+
 function persistBoxSortState() {
     localStorage.setItem(BOX_SORT_STORAGE_KEY, BOX_SORT_STATE.key)
     localStorage.setItem(BOX_SORT_DIRECTION_STORAGE_KEY, BOX_SORT_STATE.direction)
+    localStorage.setItem(BOX_SORT_STAT_MODE_STORAGE_KEY, BOX_SORT_STATE.statMode)
 }
 
 BOX_SORT_STATE.key = getSavedBoxSortKey()
 BOX_SORT_STATE.direction = getSavedBoxSortDirection()
+BOX_SORT_STATE.statMode = getSavedBoxSortStatMode()
+
+function isBoxStatSortKey(sortKey) {
+    return Boolean(BOX_STAT_KEY_MAP[sortKey])
+}
+
+// A search that is only a whole number highlights Pokemon whose sorted stat or BST is at least that number.
+function getBoxStatSearchThreshold(searchString) {
+    var trimmed = String(searchString || "").trim()
+    if (!/^\d+$/.test(trimmed) || !(BOX_SORT_STATE.key == "bst" || isBoxStatSortKey(BOX_SORT_STATE.key))) {
+        return null
+    }
+    return Number(trimmed)
+}
+
+function boxSetMeetsStatThreshold(setId, threshold) {
+    var value = getBoxSortMetricValue(BOX_SORT_STATE.key, setId)
+    return value != null && Number(value) >= threshold
+}
+
+function getBoxSearchPlaceholder() {
+    var label = BOX_SORT_LABELS[BOX_SORT_STATE.key]
+    if (!label) {
+        return "Search name, learnset, ability, etc."
+    }
+    var statLabel = isBoxStatSortKey(BOX_SORT_STATE.key) && BOX_SORT_STATE.statMode == "raw" ? `raw ${label}` : label
+    return `Search, or a minimum ${statLabel}`
+}
+
+// The box Pokemon's actual stats at its level, from the same Pokemon the damage calc builds.
+function getBoxRawStats(setId) {
+    var speciesName = getBoxSpeciesNameFromSetId(setId)
+    var setName = String(setId || "").slice(String(setId || "").indexOf("(") + 1, String(setId || "").lastIndexOf(")"))
+    var set = typeof setdex !== "undefined" && setdex[speciesName] ? setdex[speciesName][setName] : null
+    var cacheKey = `${typeof gen !== "undefined" ? gen : ""}|${JSON.stringify(set || null)}`
+    var cached = BOX_RAW_STAT_CACHE[setId]
+    if (cached && cached.key === cacheKey) {
+        return cached.stats
+    }
+    var stats = null
+    try {
+        var mon = set ? createPokemon(setId) : null
+        stats = mon && mon.rawStats ? Object.assign({}, mon.rawStats) : null
+    } catch (error) {
+        console.warn("Could not work out raw stats for box Pokemon", { setId: setId, error: error })
+    }
+    BOX_RAW_STAT_CACHE[setId] = { key: cacheKey, stats: stats }
+    return stats
+}
 
 function findBoxPokemonBySetId(root, setId) {
     return $(root).find('.trainer-pok').filter(function() {
@@ -266,6 +333,10 @@ function isFeaturedBoxSortKey(sortKey) {
 function syncBoxSortControls() {
     $('#search-row').css('display', getBoxSearchRowShouldDisplay() ? 'flex' : 'none')
     $('#box-sort-select').val(BOX_SORT_STATE.key)
+    var showsStatMode = isBoxStatSortKey(BOX_SORT_STATE.key)
+    $('#box-stat-mode').val(BOX_SORT_STATE.statMode).prop('hidden', !showsStatMode)
+    $('#search-row').toggleClass('has-stat-mode', showsStatMode)
+    $('#search-box').attr('placeholder', getBoxSearchPlaceholder())
     var isAscending = BOX_SORT_STATE.direction !== "desc"
     $('#box-sort-direction')
         .text(isAscending ? '↑' : '↓')
@@ -284,6 +355,12 @@ function setBoxSortState(nextKey, nextDirection) {
     if (nextDirection) {
         BOX_SORT_STATE.direction = nextDirection
     }
+    persistBoxSortState()
+    syncBoxSortControls()
+}
+
+function setBoxSortStatMode(nextMode) {
+    BOX_SORT_STATE.statMode = nextMode == "raw" ? "raw" : "base"
     persistBoxSortState()
     syncBoxSortControls()
 }
@@ -604,6 +681,10 @@ function getBoxSortMetricValue(sortKey, setId) {
 
     var statKey = BOX_STAT_KEY_MAP[sortKey]
     if (statKey) {
+        if (BOX_SORT_STATE.statMode == "raw") {
+            var rawStats = getBoxRawStats(setId)
+            return rawStats && Number.isFinite(Number(rawStats[sortKey])) ? Number(rawStats[sortKey]) : null
+        }
         return baseStats[statKey] || 0
     }
 
@@ -1679,6 +1760,18 @@ function filter_box() {
         }
     }
 
+    var statThreshold = getBoxStatSearchThreshold(search_string)
+    if (statThreshold != null) {
+        containers.find('.trainer-pok.left-side').removeClass('active')
+        containers.find('.box-sort-card').each(function() {
+            var setId = $(this).attr('data-set-id')
+            if (setId && boxSetMeetsStatThreshold(setId, statThreshold)) {
+                $(this).find('.trainer-pok.left-side').addClass('active')
+            }
+        })
+        return
+    }
+
     // Return if search string is too short
     if (search_string.length < 2) {
         containers.find('.trainer-pok.left-side').removeClass('active')
@@ -1741,6 +1834,10 @@ function syncMobileBoxShortcutSortControls() {
     }
 
     sort.val(BOX_SORT_STATE.key)
+    var showsStatMode = isBoxStatSortKey(BOX_SORT_STATE.key)
+    $('#mobile-box-shortcut-stat-mode').val(BOX_SORT_STATE.statMode).prop('hidden', !showsStatMode)
+    $('.mobile-box-shortcut-controls').toggleClass('has-stat-mode', showsStatMode)
+    $('#mobile-box-shortcut-search').attr('placeholder', getBoxSearchPlaceholder())
 
     var isAscending = BOX_SORT_STATE.direction !== "desc"
     $('#mobile-box-shortcut-sort-direction')
@@ -1926,6 +2023,7 @@ function mobileBoxShortcutCardMatchesSearch(card, searchString) {
 
 function filterMobileBoxShortcut() {
     var searchString = ($('#mobile-box-shortcut-search').val() || "").toLowerCase()
+    var statThreshold = getBoxStatSearchThreshold(searchString)
 
     $('.mobile-box-shortcut-poks .box-sort-card, .mobile-box-shortcut-megas .box-sort-card').each(function() {
         var setId = $(this).attr('data-set-id') || ""
@@ -1934,7 +2032,10 @@ function filterMobileBoxShortcut() {
             && typeof window.shouldHideImportedPrevo === "function"
             && window.shouldHideImportedPrevo(speciesName, customSets)
 
-        $(this).toggle(!shouldHidePrevo && mobileBoxShortcutCardMatchesSearch(this, searchString))
+        var matches = statThreshold != null
+            ? boxSetMeetsStatThreshold(setId, statThreshold)
+            : mobileBoxShortcutCardMatchesSearch(this, searchString)
+        $(this).toggle(!shouldHidePrevo && matches)
     })
 }
 

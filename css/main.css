@@ -958,6 +958,10 @@ input[type="file"] {
     margin-bottom: 10px;
 }
 
+.mobile-box-shortcut-controls.has-stat-mode {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) 80px 44px;
+}
+
 .mobile-box-shortcut-controls input,
 .mobile-box-shortcut-controls select,
 .mobile-box-shortcut-controls button {
@@ -3670,6 +3674,7 @@ table td {
 }
 
 #box-sort-select,
+#box-stat-mode,
 #box-sort-direction {
     box-sizing: border-box;
     height: 26px;
@@ -3689,6 +3694,22 @@ table td {
     background: rgba(24,24,24,0.55);
     background-size: 7px 7px, 7px 7px;
     background-repeat: no-repeat;
+}
+
+/* Base or raw: shown only while sorting by a single stat. */
+#box-stat-mode {
+    flex: 0 0 72px;
+    width: 72px;
+    padding: 0 10px;
+    appearance: none;
+    background: rgba(24,24,24,0.55);
+    text-align: center;
+    cursor: pointer;
+}
+
+#box-stat-mode[hidden],
+#mobile-box-shortcut-stat-mode[hidden] {
+    display: none !important;
 }
 
 #box-sort-direction {
@@ -3748,6 +3769,10 @@ table td {
         flex: 1 1 calc(100% - 50px);
         min-width: 0;
         max-width: none;
+    }
+
+    #search-row.has-stat-mode #box-sort-select {
+        flex-basis: calc(100% - 132px);
     }
 
     .trainer-preview-mobile-actions {
@@ -5931,6 +5956,10 @@ table.field {
     grid-template-columns: minmax(0, 1fr) 40px;
   }
 
+  .mobile-box-shortcut-controls.has-stat-mode {
+    grid-template-columns: minmax(0, 1fr) 76px 40px;
+  }
+
   #mobile-box-shortcut-search {
     grid-column: 1 / -1;
   }
@@ -7050,6 +7079,7 @@ table.field {
 
     .panel-wrapper.mobile-dual-panel-layout #search-box,
     .panel-wrapper.mobile-dual-panel-layout #box-sort-select,
+    .panel-wrapper.mobile-dual-panel-layout #box-stat-mode,
     .panel-wrapper.mobile-dual-panel-layout #box-sort-direction {
         height: 28px;
         font-size: 14px;
@@ -7068,6 +7098,15 @@ table.field {
     .panel-wrapper.mobile-dual-panel-layout #box-sort-direction {
         flex: 0 0 36px;
         width: 36px;
+    }
+
+    .panel-wrapper.mobile-dual-panel-layout #box-stat-mode {
+        flex: 0 0 64px;
+        width: 64px;
+    }
+
+    .panel-wrapper.mobile-dual-panel-layout #search-row.has-stat-mode #box-sort-select {
+        flex-basis: calc(100% - 108px);
     }
 
 /*    select {

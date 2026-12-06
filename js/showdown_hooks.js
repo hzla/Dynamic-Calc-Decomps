@@ -392,6 +392,11 @@ $(document).ready(function() {
         refreshBoxDisplaySafely()
    })
 
+   $(document).on('change', '#box-stat-mode', function() {
+        setBoxSortStatMode($(this).val())
+        refreshBoxDisplaySafely()
+   })
+
    $(document).on('mouseenter', '.trainer-pok.left-side', maybeShowBoxDamageTooltip)
    $(document).on('mousemove', '.trainer-pok.left-side', function(e) {
         maybeShowBoxDamageTooltip(e)
@@ -560,6 +565,13 @@ $(document).ready(function() {
 
     $(document).on('click', '#mobile-box-shortcut-sort-direction', function() {
         toggleBoxSortDirection()
+        if (typeof renderMobileBoxShortcutModal === "function") {
+            renderMobileBoxShortcutModal()
+        }
+    })
+
+    $(document).on('change', '#mobile-box-shortcut-stat-mode', function() {
+        setBoxSortStatMode($(this).val())
         if (typeof renderMobileBoxShortcutModal === "function") {
             renderMobileBoxShortcutModal()
         }
@@ -972,7 +984,7 @@ $(document).ready(function() {
 
     $('body').on('change', 'select', function(e) {
         if (!e.originalEvent) return;
-        if (this.id == 'box-sort-select') return;
+        if (this.id == 'box-sort-select' || this.id == 'box-stat-mode' || this.id == 'mobile-box-shortcut-stat-mode') return;
         console.log("refreshing team preview")
         refresh_next_in()
     })

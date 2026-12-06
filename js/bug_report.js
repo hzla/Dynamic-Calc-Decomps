@@ -9,6 +9,7 @@
         "boxFilterColors",
         "boxSortDirection",
         "boxSortKey",
+        "boxSortStatMode",
         "boxrolls",
         "boxspriteindex",
         "calcHasEvs",
