@@ -12,6 +12,7 @@ var romhack_helpers_1 = require("./romhacks/helpers");
 function shouldUseVanillaGen789(title) {
     return (typeof settings !== "undefined" && settings.blankDevMode) ||
         title === "Pokemon Null" || title === "Pokemon Null 1.2" || title === "Pokemon Null 1.2.5" ||
+        (0, util_1.toID)(title).includes("hardlove") ||
         (typeof title === "string" && title.indexOf("Little Emerald") !== -1);
 }
 function isCalcingForSwitchInsActive() {
@@ -1044,11 +1045,10 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
         desc.attackerAbility = attacker.ability;
         desc.alliesFainted = attacker.alliesFainted;
     }
-    var isGem = attacker.hasItem("".concat(move.type, " Gem"));
-    if (isGem ||
+    if (attacker.hasItem("".concat(move.type, " Gem")) ||
         (attacker.named('Electivire') && attacker.hasItem('Electirizer') && move.hasType('Fighting')) ||
         (attacker.named('Sunflora') && attacker.hasItem('Burnt Seed') && move.hasType('Fire'))) {
-        if (TITLE.includes("Radical") || (isGem && (0, util_1.toID)(TITLE).includes("hardlove"))) {
+        if (TITLE.includes("Radical")) {
             bpMods.push(6144);
         } else {
             bpMods.push(5325);
@@ -1296,7 +1296,7 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
         defense = (0, util_2.pokeRound)((defense * 3) / 2);
         desc.weather = field.weather;
     }
-    if (move.named('Misty Explosion') || (TITLE !== 'Hardlove Gold' && move.named('Explosion', 'Self-Destruct'))) {
+    if (move.named('Explosion', 'Self-Destruct', 'Misty Explosion')) {
         defense = (0, util_2.pokeRound)(defense / 2);
     }
     var dfMods = calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCritical, hitsPhysical, profile, ctx);

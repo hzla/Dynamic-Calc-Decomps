@@ -37,12 +37,12 @@ describe('Hardlove Gold beta', () => {
     })
   })
 
-  it('uses full Defense for Explosion and Self-Destruct and gives matching gems 50% more power', () => {
+  it('uses vanilla Explosion and Self-Destruct damage while keeping the 50% gem boost', () => {
     cy.window().then(win => {
       const { calc, gen } = win
-      const damage = (name, item, basePower) => {
+      const damage = (name, item, basePower, ability = 'No Ability') => {
         const move = new calc.Move(gen, name, { overrides: { basePower } })
-        const attacker = new calc.Pokemon(gen, 'Snorlax', { ability: 'No Ability', item, moves: [name] })
+        const attacker = new calc.Pokemon(gen, 'Snorlax', { ability, item, moves: [name] })
         const defender = new calc.Pokemon(gen, 'Slowbro', { ability: 'No Ability', boosts: { def: 2 } })
         return calc.calculate(gen, attacker, defender, move, new calc.Field()).damage
       }
@@ -52,6 +52,7 @@ describe('Hardlove Gold beta', () => {
         const baseline = damage('Body Slam', '', power)
         expect(baseline[0]).to.be.greaterThan(0)
         expect(damage(name, '', power)).to.deep.eq(baseline)
+        expect(damage(name, '', power, 'Reckless')).to.deep.eq(baseline)
         expect(damage(name, 'Fire Gem', power)).to.deep.eq(baseline)
         expect(damage(name, 'Normal Gem', power)).to.deep.eq(damage('Body Slam', '', power * 1.5))
       }

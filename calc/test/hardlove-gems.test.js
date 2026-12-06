@@ -72,10 +72,12 @@ describe("Hardlove gem boosts", function () {
         expect(result(8, 'Water Gem').damage).toEqual(result(8, '', 120).damage);
     });
 
-    test('does not change non-gem items sharing the modern gem branch', function () {
-        var hardlove = result(8, 'Electirizer', 80, {}, 'Brick Break', 'Electivire');
-        global.TITLE = 'Heart Gold Engine Rom';
-        expect(hardlove.damage).toEqual(result(8, 'Electirizer', 80, {}, 'Brick Break', 'Electivire').damage);
+    test('does not inherit Radical Red-style Electirizer damage', function () {
+        var unboosted = result(8, '', 80, {}, 'Brick Break', 'Electivire').damage;
+        expect(result(8, 'Electirizer', 80, {}, 'Brick Break', 'Electivire').damage).toEqual(unboosted);
+        global.TITLE = 'Radical Red';
+        expect(result(8, 'Electirizer', 80, {}, 'Brick Break', 'Electivire').damage)
+            .toEqual(result(8, '', 120, {}, 'Brick Break', 'Electivire').damage);
     });
 
     test('also gives Tera Gem 50% where it is supported', function () {

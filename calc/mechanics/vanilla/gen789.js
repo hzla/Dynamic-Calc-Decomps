@@ -290,7 +290,7 @@ function calculateSMSSSVVanilla(gen, attacker, defender, move, field) {
                 defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb')) ||
             (move.hasType('Ground') &&
                 !field.isGravity && !move.named('Thousand Arrows') &&
-                !defender.hasItem('Iron Ball') && defender.hasAbility('Levitate')) ||
+                !defender.hasItem('Iron Ball') && (0, util_2.hasLevitateEffect)(defender.ability)) ||
             (move.flags.bullet && defender.hasAbility('Bulletproof')) ||
             (move.flags.sound && !move.named('Clangorous Soul') && defender.hasAbility('Soundproof')) ||
             (move.priority > 0 && defender.hasAbility('Queenly Majesty', 'Dazzling', 'Armor Tail')) ||
@@ -583,13 +583,15 @@ function getTurnOrderSMSSSV(attacker, defender, profile, ctx) {
         if (!ctx) {
             return turnOrder;
         }
+        if (ctx.field.pokeweb?.trickroom) {
+            turnOrder = attacker.stats.spe < defender.stats.spe ? 'first' : 'last';
+        }
         ctx.state.turnOrder = turnOrder;
         turnOrder = (0, romhack_helpers_1.applyValueHooks)(profile, "turnOrder", ctx, turnOrder);
         ctx.state.turnOrder = turnOrder;
         return turnOrder;
 }
 function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAbilityTypeChange, desc, hit, profile, ctx) {
-        console.log('should not be visible')
         var _a;
         if (hit === void 0) { hit = 1; }
         var turnOrder = getTurnOrderSMSSSV(attacker, defender, profile, ctx);
