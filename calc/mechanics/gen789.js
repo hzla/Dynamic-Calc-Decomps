@@ -1296,7 +1296,7 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
         defense = (0, util_2.pokeRound)((defense * 3) / 2);
         desc.weather = field.weather;
     }
-    if (move.named('Explosion', 'Self-Destruct', 'Misty Explosion')) {
+    if (move.named('Misty Explosion') || (TITLE !== 'Hardlove Gold' && move.named('Explosion', 'Self-Destruct'))) {
         defense = (0, util_2.pokeRound)(defense / 2);
     }
     var dfMods = calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCritical, hitsPhysical, profile, ctx);

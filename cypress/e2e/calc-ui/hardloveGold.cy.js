@@ -37,6 +37,27 @@ describe('Hardlove Gold beta', () => {
     })
   })
 
+  it('uses full Defense for Explosion and Self-Destruct and gives matching gems 50% more power', () => {
+    cy.window().then(win => {
+      const { calc, gen } = win
+      const damage = (name, item, basePower) => {
+        const move = new calc.Move(gen, name, { overrides: { basePower } })
+        const attacker = new calc.Pokemon(gen, 'Snorlax', { ability: 'No Ability', item, moves: [name] })
+        const defender = new calc.Pokemon(gen, 'Slowbro', { ability: 'No Ability', boosts: { def: 2 } })
+        return calc.calculate(gen, attacker, defender, move, new calc.Field()).damage
+      }
+
+      for (const name of ['Explosion', 'Self-Destruct']) {
+        const power = new calc.Move(gen, name).bp
+        const baseline = damage('Body Slam', '', power)
+        expect(baseline[0]).to.be.greaterThan(0)
+        expect(damage(name, '', power)).to.deep.eq(baseline)
+        expect(damage(name, 'Fire Gem', power)).to.deep.eq(baseline)
+        expect(damage(name, 'Normal Gem', power)).to.deep.eq(damage('Body Slam', '', power * 1.5))
+      }
+    })
+  })
+
   it('uses the beta Rocket names and route for the same KOs in the battle log and fragsheet', () => {
     const fights = [
       [393, 'Super Nerd Teru', 'Yamask-Galar'],
