@@ -6218,6 +6218,38 @@ html.gen5ui #calculator-view :is(.g5-tile, .g5-battlebar) {
     display: none;
   }
 
+  /* What the move also does to its user, on the range's line: HP drained back in green, recoil and crash damage in
+     red. It sits on the move's side of the range, so the ranges stay lined up at the row's outer end. */
+  html.gen5ui.g5-band #calculator-view :is(.move1, .move2, .move3, .move4) > .g5-move-dmg:has(> .g5-move-user) {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-end;
+    column-gap: 8px;
+  }
+
+  html.gen5ui.g5-band #calculator-view #p2 :is(.move1, .move2, .move3, .move4) > .g5-move-dmg:has(> .g5-move-user) {
+    align-items: baseline;
+    justify-content: flex-start;
+  }
+
+  html.gen5ui.g5-band #calculator-view .g5-move-dmg > .g5-move-user {
+    color: var(--g5-up);
+    font: 400 12px/1.3 var(--g5-font);
+    white-space: nowrap;
+  }
+
+  html.gen5ui.g5-band #calculator-view #p1 .g5-move-dmg > .g5-move-user {
+    order: -1;
+  }
+
+  html.gen5ui.g5-band #calculator-view .g5-move-dmg > .g5-move-user.g5-heal {
+    color: var(--g5-mon);
+  }
+
+  html.gen5ui.g5-band #calculator-view .g5-move-dmg > .g5-move-user.g5-note {
+    color: var(--g5-muted);
+  }
+
   /* A row too narrow for the range: the damage on a line of its own. */
   html.gen5ui.g5-band #calculator-view :is(#p1, #p2) :is(.move1, .move2, .move3, .move4).g5-dmg-wrap > .g5-move-dmg {
     order: 10;

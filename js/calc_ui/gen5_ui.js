@@ -380,10 +380,12 @@
             var result = results && results[i - 1];
             var percents = move && move !== "(No Move)" ? damagePercents(result) : null;
             if (root.classList.contains("g5-band")) {
-                // The compact layout: the whole range, and the KO chance beneath it.
+                // The compact layout: the whole range, and the KO chance beneath it, with what the move also does to
+                // its user (HP drained back, recoil, crash damage) beside the range.
                 var range = percents ? percents[0] + " - " + percents[1] + "%" : "";
                 var ko = percents ? koText(result) : "";
-                var key = range + "|" + ko;
+                var effects = percents ? userEffects(result) : [];
+                var key = range + "|" + ko + "|" + effects.map(function (effect) { return effect.kind + ":" + effect.text; }).join(",");
                 if (cell.getAttribute("data-g5-key") !== key) {
                     cell.setAttribute("data-g5-key", key);
                     cell.textContent = "";
@@ -397,6 +399,12 @@
                         chance.textContent = ko;
                         cell.appendChild(chance);
                     }
+                    effects.forEach(function (effect) {
+                        var note = document.createElement("span");
+                        note.className = "g5-move-user g5-" + effect.kind;
+                        note.textContent = effect.text;
+                        cell.appendChild(note);
+                    });
                     cell.classList.toggle("g5-zero", !!percents && Number(percents[1]) === 0);
                     // The damage tooltip (below) shows the KO chance and the rolls the moment the pointer is on it.
                     cell.removeAttribute("title");
@@ -420,6 +428,24 @@
             if (cell.textContent !== text) cell.textContent = text;
             if (cell.hasAttribute("title")) cell.removeAttribute("title");
         }
+    }
+
+    // What a move does to its user besides the damage, worded as the results bar words it ("17.5 - 20.7% recoil",
+    // "1.8% healed", "50% crash damage"): heal for HP gained, hurt for HP lost, note for "no crash damage on Ghost types".
+    function userEffects(result) {
+        var effects = [];
+        [["recovery", "heal"], ["recoil", "hurt"]].forEach(function (pair) {
+            if (!result || typeof result[pair[0]] !== "function") return;
+            try {
+                var text = String((result[pair[0]]("%") || {}).text || "").trim();
+                if (!text) return;
+                // "1.8 - 1.8% healed" reads as "1.8% healed".
+                text = text.replace(/^(\d+(?:\.\d+)?) - \1%/, "$1%");
+                var kind = /^no /.test(text) ? "note" : / lost$/.test(text) ? "hurt" : pair[1];
+                effects.push({ text: text, kind: kind });
+            } catch (error) { /* no recovery or recoil for this result */ }
+        });
+        return effects;
     }
 
     // "guaranteed OHKO", "90.4% chance to 3HKO"; nothing for a move that does no damage.
@@ -1991,8 +2017,16 @@
             });
             used += gap * Math.max(0, count - 1);
             var room = avail - used - gap;
-            var rangeWidth = range ? range.offsetWidth : 0;
-            plans.push([row, !!range && rangeWidth > room + 0.5]);
+            // The range with whatever sits beside it (recoil, HP drained back).
+            var needed = 0;
+            var shownParts = 0;
+            Array.prototype.forEach.call(cell.children, function (child) {
+                if (getComputedStyle(child).display === "none") return;
+                needed += child.offsetWidth;
+                shownParts++;
+            });
+            needed += (parseFloat(getComputedStyle(cell).columnGap) || 0) * Math.max(0, shownParts - 1);
+            plans.push([row, !!range && needed > room + 0.5]);
         });
         plans.forEach(function (plan) {
             if (plan[0].classList.contains("g5-dmg-wrap") !== plan[1]) plan[0].classList.toggle("g5-dmg-wrap", plan[1]);

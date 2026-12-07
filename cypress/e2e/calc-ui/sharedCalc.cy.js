@@ -26,7 +26,7 @@ describe('Published calcs', () => {
     })
   }
 
-  it('publishes bridged data only from the dev calc and reopens it with Pokeweb rules', () => {
+  function mockSharing(expectedData) {
     cy.intercept('**/shared_calc_config.mjs', {
       headers: { 'content-type': 'text/javascript' },
       body: `export const CALC_SHARE_ORIGIN = "${worker}";`,
@@ -42,17 +42,28 @@ describe('Published calcs', () => {
     })
     cy.intercept('POST', worker + '/calcs', request => {
       expect(request.headers['x-turnstile-token']).to.eq('test-token')
-      expect(typeof request.body === 'string' ? JSON.parse(request.body) : request.body).to.deep.eq(data)
+      expect(typeof request.body === 'string' ? JSON.parse(request.body) : request.body).to.deep.eq(expectedData)
       request.reply({ statusCode: 201, headers: cors, body: { id } })
     }).as('publish')
-    cy.intercept('GET', worker + '/calcs/' + id, { headers: cors, body: data })
+    cy.intercept('GET', worker + '/calcs/' + id, { headers: cors, body: expectedData })
+  }
 
+  function selectCalcFile(contents) {
+    cy.get('#publish-calc-file').selectFile({
+      contents: Cypress.Buffer.from(contents),
+      fileName: 'community.json',
+      mimeType: 'application/json',
+    })
+  }
+
+  it('publishes bridged data from the dev calc and reopens it with Pokeweb rules', () => {
+    mockSharing(data)
     cy.visit('/?data=null125&view=calculator')
     cy.get('#open-publish-calc').should('not.be.visible')
     cy.visit(`/?dev=1&view=calculator&ddexBridgeOrigin=${encodeURIComponent(bridgeOrigin)}`, {
       onBeforeLoad(win) { win.opener = win.parent },
     })
-    cy.get('#open-publish-calc').should('not.be.visible')
+    cy.get('#open-publish-calc').should('be.visible')
     cy.window().then(win => {
       win.dispatchEvent(new win.MessageEvent('message', {
         origin: bridgeOrigin, source: win.opener,
@@ -69,6 +80,11 @@ describe('Published calcs', () => {
       win.setdex.Pikachu['My Box'] = { level: 99, moves: ['Tackle'] }
     })
     cy.get('#open-publish-calc').click()
+    cy.get('#publish-calc-name').should('have.text', 'Community Calc')
+    selectCalcFile('{ invalid json')
+    cy.get('#publish-calc-file-error').should('contain.text', 'valid JSON')
+    cy.get('#publish-calc-submit').should('be.disabled')
+    cy.get('#clear-publish-calc-file').click()
     cy.get('#publish-calc-name').should('have.text', 'Community Calc')
     cy.get('#publish-calc-submit').click()
     cy.wait('@publish')
@@ -89,6 +105,50 @@ describe('Published calcs', () => {
       expect(win.setdex.Pikachu).not.to.have.property('My Box')
     })
     cy.get('#open-publish-calc').should('not.be.visible')
+    cy.window().then(win => {
+      win.devDataOverrides.clearStoredDevConfig()
+      return win.devDataOverrides.clearStoredOverrideRecord()
+    })
+  })
+
+  it('publishes and reopens a standalone 5 MB JSON file with the dev calc mechanics', () => {
+    const standalone = { title: 'Standalone Calc', formatted_sets: sets, poks: {}, moves: {} }
+    mockSharing(standalone)
+    cy.viewport(375, 812)
+    cy.visit('/index.html?dev=1&view=calculator&gen=8&dmgGen=5&types=5&switchIn=5&forceBlankConfig=1')
+    cy.get('#main-view-menu-toggle').click()
+    cy.get('#open-publish-calc').click()
+    cy.get('#publish-calc-submit').should('be.disabled')
+
+    selectCalcFile(JSON.stringify(standalone).padEnd(5_000_000))
+    cy.get('#publish-calc-name').should('have.text', 'Standalone Calc')
+    cy.get('#publish-calc-submit').click()
+    cy.wait('@publish')
+    cy.get('#published-calc-link').invoke('val').then(href => {
+      const url = new URL(href)
+      expect(Object.fromEntries(url.searchParams)).to.include({
+        share: id, view: 'calculator', gen: '8', dmgGen: '5', types: '5', switchIn: '5',
+      })
+      expect(url.searchParams.has('dev')).to.eq(false)
+      expect(url.searchParams.has('forceBlankConfig')).to.eq(false)
+      cy.visit(href)
+    })
+    cy.get('#rom-title').should('have.text', 'Standalone Calc')
+    expectCommunityTrainer()
+    cy.get('#open-publish-calc').should('not.be.visible')
+  })
+
+  it('rejects oversized and unsupported JSON files before uploading', () => {
+    mockSharing(data)
+    cy.visit('/?dev=1&view=calculator')
+    cy.get('#open-publish-calc').click()
+    selectCalcFile('{}'.padEnd(5_000_001))
+    cy.get('#publish-calc-file-error').should('contain.text', 'exceeds 5 MB')
+    cy.get('#publish-calc-submit').should('be.disabled')
+    selectCalcFile('{"title":"Missing trainer data"}')
+    cy.get('#publish-calc-file-error').should('contain.text', 'formatted_sets')
+    cy.get('#publish-calc-submit').should('be.disabled')
+    cy.get('@publish.all').should('have.length', 0)
   })
 
   it('continues to load unbundled npoint IDs', () => {

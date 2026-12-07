@@ -53,6 +53,9 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
     const dialog = document.getElementById("publish-calc-dialog");
     const form = document.getElementById("publish-calc-form");
     const calcName = document.getElementById("publish-calc-name");
+    const fileInput = document.getElementById("publish-calc-file");
+    const clearFile = document.getElementById("clear-publish-calc-file");
+    const fileError = document.getElementById("publish-calc-file-error");
     const status = document.getElementById("publish-calc-status");
     const submit = document.getElementById("publish-calc-submit");
     const result = document.getElementById("publish-calc-result");
@@ -61,21 +64,58 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
     let token = "";
     let busy = false;
     let setup;
+    let fileSource = null;
 
-    function syncSubmit() {
-        submit.disabled = busy || !token;
+    function getSource() {
+        const file = fileInput.files[0];
+        if (file) return fileSource?.file === file ? fileSource : null;
+        return window.devDataOverrides.getActiveBridgeData();
     }
 
-    function showPublishControl() {
-        open.hidden = !window.devDataOverrides.getActiveBridgeData();
+    function syncControls() {
+        const source = getSource();
+        const title = source?.title || source?.data?.title || "";
+        calcName.textContent = title;
+        calcName.hidden = !title;
+        fileInput.disabled = busy;
+        clearFile.hidden = !fileInput.files.length;
+        clearFile.disabled = busy;
+        submit.disabled = busy || !token || !source;
     }
 
-    window.addEventListener("calc:bridge-data-ready", showPublishControl);
-    showPublishControl();
+    async function readSelectedFile() {
+        const file = fileInput.files[0];
+        fileSource = null;
+        fileError.hidden = true;
+        fileError.textContent = "";
+        if (!result.hidden) status.textContent = "";
+        result.hidden = true;
+        syncControls();
+        if (!file) return;
+        try {
+            if (file.size > MAX_CALC_BYTES) throw new Error("The file exceeds 5 MB.");
+            const bytes = await file.arrayBuffer();
+            if (fileInput.files[0] !== file) return;
+            const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+            fileSource = { file, title: parseSharedCalc(text).title };
+        } catch (error) {
+            if (fileInput.files[0] !== file) return;
+            fileError.textContent = error instanceof TypeError ? "Use a UTF-8 JSON file." : error.message;
+            fileError.hidden = false;
+        }
+        syncControls();
+    }
+
+    open.hidden = false;
+    window.addEventListener("calc:bridge-data-ready", syncControls);
+    fileInput.addEventListener("change", readSelectedFile);
+    clearFile.addEventListener("click", () => {
+        fileInput.value = "";
+        readSelectedFile();
+        fileInput.focus();
+    });
     open.addEventListener("click", async () => {
-        const bridge = window.devDataOverrides.getActiveBridgeData();
-        if (!bridge) return;
-        calcName.textContent = bridge.data.title;
+        syncControls();
         if (!dialog.open) dialog.showModal();
         if (widget !== undefined) return;
         status.textContent = "Loading verification...";
@@ -88,9 +128,9 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
                 sitekey: siteKey,
                 action: "publish-calc",
                 size: "flexible",
-                callback(value) { token = value; syncSubmit(); },
-                "expired-callback"() { token = ""; syncSubmit(); },
-                "error-callback"() { token = ""; syncSubmit(); status.textContent = "Verification is unavailable."; }
+                callback(value) { token = value; syncControls(); },
+                "expired-callback"() { token = ""; syncControls(); },
+                "error-callback"() { token = ""; syncControls(); status.textContent = "Verification is unavailable."; }
             });
             status.textContent = "";
         } catch (error) {
@@ -110,14 +150,15 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
     });
     form.addEventListener("submit", async event => {
         event.preventDefault();
-        const bridge = window.devDataOverrides.getActiveBridgeData();
-        if (!token || busy || !bridge) return;
+        const source = getSource();
+        if (!token || busy || !source) return;
         result.hidden = true;
         busy = true;
-        syncSubmit();
+        syncControls();
         status.textContent = "Publishing...";
         try {
-            const payload = serializeBridgedCalc(bridge.data);
+            const payload = source.file || serializeBridgedCalc(source.data);
+            const mechanics = source.file ? window.getSharedCalcMechanics() : source.mechanics;
             const response = await api("/calcs", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "X-Turnstile-Token": token },
@@ -125,7 +166,7 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
             });
             const { id } = await response.json();
             if (!SHARE_ID.test(id)) throw new Error("The sharing service returned an invalid link.");
-            link.value = getShareUrl(id, bridge.mechanics);
+            link.value = getShareUrl(id, mechanics);
             result.hidden = false;
             link.focus();
             link.select();
@@ -135,7 +176,7 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
         } finally {
             busy = false;
             token = "";
-            syncSubmit();
+            syncControls();
             window.turnstile.reset(widget);
         }
     });

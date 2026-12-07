@@ -1193,6 +1193,15 @@ async function loadTrainerOrderFallbackForCurrentTitle() {
     });
 }
 
+function getSharedCalcMechanics() {
+    return {
+        gen: settings.gen, dmgGen: settings.damageGen, types: settings.typeChart,
+        critGen: settings.critGen, switchIn: settings.gameSwitchIn,
+        evs: settings.hasEvs ? 1 : 0, psSplit: settings.physSpecSplit ? 1 : 0,
+        noSwitch: settings.noSwitch ? 1 : 0
+    }
+}
+
 async function tryLoadStoredDevOverride() {
     if (!settings.devMode || !window.devDataOverrides || typeof window.devDataOverrides.getStoredOverrideRecord !== "function") {
         return false;
@@ -1224,12 +1233,7 @@ async function tryLoadStoredDevOverride() {
         loadDataSource(overrideData)
         await loadTrainerOrderFallbackForCurrentTitle()
         if (bridgeSnapshot) {
-            window.devDataOverrides.setActiveBridgeData(bridgeSnapshot, {
-                gen: settings.gen, dmgGen: settings.damageGen, types: settings.typeChart,
-                critGen: settings.critGen, switchIn: settings.gameSwitchIn,
-                evs: settings.hasEvs ? 1 : 0, psSplit: settings.physSpecSplit ? 1 : 0,
-                noSwitch: settings.noSwitch ? 1 : 0
-            })
+            window.devDataOverrides.setActiveBridgeData(bridgeSnapshot, getSharedCalcMechanics())
         }
         return true;
     } catch (error) {

@@ -717,10 +717,23 @@ input[type="file"] {
 }
 
 #publish-calc-result,
+#publish-calc-file-row,
+#publish-calc-file,
 #published-calc-link {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+}
+
+#publish-calc-file-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+}
+
+#publish-calc-file {
+    display: block;
 }
 
 #publish-calc-name {
@@ -731,7 +744,8 @@ input[type="file"] {
     max-width: 100%;
 }
 
-#publish-calc-status {
+#publish-calc-status,
+#publish-calc-file-error {
     margin: 0;
 }
 

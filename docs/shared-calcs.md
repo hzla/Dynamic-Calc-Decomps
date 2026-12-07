@@ -1,10 +1,11 @@
 # Publishing shared calcs
 
-After syncing a dataset from Pokeweb into the blank dev calculator, select
-**Publish Calc** in the dev controls and complete verification. The calculator
-builds the JSON from the synced data and returns a `?share=<id>` URL. The button
-is not shown for bundled calcs, share links, or a dev calc without bridge data.
-If the dataset was synced before this feature, sync it again to enable publishing.
+Open **Publish Calc** in the blank Dev Calc (`?dev=1`). Choose a public calc
+JSON file or, after syncing a dataset from Pokeweb, leave the file picker empty
+to publish the synced data. Clear the selected file to switch back to Pokeweb.
+Complete verification and select **Publish** to get a `?share=<id>` URL.
+The button is not shown for bundled calcs or existing share links.
+
 A Cloudflare Worker is the only service that reads or
 writes the private R2 bucket. Share links are public to anyone who has the
 URL. Uploaders do not need an account.
@@ -33,15 +34,17 @@ URL. Uploaders do not need an account.
 
 ## Format and limits
 
-- The publish request is UTF-8 JSON generated from the bridged dataset, with
+- The publish request is UTF-8 JSON from the selected file or bridged dataset, with
   `title`, `formatted_sets`, `poks`, and `moves`. Trainer order, name
   replacement maps, and expanded Pokeweb battle rules are retained when
-  provided; private box data and current battle state are not exported.
+  provided. Pokeweb exports exclude private box data and current battle state;
+  a selected file is published as supplied.
 - The maximum is 5,000,000 bytes. Public uploads cannot include arbitrary
   extension fields, HTML, or HTML attribute syntax. Bundled and npoint
   datasets are not subject to this new upload schema.
-- The generated link carries the synced calculator's mechanics settings and
-  does not need dev mode. Bundled game profiles do not apply to published datasets.
+- The generated link carries the Dev Calc's current shareable mechanics settings
+  (or the synced settings for Pokeweb) and does not need dev mode. Bundled game
+  profiles do not apply to published datasets.
 - R2 object IDs are immutable. Byte-identical uploads reuse an existing link,
   including shares created before the quota ledger. A changed file gets a new
   link. There is no automatic expiration.
