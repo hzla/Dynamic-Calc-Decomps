@@ -4204,7 +4204,7 @@ $(".gen").change(function () {
 	if (!DEFAULTS_LOADED) {
 		pokedex = calc.SPECIES[gen];
 		setdex = SETDEX[gen];
-		if (settings.blankDevMode)
+		if (settings.useVanillaDataTables)
 			moves = calc.MOVES[gen];
 		else if (TITLE == "Ancestral X")
 			moves = calc.MOVES[6];
@@ -4608,7 +4608,7 @@ function allPokemon(selector) {
 var g = settings.gen
 
 $(document).ready(async function () {
-	if (settings.blankDevMode) await window.blankDevDefaults.load();
+	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
 	
 
 	if (!settings.damageGen) {

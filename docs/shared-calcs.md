@@ -7,6 +7,8 @@ Enter a **Title** to add or replace the published title, or leave it blank to
 keep the source title.
 Complete verification and select **Publish** to get a `?share=<id>` URL.
 The button is not shown for bundled calcs or existing share links.
+For local testing without publishing, use **Upload Data** with a calc JSON or
+`backup_data.js` file. Local overrides do not require a title.
 
 A Cloudflare Worker is the only service that reads or
 writes the private R2 bucket. Share links are public to anyone who has the

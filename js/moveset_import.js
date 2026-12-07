@@ -3619,7 +3619,7 @@ $("#importedSets").click(function () {
 });
 
 $(document).ready(async function () {
-	if (settings.blankDevMode) await window.blankDevDefaults.load();
+	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
 	// customSets;
 	placeBsBtn();
 	if (localStorage.customsets) {

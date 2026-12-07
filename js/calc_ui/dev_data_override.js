@@ -423,6 +423,26 @@
         return "var backup_data = " + JSON.stringify(payload) + ";";
     }
 
+    function parseOverrideRecord(record) {
+        if (record.format !== "json") return parseBackupDataScript(record.text);
+        const isObject = value => value && typeof value === "object" && !Array.isArray(value);
+        let data;
+        try {
+            data = JSON.parse(record.text);
+        } catch {
+            throw new Error("Choose a valid calc JSON file.");
+        }
+        if (!isObject(data)) throw new Error("Expected a calc data object.");
+        if (data.title != null && typeof data.title !== "string") {
+            throw new Error("Expected a text title.");
+        }
+        if (settings.sourceType === "full" &&
+            !["formatted_sets", "poks", "moves"].every(key => isObject(data[key]))) {
+            throw new Error("Expected formatted_sets, poks, and moves objects for a full calc.");
+        }
+        return data;
+    }
+
     async function handleBridgeSyncMessage(event) {
         if (!isTrustedBridgeMessage(event)) {
             return;
@@ -697,16 +717,16 @@
         }
 
         try {
-            const sourceText = await readFileText(file);
-            parseBackupDataScript(sourceText);
-
-            await saveStoredOverrideRecord({
+            const record = {
                 key: getOverrideStorageKey(),
                 fileName: file.name || "backup_data.js",
                 sourceId: getCurrentSourceId(),
-                text: sourceText,
+                format: /\.json$/i.test(file.name) || file.type === "application/json" ? "json" : "js",
+                text: await readFileText(file),
                 updatedAt: Date.now()
-            });
+            };
+            parseOverrideRecord(record);
+            await saveStoredOverrideRecord(record);
 
             window.location.reload();
         } catch (error) {
@@ -792,6 +812,7 @@
         saveStoredDevConfig,
         clearStoredDevConfig,
         parseBackupDataScript,
+        parseOverrideRecord,
         getActiveBridgeData: () => activeBridgeData,
         setActiveBridgeData(data, mechanics) {
             activeBridgeData = { data, mechanics };

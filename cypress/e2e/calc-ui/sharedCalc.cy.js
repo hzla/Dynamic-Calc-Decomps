@@ -181,4 +181,45 @@ describe('Published calcs', () => {
     cy.visit('/?data=community-test-id&view=calculator')
     expectCommunityTrainer()
   })
+
+  it('loads Gen 9 shared data with Gen 4 damage mechanics outside dev mode', () => {
+    const gen9Share = '09'.repeat(16)
+    const shared = {
+      title: 'Gen 9 Community Calc',
+      formatted_sets: {
+        Gholdengo: {
+          'Lvl 50 Community Trainer': { level: 50, nature: 'Hardy', moves: ['Make It Rain'], sub_index: 0, tr_id: 7 },
+        },
+      },
+      poks: {
+        Gholdengo: { types: ['Steel', 'Ghost'], bs: { hp: 87, at: 60, df: 95, sa: 140, sd: 91, sp: 84 } },
+      },
+      moves: { 'Make It Rain': { basePower: 110, type: 'Steel', category: 'Special' } },
+    }
+    cy.intercept('**/shared_calc_config.mjs', {
+      headers: { 'content-type': 'text/javascript' },
+      body: `export const CALC_SHARE_ORIGIN = "${worker}";`,
+    })
+    cy.intercept('GET', '**/calcs/' + gen9Share, { headers: cors, body: shared }).as('gen9Share')
+    cy.visit(`/?share=${gen9Share}&view=calculator&gen=9&dmgGen=4&types=4&critGen=3&switchIn=4&evs=0&psSplit=1`)
+    cy.window({ timeout: 15000 }).should(win => {
+      const status = win.document.querySelector('#mainResult').textContent
+      expect(status).not.to.contain('Could not load shared calc')
+      expect(win.TITLE, status).to.eq(shared.title)
+    })
+    cy.wait('@gen9Share')
+    cy.get('#rom-title', { timeout: 15000 }).should('have.text', shared.title)
+    cy.window().should(win => {
+      expect(win.eval('settings.blankDevMode')).to.eq(false)
+      expect(win.eval('settings.damageGen')).to.eq(4)
+      expect(win.setdex?.Gholdengo?.['Lvl 50 Community Trainer']?.tr_id).to.eq(7)
+      expect(new win.calc.Pokemon(9, 'Gholdengo').species.baseStats.spa).to.eq(140)
+      expect(new win.calc.Move(9, 'Make It Rain').bp).to.eq(110)
+    })
+    cy.window().then(win => {
+      win.$('.opposing.set-selector').val('Gholdengo (Lvl 50 Community Trainer)').trigger('change')
+    })
+    cy.get('#p2 .select2-chosen').should('contain.text', 'Gholdengo')
+    cy.get('#dev-upload-data').should('not.be.visible')
+  })
 })

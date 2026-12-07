@@ -443,4 +443,35 @@ describe('Blank dev base-game defaults', () => {
       return win.devDataOverrides.clearStoredOverrideRecord()
     })
   })
+
+  it('loads a titleless JSON file from Upload Data and persists it as JSON', () => {
+    visitBlank(9)
+    const data = {
+      formatted_sets: {
+        Raichu: {
+          'Lvl 20 Local Trainer': { level: 20, nature: 'Hardy', moves: ['Cut'], sub_index: 0, tr_id: 7 },
+        },
+      },
+      poks: {},
+      moves: { Cut: { basePower: 80, type: 'Normal', category: 'Physical' } },
+    }
+    cy.get('#dev-upload-data').should('be.visible')
+    cy.get('#dev-data-upload').selectFile({
+      contents: Cypress.Buffer.from(JSON.stringify(data)),
+      fileName: 'local.json',
+      mimeType: 'application/json',
+    }, { force: true })
+    cy.get('#rom-title').should('have.text', 'Untitled')
+    waitForCalcReady()
+    cy.window().then(async win => {
+      expect(win.setdex.Raichu['Lvl 20 Local Trainer'].tr_id).to.eq(7)
+      expect(new win.calc.Move(9, 'Cut').bp).to.eq(80)
+      const record = await win.devDataOverrides.getStoredOverrideRecord()
+      expect(record.format).to.eq('json')
+      expect(JSON.parse(record.text)).to.deep.eq(data)
+    })
+    cy.get('#dev-clear-data').click()
+    cy.get('#rom-title').should('have.text', 'Blank Slate Dev Calc')
+    waitForCalcReady()
+  })
 })

@@ -53,6 +53,7 @@ const BLANK_DEV_TITLE = "Blank Slate Dev Calc";
 const isSharedCalc = params.has("share");
 const isBlankDevMode = settings.devMode && !params.get('data') && !isSharedCalc;
 settings.blankDevMode = isBlankDevMode;
+settings.useVanillaDataTables = isBlankDevMode || (isSharedCalc && settings.gen === 9);
 const forceBlankConfig = getBool('forceBlankConfig');
 const DEFAULT_MASTERSHEET_SOURCE = "cascadewhite";
 const SWITCH_PREVIEW_STORAGE_PREFIX = "calcSwitchPreview:";
@@ -611,7 +612,8 @@ function getBlankDevResolvedTitle(fallback = BLANK_DEV_TITLE) {
 }
 
 function getDynamicCalcTitle(data) {
-    const fallbackTitle = data && data.title ? data.title : (SOURCES[params.get("data")] || "Untitled");
+    const sourceId = params.get("data");
+    const fallbackTitle = data?.title || (sourceId && SOURCES[sourceId]) || "Untitled";
     return isBlankDevMode ? getBlankDevResolvedTitle(fallbackTitle) : fallbackTitle;
 }
 
@@ -1221,7 +1223,7 @@ async function tryLoadStoredDevOverride() {
     }
 
     try {
-        const overrideData = window.devDataOverrides.parseBackupDataScript(overrideRecord.text)
+        const overrideData = window.devDataOverrides.parseOverrideRecord(overrideRecord)
         const bridgeSnapshot = overrideRecord.bridged && isBlankDevMode ? structuredClone(overrideData) : null
         if (!backupFiles[TITLE]) {
             prepareDynamicCalcData(overrideData, { skipGameSettings: isBlankDevMode })
@@ -1255,6 +1257,7 @@ $(document).ready(async function() {
   console.log(TITLE)
   if (isSharedCalc) {
     try {
+      if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
       const { loadSharedCalc } = await import("./calc_ui/shared_calc.mjs");
       const data = await loadSharedCalc(params.get("share"));
       prepareDynamicCalcData(data);
