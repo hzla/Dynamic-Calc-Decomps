@@ -57,7 +57,8 @@ describe('Published calcs', () => {
   }
 
   it('publishes bridged data from the dev calc and reopens it with Pokeweb rules', () => {
-    mockSharing(data)
+    const published = { ...data, title: 'Renamed Pokeweb Calc' }
+    mockSharing(published)
     cy.visit('/?data=null125&view=calculator')
     cy.get('#open-publish-calc').should('not.be.visible')
     cy.visit(`/?dev=1&view=calculator&ddexBridgeOrigin=${encodeURIComponent(bridgeOrigin)}`, {
@@ -86,6 +87,8 @@ describe('Published calcs', () => {
     cy.get('#publish-calc-submit').should('be.disabled')
     cy.get('#clear-publish-calc-file').click()
     cy.get('#publish-calc-name').should('have.text', 'Community Calc')
+    cy.get('#publish-calc-title-input').type(published.title)
+    cy.get('#rom-title').should('have.text', 'Community Calc')
     cy.get('#publish-calc-submit').click()
     cy.wait('@publish')
     cy.get('#published-calc-link').invoke('val').then(href => {
@@ -97,7 +100,7 @@ describe('Published calcs', () => {
       expect(url.searchParams.has('ddexBridgeOrigin')).to.eq(false)
       cy.visit(href)
     })
-    cy.get('#rom-title').should('have.text', 'Community Calc')
+    cy.get('#rom-title').should('have.text', published.title)
     expectCommunityTrainer()
     cy.window().should(win => {
       expect(win.eval('settings.damageGen')).to.eq(5)
@@ -136,6 +139,28 @@ describe('Published calcs', () => {
     cy.get('#rom-title').should('have.text', 'Standalone Calc')
     expectCommunityTrainer()
     cy.get('#open-publish-calc').should('not.be.visible')
+  })
+
+  it('requires a title for a titleless JSON file and adds it to the published data', () => {
+    const titleless = { formatted_sets: sets, poks: {}, moves: {} }
+    mockSharing({ ...titleless, title: 'Nora' })
+    cy.visit('/index.html?dev=1&view=calculator&forceBlankConfig=1')
+    cy.get('#open-publish-calc').click()
+    selectCalcFile(JSON.stringify(titleless))
+    cy.get('#publish-calc-title-error').should('contain.text', 'Enter a title')
+    cy.get('#publish-calc-submit').should('be.disabled')
+
+    cy.get('#publish-calc-title-input').type('<b>Nora</b>', { parseSpecialCharSequences: false })
+    cy.get('#publish-calc-title-error').should('contain.text', 'plain text')
+    cy.get('#publish-calc-submit').should('be.disabled')
+
+    cy.get('#publish-calc-title-input').clear().type('  Nora  ')
+    cy.get('#publish-calc-title-error').should('not.be.visible')
+    cy.get('#publish-calc-submit').click()
+    cy.wait('@publish')
+    cy.get('#published-calc-link').invoke('val').then(href => cy.visit(href))
+    cy.get('#rom-title').should('have.text', 'Nora')
+    expectCommunityTrainer()
   })
 
   it('rejects oversized and unsupported JSON files before uploading', () => {

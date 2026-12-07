@@ -3,6 +3,8 @@
 Open **Publish Calc** in the blank Dev Calc (`?dev=1`). Choose a public calc
 JSON file or, after syncing a dataset from Pokeweb, leave the file picker empty
 to publish the synced data. Clear the selected file to switch back to Pokeweb.
+Enter a **Title** to add or replace the published title, or leave it blank to
+keep the source title.
 Complete verification and select **Publish** to get a `?share=<id>` URL.
 The button is not shown for bundled calcs or existing share links.
 
@@ -38,7 +40,7 @@ URL. Uploaders do not need an account.
   `title`, `formatted_sets`, `poks`, and `moves`. Trainer order, name
   replacement maps, and expanded Pokeweb battle rules are retained when
   provided. Pokeweb exports exclude private box data and current battle state;
-  a selected file is published as supplied.
+  a selected file is published as supplied unless a new title is entered.
 - The maximum is 5,000,000 bytes. Public uploads cannot include arbitrary
   extension fields, HTML, or HTML attribute syntax. Bundled and npoint
   datasets are not subject to this new upload schema.

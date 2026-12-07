@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import worker from "./worker.mjs";
-import { MAX_CALC_BYTES, parseSharedCalc, serializeBridgedCalc } from "../../js/shared_calc_payload.mjs";
+import { MAX_CALC_BYTES, parseSharedCalc, parseSharedCalcDraft, serializeBridgedCalc } from "../../js/shared_calc_payload.mjs";
 import { MAX_DAILY_BYTES, MAX_STORED_BYTES, PublishQuotaLedger } from "./publish-quota.mjs";
 
 const origin = "https://hzla.github.io";
@@ -80,6 +80,16 @@ test("validates plain calc JSON without accepting markup or reserved object keys
     assert.throws(() => parseSharedCalc(text.replace('"poks":{}', '"poks":{"__proto__":{}}')), /reserved key/);
     assert.throws(() => parseSharedCalc(text.replace('"poks":{}', '"poks":{},"pokewebBattleRules":{}')), /expanded Pokeweb/);
     assert.throws(() => parseSharedCalc(text.replace('["Thunder Shock"]', '[21]')), /moves list/);
+});
+
+test("validates a titleless draft locally while requiring a valid title for publishing", () => {
+    const { title, ...data } = JSON.parse(text);
+    const draft = JSON.stringify(data);
+    assert.deepEqual(parseSharedCalcDraft(draft), data);
+    assert.throws(() => parseSharedCalc(draft), /enter a title/i);
+    assert.throws(() => parseSharedCalc(JSON.stringify({ ...data, title: "a".repeat(121) })), /120/);
+    assert.throws(() => parseSharedCalcDraft(draft.replace('"poks":{}', '"poks":{"Oops":"<b>"}')), /plain text/);
+    assert.equal(parseSharedCalc(JSON.stringify({ ...data, title })).title, title);
 });
 
 test("serializes the bridge export without raw ROM metadata and preserves expanded Pokeweb rules", () => {

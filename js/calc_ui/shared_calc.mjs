@@ -1,5 +1,7 @@
 import { CALC_SHARE_ORIGIN } from "../shared_calc_config.mjs";
-import { MAX_CALC_BYTES, SHARE_ID, parseSharedCalc, serializeBridgedCalc } from "../shared_calc_payload.mjs";
+import {
+    MAX_CALC_BYTES, SHARE_ID, parseSharedCalc, parseSharedCalcDraft, serializeBridgedCalc, validateSharedCalcTitle
+} from "../shared_calc_payload.mjs?publish-title1";
 
 async function api(path, options) {
     if (!CALC_SHARE_ORIGIN) throw new Error("Shared calc hosting is not configured.");
@@ -53,6 +55,8 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
     const dialog = document.getElementById("publish-calc-dialog");
     const form = document.getElementById("publish-calc-form");
     const calcName = document.getElementById("publish-calc-name");
+    const titleInput = document.getElementById("publish-calc-title-input");
+    const titleError = document.getElementById("publish-calc-title-error");
     const fileInput = document.getElementById("publish-calc-file");
     const clearFile = document.getElementById("clear-publish-calc-file");
     const fileError = document.getElementById("publish-calc-file-error");
@@ -72,15 +76,36 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
         return window.devDataOverrides.getActiveBridgeData();
     }
 
+    function getTitle(source) {
+        return titleInput.value.trim() || source?.data.title;
+    }
+
     function syncControls() {
         const source = getSource();
-        const title = source?.title || source?.data?.title || "";
-        calcName.textContent = title;
-        calcName.hidden = !title;
+        const title = getTitle(source);
+        let titleMessage = "";
+        if (source) {
+            try {
+                validateSharedCalcTitle(title);
+            } catch (error) {
+                titleMessage = error.message;
+            }
+        }
+        calcName.textContent = source && !titleMessage ? title : "";
+        calcName.hidden = !calcName.textContent;
+        titleError.textContent = titleMessage;
+        titleError.hidden = !titleMessage;
+        titleInput.setAttribute("aria-invalid", Boolean(titleMessage));
+        titleInput.disabled = busy;
         fileInput.disabled = busy;
         clearFile.hidden = !fileInput.files.length;
         clearFile.disabled = busy;
-        submit.disabled = busy || !token || !source;
+        submit.disabled = busy || !token || !source || Boolean(titleMessage);
+    }
+
+    function clearResult() {
+        if (!result.hidden) status.textContent = "";
+        result.hidden = true;
     }
 
     async function readSelectedFile() {
@@ -88,8 +113,7 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
         fileSource = null;
         fileError.hidden = true;
         fileError.textContent = "";
-        if (!result.hidden) status.textContent = "";
-        result.hidden = true;
+        clearResult();
         syncControls();
         if (!file) return;
         try {
@@ -97,7 +121,7 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
             const bytes = await file.arrayBuffer();
             if (fileInput.files[0] !== file) return;
             const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-            fileSource = { file, title: parseSharedCalc(text).title };
+            fileSource = { file, data: parseSharedCalcDraft(text) };
         } catch (error) {
             if (fileInput.files[0] !== file) return;
             fileError.textContent = error instanceof TypeError ? "Use a UTF-8 JSON file." : error.message;
@@ -108,6 +132,10 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
 
     open.hidden = false;
     window.addEventListener("calc:bridge-data-ready", syncControls);
+    titleInput.addEventListener("input", () => {
+        clearResult();
+        syncControls();
+    });
     fileInput.addEventListener("change", readSelectedFile);
     clearFile.addEventListener("click", () => {
         fileInput.value = "";
@@ -151,13 +179,24 @@ if (open && CALC_SHARE_ORIGIN && window.devDataOverrides?.isBlankDevMode() &&
     form.addEventListener("submit", async event => {
         event.preventDefault();
         const source = getSource();
-        if (!token || busy || !source) return;
+        if (!source || submit.disabled) return;
+        const title = getTitle(source);
         result.hidden = true;
         busy = true;
         syncControls();
         status.textContent = "Publishing...";
         try {
-            const payload = source.file || serializeBridgedCalc(source.data);
+            validateSharedCalcTitle(title);
+            const data = title === source.data.title ? source.data : { ...source.data, title };
+            let payload = source.file;
+            if (!payload) {
+                payload = serializeBridgedCalc(data);
+            } else if (data !== source.data) {
+                payload = JSON.stringify(data);
+                if (new TextEncoder().encode(payload).byteLength > MAX_CALC_BYTES) {
+                    throw new Error("The published calc exceeds 5 MB.");
+                }
+            }
             const mechanics = source.file ? window.getSharedCalcMechanics() : source.mechanics;
             const response = await api("/calcs", {
                 method: "POST",

@@ -719,6 +719,7 @@ input[type="file"] {
 #publish-calc-result,
 #publish-calc-file-row,
 #publish-calc-file,
+#publish-calc-title-input,
 #published-calc-link {
     width: 100%;
     min-width: 0;
@@ -745,7 +746,8 @@ input[type="file"] {
 }
 
 #publish-calc-status,
-#publish-calc-file-error {
+#publish-calc-file-error,
+#publish-calc-title-error {
     margin: 0;
 }
 

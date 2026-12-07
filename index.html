@@ -22,7 +22,7 @@
     </script>
     <title>Dynamic Calc</title>
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css?01" />
-    <link type="text/css" rel="stylesheet" href="./css/main.css?json-publish1" />
+    <link type="text/css" rel="stylesheet" href="./css/main.css?publish-title1" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/styles/ag-theme-alpine-dark.css">
     <link type="text/css" rel="stylesheet" href="./css/frags.css?splitcolors1" />
     <link type="text/css" rel="stylesheet" href="./css/encounters.css?2b1e290b" />
@@ -535,6 +535,9 @@
                 <button type="button" id="clear-publish-calc-file" title="Clear selected file" aria-label="Clear selected file" hidden>&times;</button>
             </div>
             <p role="status" id="publish-calc-file-error" hidden></p>
+            <label for="publish-calc-title-input">Title</label>
+            <input type="text" id="publish-calc-title-input" maxlength="120" placeholder="Use existing title" aria-describedby="publish-calc-title-error">
+            <p role="status" id="publish-calc-title-error" hidden></p>
             <div id="publish-calc-verification"></div>
             <button type="submit" class="btn" id="publish-calc-submit" disabled>Publish</button>
             <p role="status" id="publish-calc-status"></p>
@@ -2722,7 +2725,7 @@
     <script type="text/javascript" src="./js/calc_ui/dex.js?hardlove"></script>
     <script type="text/javascript" src="./js/unbound_adapter.js?20260501a"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/hge_includes.js?72ac966b"></script>
-    <script type="module" src="./js/calc_ui/shared_calc.mjs?json-publish1"></script>
+    <script type="module" src="./js/calc_ui/shared_calc.mjs?publish-title1"></script>
     <script type="text/javascript" src="./js/initialize.js?json-publish1"></script>
     <script type="text/javascript" src="./js/calc_ui/player_box.js?box-stat-search1"></script>
     <script type="text/javascript" src="./js/calc_ui/box_filter_colors.js"></script>

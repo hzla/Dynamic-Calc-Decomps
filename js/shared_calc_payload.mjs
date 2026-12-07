@@ -22,17 +22,29 @@ export function serializeBridgedCalc(data) {
     return text;
 }
 
+export function validateSharedCalcTitle(title) {
+    if (typeof title !== "string" || !title.trim()) throw new Error("Enter a title to publish.");
+    if (title.length > 120) throw new Error("The title must be 120 characters or fewer.");
+    checkPlainData(title, 1);
+}
+
 export function parseSharedCalc(text) {
+    const data = parseSharedCalcDraft(text);
+    validateSharedCalcTitle(data.title);
+    return data;
+}
+
+// The publish form can supply its own title. Readers and the Worker use parseSharedCalc.
+export function parseSharedCalcDraft(text) {
     let data;
     try {
         data = JSON.parse(text);
     } catch {
         throw new Error("Choose a valid JSON file, not a backup_data JavaScript file.");
     }
-    if (!record(data) || typeof data.title !== "string" || !data.title.trim() || data.title.length > 120 ||
-        !record(data.formatted_sets) || !Object.keys(data.formatted_sets).length ||
+    if (!record(data) || !record(data.formatted_sets) || !Object.keys(data.formatted_sets).length ||
         !record(data.poks) || !record(data.moves)) {
-        throw new Error("Expected a title and formatted_sets, poks, and moves objects.");
+        throw new Error("Expected formatted_sets, poks, and moves objects.");
     }
     if (Object.keys(data).some(key => !sections.has(key))) {
         throw new Error("The file contains unsupported calc data sections.");
@@ -59,27 +71,29 @@ export function parseSharedCalc(text) {
             }
         }
     }
-    // Some legacy calc views still insert dataset text into HTML templates.
-    function check(value, depth) {
-        if (depth > 24) throw new Error("The calc data is nested too deeply.");
-        if (typeof value === "string" && unsafeKeys.has(value)) {
-            throw new Error("The calc data contains a reserved name.");
-        }
-        if (typeof value === "string" && (unsafeText.test(value) || /(?:^|[^\p{L}])'|'(?:$|[^\p{L}])/u.test(value))) {
-            throw new Error("Calc data must use plain text without markup or attribute syntax.");
-        }
-        if (Array.isArray(value)) {
-            for (const item of value) check(item, depth + 1);
-        } else if (record(value)) {
-            for (const key in value) {
-                if (unsafeKeys.has(key)) throw new Error("The calc data contains a reserved key.");
-                check(key, depth + 1);
-                check(value[key], depth + 1);
-            }
-        } else if (typeof value === "number" && !Number.isFinite(value)) {
-            throw new Error("Calc data contains a non-finite number.");
-        }
-    }
-    check(data, 0);
+    const { title, ...body } = data;
+    checkPlainData(body, 0);
     return data;
+}
+
+// Some legacy calc views still insert dataset text into HTML templates.
+function checkPlainData(value, depth) {
+    if (depth > 24) throw new Error("The calc data is nested too deeply.");
+    if (typeof value === "string" && unsafeKeys.has(value)) {
+        throw new Error("The calc data contains a reserved name.");
+    }
+    if (typeof value === "string" && (unsafeText.test(value) || /(?:^|[^\p{L}])'|'(?:$|[^\p{L}])/u.test(value))) {
+        throw new Error("Calc data must use plain text without markup or attribute syntax.");
+    }
+    if (Array.isArray(value)) {
+        for (const item of value) checkPlainData(item, depth + 1);
+    } else if (record(value)) {
+        for (const key in value) {
+            if (unsafeKeys.has(key)) throw new Error("The calc data contains a reserved key.");
+            checkPlainData(key, depth + 1);
+            checkPlainData(value[key], depth + 1);
+        }
+    } else if (typeof value === "number" && !Number.isFinite(value)) {
+        throw new Error("The calc data contains a non-finite number.");
+    }
 }
