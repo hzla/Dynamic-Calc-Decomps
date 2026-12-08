@@ -311,24 +311,29 @@ function checkTeraformZero(pokemon, field) {
 }
 exports.checkTeraformZero = checkTeraformZero;
 function checkForecast(pokemon, weather) {
-    if (pokemon.hasAbility('Forecast') && pokemon.named('Castform')) {
-        switch (weather) {
-            case 'Sun':
-            case 'Harsh Sunshine':
-                pokemon.types = TITLE.includes("Cascade") ? ["Flying", "Fire"] : ["Fire"]   
-                break;
-            case 'Rain':
-            case 'Heavy Rain':
-                pokemon.types = TITLE.includes("Cascade") ? ["Flying", "Water"] : ["Water"]   
-                break;
-            case 'Hail':
-            case 'Snow':
-                pokemon.types = TITLE.includes("Cascade") ? ["Flying", "Ice"] : ["Ice"]   
-                break;
-            default:
-                pokemon.types = TITLE.includes("Cascade") ? ["Flying"] : ["Normal"]    
-        }
+    if (!pokemon.hasAbility('Forecast') || !pokemon.named('Castform')) return;
+    var forme, defaultType;
+    switch (weather) {
+        case 'Sun':
+        case 'Harsh Sunshine':
+            forme = 'castformsunny';
+            defaultType = 'Fire';
+            break;
+        case 'Rain':
+        case 'Heavy Rain':
+            forme = 'castformrainy';
+            defaultType = 'Water';
+            break;
+        case 'Hail':
+        case 'Snow':
+            forme = 'castformsnowy';
+            defaultType = 'Ice';
+            break;
+        default:
+            return;
     }
+    var formeTypes = pokemon.gen.species.get(forme)?.types;
+    pokemon.types = formeTypes?.length ? formeTypes.slice() : [defaultType];
 }
 exports.checkForecast = checkForecast;
 function checkItem(pokemon, magicRoomActive) {
