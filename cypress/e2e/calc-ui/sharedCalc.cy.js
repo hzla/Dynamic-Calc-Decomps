@@ -176,10 +176,42 @@ describe('Published calcs', () => {
     cy.get('@publish.all').should('have.length', 0)
   })
 
-  it('continues to load unbundled npoint IDs', () => {
+  it('continues to load trainer-only npoint IDs with the original defaults', () => {
     cy.intercept('GET', 'https://api.npoint.io/community-test-id', { headers: cors, body: sets })
     cy.visit('/?data=community-test-id&view=calculator')
     expectCommunityTrainer()
+    cy.window().should(win => {
+      expect(win.eval('settings.sourceType')).to.eq('onlyTrainers')
+      expect(win.gameGen).to.eq(8)
+    })
+  })
+
+  it('loads a full titleless npoint calc with its custom data and Gen 3 URL mechanics', () => {
+    const legacy = {
+      formatted_sets: sets,
+      poks: {
+        Pikachu: { types: ['Electric'], bs: { hp: 35, at: 55, df: 40, sa: 79, sd: 50, sp: 90 } },
+      },
+      moves: { 'Thunder Shock': { basePower: 65, type: 'Electric', category: 'Physical' } },
+    }
+    cy.intercept('GET', 'https://api.npoint.io/legacy-full-fixture', { headers: cors, body: legacy })
+    cy.visit('/?data=legacy-full-fixture&dmgGen=3&gen=3&noSwitch=1&types=3')
+    expectCommunityTrainer()
+    cy.window().should(win => {
+      expect(win.eval('settings')).to.include({
+        sourceType: 'full', gen: 3, damageGen: 3, typeChart: 3, critGen: 3, noSwitch: true, physSpecSplit: false,
+      })
+      expect(win.gameGen).to.eq(3)
+      const { calc } = win
+      const attacker = new calc.Pokemon(3, 'Pikachu')
+      const defender = new calc.Pokemon(3, 'Muk')
+      const move = new calc.Move(3, 'Thunder Shock')
+      expect(attacker.species.baseStats.spa).to.eq(79)
+      expect(move.bp).to.eq(65)
+      const result = calc.calculate(3, attacker, defender, move)
+      expect(result.move.category).to.eq('Special')
+      expect(result.range()[0]).to.be.greaterThan(0)
+    })
   })
 
   it('loads Gen 9 shared data with Gen 4 damage mechanics outside dev mode', () => {

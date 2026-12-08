@@ -46,6 +46,9 @@ URL. Uploaders do not need an account.
 - The maximum is 5,000,000 bytes. Public uploads cannot include arbitrary
   extension fields, HTML, or HTML attribute syntax. Bundled and npoint
   datasets are not subject to this new upload schema.
+- Direct npoint links still accept trainer-only maps. When a link returns
+  `formatted_sets`, `poks`, and `moves` objects, the calc loads all three and
+  uses the link's generation and mechanics parameters.
 - The generated link carries the Dev Calc's current shareable mechanics settings
   (or the synced settings for Pokeweb) and does not need dev mode. Bundled game
   profiles do not apply to published datasets.

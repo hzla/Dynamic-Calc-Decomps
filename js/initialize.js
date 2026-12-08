@@ -51,9 +51,11 @@ const settings = {
 
 const BLANK_DEV_TITLE = "Blank Slate Dev Calc";
 const isSharedCalc = params.has("share");
-const isBlankDevMode = settings.devMode && !params.get('data') && !isSharedCalc;
+const requestedDataSourceId = params.get("data");
+const isBlankDevMode = settings.devMode && !requestedDataSourceId && !isSharedCalc;
+const isNpointSource = !!requestedDataSourceId && !Object.hasOwn(window.romhackSourceTitles || {}, requestedDataSourceId);
 settings.blankDevMode = isBlankDevMode;
-settings.useVanillaDataTables = isBlankDevMode || (isSharedCalc && settings.gen === 9);
+settings.useVanillaDataTables = isBlankDevMode || (settings.gen === 9 && (isSharedCalc || isNpointSource));
 const forceBlankConfig = getBool('forceBlankConfig');
 const DEFAULT_MASTERSHEET_SOURCE = "cascadewhite";
 const SWITCH_PREVIEW_STORAGE_PREFIX = "calcSwitchPreview:";
@@ -1076,6 +1078,12 @@ const genInfo = {
 
 SOURCES = window.romhackSourceTitles || {}
 
+function isFullCalcData(data) {
+    return ["formatted_sets", "poks", "moves"].every(key =>
+        data?.[key] && typeof data[key] === "object" && !Array.isArray(data[key])
+    );
+}
+
 function prepareDynamicCalcData(data, options = {}) {
     const skipGameSettings = options.skipGameSettings === true
     npoint_data = data
@@ -1087,7 +1095,7 @@ function prepareDynamicCalcData(data, options = {}) {
         gameGen = settings.damageGen
         settings.gameSwitchIn = gameGen
         toggleGen3SwitchGuide();
-        setGameSettings(TITLE)
+        setGameSettings(TITLE, options)
         if (typeof applyAutoImportMegasVisibility === "function") {
             applyAutoImportMegasVisibility()
         }
@@ -1268,7 +1276,7 @@ $(document).ready(async function() {
     }
     return;
   }
-  if (isBlankDevMode) {
+  if (settings.useVanillaDataTables) {
     await window.blankDevDefaults.load()
   }
   if (await tryLoadStoredDevOverride()) {
@@ -1294,7 +1302,7 @@ $(document).ready(async function() {
     });    
   } else {
 	    $.get(npoint, function(data){
-	        prepareDynamicCalcData(data)
+		prepareDynamicCalcData(data, { fullNpoint: isFullCalcData(data) })
         loadDataSource(data)
 
         if (gameGen < 8) {
@@ -1325,7 +1333,7 @@ $(document).ready(async function() {
 
 
 // Game specific configs and modifications
-function setGameSettings(title) {
+function setGameSettings(title, { fullNpoint = false } = {}) {
   clearBackupDataTypeChartOverride(true);
   $('label[for="fog"]').hide()
   settings.readIncludes = false
@@ -1341,7 +1349,7 @@ function setGameSettings(title) {
   $('#terrain-bar').toggleClass('hide', title === EMERALD_BLITZ_TITLE)
   $('#maxL').next().remove()
   $('#maxR').next().remove() 
-  if (isSharedCalc) {
+  if (isSharedCalc || fullNpoint) {
     gameGen = settings.damageGen;
     settings.gameSwitchIn = getNum("switchIn", gameGen);
     settings.sourceType = "full";
@@ -1671,7 +1679,6 @@ function toggleGen3SwitchGuide() {
 }
 
 INC_EM = false
-const requestedDataSourceId = params.get('data')
 if (!isBlankDevMode && !isSharedCalc && requestedDataSourceId && SOURCES[requestedDataSourceId]) {
     TITLE = SOURCES[requestedDataSourceId] || "NONE"
     INC_EM = TITLE.includes("Inclement Emerald")
