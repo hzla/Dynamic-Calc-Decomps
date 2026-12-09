@@ -3125,7 +3125,8 @@ backup_data = {
                 "1": "Water Veil",
                 "H": "Lightning Rod"
             },
-            "weightkg": 15
+            "weightkg": 15,
+            "eal": 10
         },
         "seaking": {
             "name": "Seaking",
@@ -29114,12 +29115,13 @@ backup_data = {
             ],
             "gend": 127,
             "abs": [
+                "Quick Feet",
                 "Gluttony",
-                "None",
                 "Quick Feet"
             ],
             "abilities": {
-                "0": "Gluttony",
+                "0": "Quick Feet",
+                "1": "Gluttony",
                 "H": "Quick Feet"
             },
             "weightkg": 17.5,
@@ -29142,12 +29144,13 @@ backup_data = {
             ],
             "gend": 127,
             "abs": [
+                "Quick Feet",
                 "Gluttony",
-                "None",
                 "Quick Feet"
             ],
             "abilities": {
-                "0": "Gluttony",
+                "0": "Quick Feet",
+                "1": "Gluttony",
                 "H": "Quick Feet"
             },
             "weightkg": 32.5,
@@ -39380,7 +39383,7 @@ backup_data = {
             "category": "Status",
             "basePower": 0,
             "type": "Grass",
-            "pp": 15,
+            "pp": 10,
             "acc": 80,
             "priority": 0,
             "makesContact": false,
@@ -44682,7 +44685,7 @@ backup_data = {
             "basePower": 0,
             "type": "Water",
             "pp": 20,
-            "acc": 100,
+            "acc": 0,
             "priority": 0,
             "makesContact": false,
             "flags": {
@@ -51179,7 +51182,7 @@ backup_data = {
                 "battle_type": "Doubles"
             }
         },
-        "Mr. Rime": {
+        "Mr. Mime": {
             "Lvl 31 Beauty Victoria": {
                 "ivs": {
                     "hp": 31,
@@ -51211,7 +51214,38 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 42 Swimmer F Kara": {
+            "Lvl 53 Leader Sabrina": {
+                "ivs": {
+                    "hp": 24,
+                    "at": 24,
+                    "df": 24,
+                    "sp": 24,
+                    "sa": 24,
+                    "sd": 24
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "",
+                "level": 53,
+                "moves": [
+                    "Mimic",
+                    "Light Screen",
+                    "Skill Swap",
+                    "Psychic"
+                ],
+                "tr_id": 258,
+                "nature": "",
+                "ability": "Filter",
+                "sub_index": 1,
+                "battle_type": "Singles"
+            },
+            "Lvl 64 Team Rocket Grunt 29": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51228,83 +51262,21 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Focus Sash",
-                "level": 42,
+                "item": "Bright Powder",
+                "level": 64,
                 "moves": [
                     "Psychic",
-                    "Ice Beam",
-                    "Trick Room",
+                    "Moonblast",
+                    "Mystical Fire",
                     "Reflect"
                 ],
-                "tr_id": 93,
-                "nature": "Bold",
-                "ability": "Tangled Feet",
-                "sub_index": 0,
-                "battle_type": "Singles"
-            },
-            "Lvl 70 Ace Trainer M Allen": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Zoom Lens",
-                "level": 70,
-                "moves": [
-                    "Blizzard",
-                    "Psychic",
-                    "Slack Off",
-                    "Protect"
-                ],
-                "tr_id": 407,
-                "nature": "Modest",
-                "ability": "Tangled Feet",
-                "sub_index": 1,
-                "battle_type": "Singles"
-            },
-            "Lvl 61 Boarder Gerardo": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Sitrus Berry",
-                "level": 61,
-                "moves": [
-                    "Future Sight",
-                    "Freeze-Dry",
-                    "Energy Ball",
-                    "Aurora Veil"
-                ],
-                "tr_id": 484,
+                "tr_id": 576,
                 "nature": "Timid",
-                "ability": "Ice Body",
-                "sub_index": 1,
+                "ability": "Soundproof",
+                "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Ace Trainer M Kobe": {
+            "Lvl 81 Elite Four Will Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51321,19 +51293,19 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Lum Berry",
-                "level": 77,
+                "item": "Rocky Helmet",
+                "level": 81,
                 "moves": [
-                    "Future Sight",
-                    "Ice Beam",
-                    "Freeze-Dry",
-                    "Trick Room"
+                    "Psychic",
+                    "Dazzling Gleam",
+                    "Torment",
+                    "Follow Me"
                 ],
-                "tr_id": 500,
+                "tr_id": 702,
                 "nature": "Bold",
-                "ability": "Screen Cleaner",
-                "sub_index": 0,
-                "battle_type": "Singles"
+                "ability": "Filter",
+                "sub_index": 2,
+                "battle_type": "Doubles"
             }
         },
         "Arcanine": {
@@ -77437,7 +77409,7 @@ backup_data = {
                     "Psybeam",
                     "Shock Wave",
                     "Hidden Power",
-                    "Conversion"
+                    "Conversion 2"
                 ],
                 "tr_id": 371,
                 "nature": "Timid",
@@ -83440,6 +83412,132 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "Battle Armor",
                 "sub_index": 4,
+                "battle_type": "Singles"
+            }
+        },
+        "Mr. Rime": {
+            "Lvl 42 Swimmer F Kara": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Focus Sash",
+                "level": 42,
+                "moves": [
+                    "Psychic",
+                    "Ice Beam",
+                    "Trick Room",
+                    "Reflect"
+                ],
+                "tr_id": 93,
+                "nature": "Bold",
+                "ability": "Tangled Feet",
+                "sub_index": 0,
+                "battle_type": "Singles"
+            },
+            "Lvl 70 Ace Trainer M Allen": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Zoom Lens",
+                "level": 70,
+                "moves": [
+                    "Blizzard",
+                    "Psychic",
+                    "Slack Off",
+                    "Protect"
+                ],
+                "tr_id": 407,
+                "nature": "Modest",
+                "ability": "Tangled Feet",
+                "sub_index": 1,
+                "battle_type": "Singles"
+            },
+            "Lvl 61 Boarder Gerardo": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Sitrus Berry",
+                "level": 61,
+                "moves": [
+                    "Future Sight",
+                    "Freeze-Dry",
+                    "Energy Ball",
+                    "Aurora Veil"
+                ],
+                "tr_id": 484,
+                "nature": "Timid",
+                "ability": "Ice Body",
+                "sub_index": 1,
+                "battle_type": "Singles"
+            },
+            "Lvl 77 Ace Trainer M Kobe": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Lum Berry",
+                "level": 77,
+                "moves": [
+                    "Future Sight",
+                    "Ice Beam",
+                    "Freeze-Dry",
+                    "Trick Room"
+                ],
+                "tr_id": 500,
+                "nature": "Bold",
+                "ability": "Screen Cleaner",
+                "sub_index": 0,
                 "battle_type": "Singles"
             }
         },
@@ -104792,101 +104890,6 @@ backup_data = {
                 "ability": "Gluttony",
                 "sub_index": 1,
                 "battle_type": "Singles"
-            }
-        },
-        "Mr. Mime": {
-            "Lvl 53 Leader Sabrina": {
-                "ivs": {
-                    "hp": 24,
-                    "at": 24,
-                    "df": 24,
-                    "sp": 24,
-                    "sa": 24,
-                    "sd": 24
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "",
-                "level": 53,
-                "moves": [
-                    "Mimic",
-                    "Light Screen",
-                    "Skill Swap",
-                    "Psychic"
-                ],
-                "tr_id": 258,
-                "nature": "",
-                "ability": "Filter",
-                "sub_index": 1,
-                "battle_type": "Singles"
-            },
-            "Lvl 64 Team Rocket Grunt 29": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Bright Powder",
-                "level": 64,
-                "moves": [
-                    "Psychic",
-                    "Moonblast",
-                    "Mystical Fire",
-                    "Reflect"
-                ],
-                "tr_id": 576,
-                "nature": "Timid",
-                "ability": "Soundproof",
-                "sub_index": 3,
-                "battle_type": "Singles"
-            },
-            "Lvl 81 Elite Four Will Will2": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Rocky Helmet",
-                "level": 81,
-                "moves": [
-                    "Psychic",
-                    "Dazzling Gleam",
-                    "Torment",
-                    "Follow Me"
-                ],
-                "tr_id": 702,
-                "nature": "Bold",
-                "ability": "Filter",
-                "sub_index": 2,
-                "battle_type": "Doubles"
             }
         },
         "Rapidash": {
@@ -126246,8 +126249,20 @@ backup_data = {
         },
         "Safari Zone Placeholder Unused": {
             "grass": [],
-            "surf": [],
-            "rod": []
+            "surf": [
+                {
+                    "s": "goldeen",
+                    "rate": 100
+                }
+            ],
+            "rod": [
+                {
+                    "s": "goldeen",
+                    "rate": 100
+                }
+            ],
+            "surf_lvl": 10,
+            "rod_lvl": 10
         },
         "Route 12": {
             "grass": [],
@@ -160866,15 +160881,19 @@ backup_data = {
                     "Reversal"
                 ],
                 [
-                    1,
+                    2,
                     "Bubble"
                 ],
                 [
-                    1,
+                    2,
                     "Poison Sting"
                 ],
                 [
-                    5,
+                    2,
+                    "Leer"
+                ],
+                [
+                    3,
                     "Pin Missile"
                 ],
                 [
@@ -193786,7 +193805,7 @@ backup_data = {
                     "Jump Kick"
                 ],
                 [
-                    30,
+                    31,
                     "Return"
                 ],
                 [
@@ -284416,7 +284435,7 @@ backup_data = {
             "egg": []
         }
     },
-    "sourceRevision": "4b577985ab075d816f2809e2424742162a20f5a7",
+    "sourceRevision": "dfccd29cee84d4c78e0a7abad4e1f3ab03fda021",
     "hardloveOpenings": {
         "9": {
             "weather": "rain"

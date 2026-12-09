@@ -70,6 +70,11 @@ Use pokeweb `prod-g4` branch for gen 4. Replace all relevant text files in Pokew
 
 Use [this modified pkhex](https://github.com/hzla/pk3ds_for_dynamic_calc) to export a calc for gen 6/7.
 
+### Refresh Hardlove Gold
+
+See the [Hardlove Gold data refresh guide](scripts/hardlove-data-refresh.md) to
+regenerate the calculator and companion Dex from the same upstream revision.
+
 ## Mastersheet Mode
 
 Warning: Mastersheet mode uses about 500mb of ram and is not recommended for low end computers or mobile devices. 

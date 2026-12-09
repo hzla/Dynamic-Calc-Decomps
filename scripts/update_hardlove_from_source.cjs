@@ -7,9 +7,12 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const calc = require("../calc/index");
 
-const [source, trainerList, output = "backups/hardlove.js", orderOutput = "backups/trainer_orders/hardlove.js"] = process.argv.slice(2);
-assert(source && trainerList, "Usage: node scripts/update_hardlove_from_source.cjs <Hardlove checkout> <trainer ID list> [data output] [order output] or --ddex <JSON output>");
-assert(output !== "--ddex" || process.argv.length === 6, "--ddex requires a JSON output path");
+const [source, ...args] = process.argv.slice(2);
+assert(source, "Usage: node scripts/update_hardlove_from_source.cjs <Hardlove checkout> [trainer ID list] [[data output] [order output] | --ddex <JSON output>]");
+const trainerList = args.length && args[0] !== "--ddex" ? args.shift() : path.join(__dirname, "data/hardlove-trainer-order.txt");
+const [output = path.join(__dirname, "../backups/hardlove.js"),
+    orderOutput = path.join(__dirname, "../backups/trainer_orders/hardlove.js")] = args;
+assert(output !== "--ddex" || args.length === 2, "--ddex requires a JSON output path");
 const read = file => fs.readFileSync(path.join(source, file), "utf8");
 const revision = execFileSync("git", ["-C", source, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const id = value => String(value).normalize("NFKD").replace(/[^a-z0-9]/gi, "").toLowerCase();
