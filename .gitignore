@@ -5,6 +5,7 @@
 /cypress.config.*
 /cypress.env.json
 /.cypress/
+/docs/
 tools/*
 !tools/gen7/
 !tools/heartandsoul/
