@@ -1,7 +1,10 @@
 /node_modules
 .DS_Store
 *sheet_files/
-cypress/screenshots
+/cypress/
+/cypress.config.*
+/cypress.env.json
+/.cypress/
 tools/*
 !tools/gen7/
 !tools/heartandsoul/
