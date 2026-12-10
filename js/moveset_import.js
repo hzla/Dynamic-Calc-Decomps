@@ -645,8 +645,9 @@ function ExportPokemon(pokeInfo, exportOptions) {
 	var canonicalStatus = typeof normalizeStoredStatus === "function" ? normalizeStoredStatus(pokeInfo.find(".status").val()) : "Healthy";
 	var shouldIncludeStatus = exportOptions.includeStatus !== false;
 	var EV_counter = 0;
-	var finalText = "";
-	finalText = pokemon.name + (pokemon.item ? " @ " + pokemon.item : "") + "\n";
+	var nickname = getMyBoxNicknameFromSetId(pokeInfo.find("input.set-selector").val());
+	var header = nickname && nickname !== pokemon.name ? nickname + " (" + pokemon.name + ")" : pokemon.name;
+	var finalText = header + (pokemon.item ? " @ " + pokemon.item : "") + "\n";
 	finalText += "Level: " + pokemon.level + "\n";
 	finalText += pokemon.nature && gen > 2 ? pokemon.nature + " Nature" + "\n" : "";
 	finalText += pokemon.ability ? "Ability: " + pokemon.ability + "\n" : "";
@@ -717,7 +718,7 @@ function buildShowdownExportText(speciesName, setData) {
 	}
 
 	var canonicalStatus = typeof normalizeStoredStatus === "function" ? normalizeStoredStatus(setData.status) : "Healthy";
-	var nickname = String(setData.nn || "").trim();
+	var nickname = getBoxSetNickname(setData);
 	var gender = String(setData.gender || "").trim().toUpperCase();
 	var item = String(setData.item || "").trim();
 	var header = nickname && nickname !== speciesName ? nickname + " (" + speciesName + ")" : speciesName;
@@ -1795,6 +1796,7 @@ function updateDex(customsets) {
 		}
 	}
 	localStorage.customsets = JSON.stringify(customsets);
+	$("input.set-selector").each(function () { refreshMyBoxSelectorLabel(this); });
 }
 
 function isValidJSON(str) {
@@ -2605,6 +2607,7 @@ function addSets(pokes, name, importOptions) {
 		var headerInfo = speciesMatch.headerInfo;
 		var importedSpeciesName = speciesMatch.match ? speciesMatch.match.speciesName : null;
 		var importedSpeciesIndex = speciesMatch.match ? speciesMatch.match.index : -1;
+		var importedNickname = importedSpeciesIndex > 0 ? speciesMatch.parts[0].trim() : "";
 		var importedHeaderProcessed = false;
 		currentRow = speciesMatch.parts;
 		
@@ -2624,7 +2627,7 @@ function addSets(pokes, name, importOptions) {
 
 				var importSpecies = settings.blankDevMode ? pokedex : calc.SPECIES[8];
 				if (importSpecies[currentSpeciesCandidate] !== undefined) {
-					if (!importedSpeciesName || currentSpeciesCandidate !== importedSpeciesName || importedHeaderProcessed) {
+				if (j !== importedSpeciesIndex || currentSpeciesCandidate !== importedSpeciesName || importedHeaderProcessed) {
 						continue;
 					}
 					importedHeaderProcessed = true;
@@ -2634,9 +2637,9 @@ function addSets(pokes, name, importOptions) {
 					currentPoke.boxImportBatchId = importBatchId;
 					currentPoke.gender = headerInfo.gender;
 					currentPoke.item = getItem(currentRow, j + 1);
-				if (j === importedSpeciesIndex && j > 0 && currentRow[0].trim()) {
+				if (importedNickname) {
 					currentPoke.nameProp = "My Box";
-					currentPoke.nn = currentRow[0].trim()
+					currentPoke.nn = importedNickname;
 				} else {
 					currentPoke.nameProp = "My Box";
 					currentPoke.nn = undefined;

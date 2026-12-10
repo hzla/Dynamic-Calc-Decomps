@@ -228,7 +228,7 @@ $(document).ready(function() {
 
         $('.player').change()
         $('.set-selector').first().change()
-        $('.player .select2-chosen').text(set)
+        $('.player .select2-chosen').text(getSetSelectorLabel(set))
 
         get_box()
         refreshBoxDisplaySafely()
@@ -380,7 +380,7 @@ $(document).ready(function() {
         $('#settings-menu').toggle()
    })
 
-   $(document).on('keyup', '#search-box', filter_box)
+   $(document).on('input', '#search-box', filter_box)
 
    $(document).on('change', '#box-sort-select', function() {
         setBoxSortState($(this).val(), null)
@@ -424,6 +424,7 @@ $(document).ready(function() {
             }
             delete SETDEX_BW[species]['My Box']
             localStorage.customsets = JSON.stringify(sets)
+            $("input.set-selector").each(function () { refreshMyBoxSelectorLabel(this) })
             $(`[data-id='${$('.set-selector')[0].value}']`).closest('.box-sort-card').remove()
         }
    })

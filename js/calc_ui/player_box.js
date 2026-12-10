@@ -1746,7 +1746,7 @@ function applyHighlights() {
 }
 
 function filter_box() {
-    let search_string = $('#search-box').val().toLowerCase()
+    let search_string = $('#search-box').val().trim().toLowerCase()
     let containers = $('.trainer-pok-list.player-poks, .trainer-pok-list.player-megas')
 
     // Hide pre-evolutions when the preview suppression setting is enabled.
@@ -1788,6 +1788,7 @@ function filter_box() {
         }
         
         let setInfo = JSON.stringify(customSets[set]).toLowerCase()
+        let nickname = getBoxSetNickname(customSets[set]["My Box"]).toLowerCase()
         let pokedexInfo = JSON.stringify(pokedex[set]).toLowerCase()
             
         let backupDataInfo = ""
@@ -1811,7 +1812,7 @@ function filter_box() {
 
 
         const lowerCasePokName = set.toLowerCase()
-        if (setInfo.includes(search_string) || lowerCasePokName.includes(search_string) || pokedexInfo.includes(search_string) || backupDataInfo.includes(search_string)) {
+        if (nickname.includes(search_string) || setInfo.includes(search_string) || lowerCasePokName.includes(search_string) || pokedexInfo.includes(search_string) || backupDataInfo.includes(search_string)) {
             findBoxPokemonBySetId(containers, set_id).addClass('active')
         }
 
@@ -2005,6 +2006,7 @@ function mobileBoxShortcutCardMatchesSearch(card, searchString) {
     var chunks = [
         setId,
         speciesName,
+        getBoxSetNickname(customSets?.[speciesName]?.["My Box"]),
         customSets && customSets[speciesName] ? JSON.stringify(customSets[speciesName]) : "",
         pokedex && pokedex[speciesName] ? JSON.stringify(pokedex[speciesName]) : "",
         backup_data && backup_data.poks && backup_data.poks[speciesName] ? JSON.stringify(backup_data.poks[speciesName]) : ""

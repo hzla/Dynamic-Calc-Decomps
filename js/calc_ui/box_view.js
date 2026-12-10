@@ -296,7 +296,7 @@
         if (setData && setData.isEgg) {
             return `${speciesName} (Egg)`;
         }
-        const nickname = setData && setData.nn ? String(setData.nn).trim() : "";
+        const nickname = getBoxSetNickname(setData);
         if (nickname && nickname !== speciesName) {
             return nickname;
         }
@@ -593,6 +593,7 @@
 
         return [
             speciesName,
+            getBoxSetNickname(speciesSets?.["My Box"]),
             JSON.stringify(speciesSets || {}),
             JSON.stringify(pokedexInfo),
             JSON.stringify(encounterInfo),

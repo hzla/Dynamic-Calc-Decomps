@@ -1136,7 +1136,7 @@ const backupFileCacheKeys = {
     hardlove: "beta-dfccd29c",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
-    frd: "20261201",
+    frd: "hard-1.2.1",
     frdnormal: "20261028",
     null12: "forms-20261026",
     null125: "nulldex-20261201",
@@ -2689,31 +2689,40 @@ function loadDataSource(data) {
 
 // Initializes set selection list UI
 
+function formatSetSelectorResult(option, container, query, escapeMarkup) {
+  if ($("#randoms").prop("checked")) {
+    return escapeMarkup(option.pokemon);
+  }
+  var label = escapeMarkup(getSetSelectorLabel(option.id || option.text));
+  return option.set ? "&nbsp;&nbsp;&nbsp;" + label : "<b>" + label + "</b>";
+}
+
+function formatSetSelectorSelection(option, container, escapeMarkup) {
+  return option ? escapeMarkup(getSetSelectorLabel(option.id || option.text)) : "";
+}
+
+function matchesSetSelectorSearch(option, terms) {
+  var searchable = (option.text + " " + (option.nickname || "")).toUpperCase();
+  return terms.every(function (term) {
+    return searchable.indexOf(term) === 0 || searchable.indexOf("-" + term) >= 0 ||
+      searchable.indexOf(" " + term) >= 0 || searchable.indexOf("(" + term) >= 0;
+  });
+}
+
 function loadDefaultLists() {
   syncTrainerAiTagAvailability()
   $(".player.set-selector").select2({
-    formatResult: function (object) {
-      if ($("#randoms").prop("checked")) {
-        return object.pokemon;
-      } else {
-        // return object.text;
-        return object.set ? ("&nbsp;&nbsp;&nbsp;" + object.text) : ("<b>" + object.text + "</b>");
-      }
-    },
+    formatResult: formatSetSelectorResult,
+    formatSelection: formatSetSelectorSelection,
     query: function (query) {
       var pageSize = 30;
       var results = [];
       var options = getSetOptions();
+      var terms = (query.term || "").toUpperCase().split(" ").filter(Boolean);
       for (var i = 0; i < options.length; i++) {
         var option = options[i];
         if (option.isCustomOpponentTeam) continue;
-        // var pokeName = option.pokemon.toUpperCase();
-        var fullName = option.text.toUpperCase();
-        if (!query.term || query.term.toUpperCase().split(" ").every(function (term) {
-          // return pokeName.indexOf(term) === 0 || pokeName.indexOf("-" + term) >= 0;
-          return fullName.indexOf(term) === 0 || fullName.indexOf("-" + term) >= 0 || fullName.indexOf(" " + term) >= 0 || fullName.indexOf("(" + term) >= 0;
-          // return fullName.indexOf(term) === 0 || fullName.indexOf("-" + term) >= 0 || fullName.indexOf("(" + term) >= 0;
-        })) {
+        if (matchesSetSelectorSearch(option, terms)) {
           if ($("#randoms").prop("checked")) {
             if (option.id) results.push(option);
           } else {
@@ -2728,29 +2737,18 @@ function loadDefaultLists() {
     }
   });
   $(".opposing.set-selector").select2({
-    formatResult: function (object) {
-      if ($("#randoms").prop("checked")) {
-        return object.pokemon;
-      } else {
-        // return object.text;
-        return object.set ? ("&nbsp;&nbsp;&nbsp;" + object.text) : ("<b>" + object.text + "</b>");
-      }
-    },
+    formatResult: formatSetSelectorResult,
+    formatSelection: formatSetSelectorSelection,
     query: function (query) {
       var pageSize = 30;
       var results = [];
       var options = getSetOptions();
+      var terms = (query.term || "").toUpperCase().split(" ").filter(Boolean);
       var customTeamsOnly = window.customOpponentTeams && window.customOpponentTeams.showCustomTeamsOnly();
       for (var i = 0; i < options.length; i++) {
         var option = options[i];
         if (customTeamsOnly && !option.isCustomOpponentTeam) continue;
-        // var pokeName = option.pokemon.toUpperCase();
-        var fullName = option.text.toUpperCase();
-        if (!query.term || query.term.toUpperCase().split(" ").every(function (term) {
-          // return pokeName.indexOf(term) === 0 || pokeName.indexOf("-" + term) >= 0;
-          return fullName.indexOf(term) === 0 || fullName.indexOf("-" + term) >= 0 || fullName.indexOf(" " + term) >= 0 || fullName.indexOf("(" + term) >= 0;
-          // return fullName.indexOf(term) === 0 || fullName.indexOf("-" + term) >= 0 || fullName.indexOf("(" + term) >= 0;
-        })) {
+        if (matchesSetSelectorSearch(option, terms)) {
           if ($("#randoms").prop("checked")) {
             if (option.id) results.push(option);
           } else {

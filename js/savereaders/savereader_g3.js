@@ -11,6 +11,7 @@ const G3_TOTAL_BOX_COUNT = 14;
 const G3_SLOTS_PER_BOX = 30;
 const G3_FIRST_UNALIGNED_NATIONAL = 252;
 const G3_FIRST_UNALIGNED_INTERNAL = 277;
+const G3_NICKNAME_DIGITS_AND_SYMBOLS = "0123456789!?.-\u30fb\u2026\u201c\u201d\u2018'\u2642\u2640\u00a5,\u00d7/";
 const G3_SPECIES_INTERNAL_TO_NATIONAL = [
     -25, -25, -25,
     -25, -25, -25, -25, -25, -25, -25, -25, -25, -25,
@@ -103,7 +104,7 @@ $(document).ready(function () {
                 }
             } catch (err) {
                 console.error('Failed to parse vanilla Gen 3 save file.', err);
-                alert('Unable to parse this save. Only raw Emerald/FireRed/LeafGreen .sav/.srm saves are supported right now.');
+                alert('Unable to parse this save. Use a raw Ruby, Sapphire, Emerald, FireRed, or LeafGreen .sav/.srm file.');
             }
         };
 
@@ -291,6 +292,12 @@ function g3DetectGameVariant(buffers) {
         FRLG: G3_VARIANT_FRLG
     };
     const variants = requestedVariants[requested] ? [requestedVariants[requested]] : [G3_VARIANT_EMERALD, G3_VARIANT_RS, G3_VARIANT_FRLG];
+    // Ruby/Sapphire and Emerald share party offsets; the trainer section breaks ties.
+    const marker = g3ReadU32LE(buffers.smallBuffer, 0xAC);
+    const hasEmeraldData = buffers.smallBuffer.subarray(0x890, 0xF2C).some(byte => byte !== 0);
+    const preferred = marker === 1 ? G3_VARIANT_FRLG
+        : marker === 0 || !hasEmeraldData ? G3_VARIANT_RS
+            : G3_VARIANT_EMERALD;
     let best = null;
 
     for (const variant of variants) {
@@ -320,7 +327,7 @@ function g3DetectGameVariant(buffers) {
             }
         }
 
-        if (!best || score > best.score) {
+        if (!best || score > best.score || (score === best.score && variant === preferred)) {
             best = {
                 key: variant.key,
                 partyCountOffset: variant.partyCountOffset,
@@ -334,7 +341,7 @@ function g3DetectGameVariant(buffers) {
     }
 
     if (!best) {
-        throw new Error('Unable to detect Emerald or FRLG layout.');
+        throw new Error('Unable to detect a Ruby/Sapphire, Emerald, or FireRed/LeafGreen layout.');
     }
     return best;
 }
@@ -596,7 +603,7 @@ function g3MonToShowdown(mon) {
     const nickname = (mon.nickname || '').trim();
     let lead = speciesName;
 
-    if (nickname && nickname.toLowerCase() !== speciesName.toLowerCase() && !speciesName.toLowerCase().includes(nickname.toLowerCase())) {
+    if (nickname && nickname.toLowerCase() !== speciesName.toLowerCase()) {
         lead = `${nickname} (${speciesName})`;
     }
 
@@ -675,10 +682,10 @@ function g3DecodeText(bytes, start, length) {
     let out = '';
     for (let i = 0; i < length; i++) {
         const value = g3ReadU8(bytes, start + i);
-        if (value === 0xFF || value === 0x00) {
+        if (value === 0xFF) {
             break;
         }
-        out += gen3TextTable[value] || '';
+        out += G3_NICKNAME_DIGITS_AND_SYMBOLS[value - 0xA1] || gen3TextTable[value] || '';
     }
     return out.trim();
 }

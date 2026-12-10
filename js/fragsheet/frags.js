@@ -275,8 +275,9 @@ function toggleEncounterStatus(e) {
 	if (!splitData[TITLE]) {
 		return
 	}
-	let speciesName = $('.select2-chosen')[0].innerHTML.split(" (")[0]
-	let currentEncounters = JSON.parse(localStorage.encounters)
+	let speciesName = getCalcSpeciesFromSetId($('#p1 input.set-selector').val())
+	let currentEncounters = getEncounters()
+	if (!currentEncounters[speciesName]) return
 
 	currentEncounters[speciesName].alive = !currentEncounters[speciesName].alive
 	localStorage.encounters = JSON.stringify(currentEncounters)

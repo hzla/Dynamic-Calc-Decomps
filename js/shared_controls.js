@@ -443,6 +443,27 @@ function getSetDataFromSetId(setId) {
 	return setdex[speciesName][setName];
 }
 
+function getBoxSetNickname(setData) {
+	return String(setData?.nn || setData?.nickname || "").trim();
+}
+
+function getMyBoxNicknameFromSetId(setId) {
+	return setId && setId.endsWith(" (My Box)") ? getBoxSetNickname(getSetDataFromSetId(setId)) : "";
+}
+
+// The display label can change without changing the ID used by the calculator.
+function getSetSelectorLabel(setId) {
+	var nickname = getMyBoxNicknameFromSetId(setId);
+	return nickname ? setId.slice(0, setId.lastIndexOf(" (")) + " (" + nickname + ")" : setId;
+}
+
+function refreshMyBoxSelectorLabel(selector) {
+	var setId = selector.value;
+	if (setId && setId.endsWith(" (My Box)")) {
+		$(selector).prev(".select2-container").find(".select2-chosen").text(getSetSelectorLabel(setId));
+	}
+}
+
 function getImportedAbilitySlotDisplaySuffix(pokeObj) {
 	if (!pokeObj || !pokeObj.length || pokeObj.attr('id') !== 'p1') {
 		return '';
@@ -2649,7 +2670,7 @@ function refresh_next_in() {
 
 	
 
-	var playerPokSpeciesName = $('.select2-chosen').first().text().split(" (")[0].trim()
+	var playerPokSpeciesName = getCalcSpeciesFromSetId($('#p1 input.set-selector').val())
 
 	try {
 		if (playerPokSpeciesName.length > 0) {
@@ -2862,6 +2883,7 @@ $('#p1 .boost, #statusL1, #p1 .percent-hp').blur(function() {
 
 
 $(".set-selector").change(function () {
+	refreshMyBoxSelectorLabel(this);
 	// lock this event from firing multiple times from one action
 	if (changingSets && !initializing) {
 		// console.log("prevented")
@@ -2954,7 +2976,7 @@ $(".set-selector").change(function () {
 
 
 	} else {
-		var currentOpposingSet = $('#p2 .set-selector .select2-chosen').text()
+		var currentOpposingSet = $('#p2 input.set-selector').val() || ""
 		var currentOpposingPartner = getTrainerPreviewPartnerIdFromSet(currentOpposingSet)
 		if (typeof CURRENT_TRAINER_POKS !== 'undefined' && CURRENT_TRAINER_POKS && CURRENT_TRAINER_POKS[0]) {
 			CURRENT_TRAINER_POKS = opposingPreviewReady
@@ -3526,7 +3548,7 @@ function setSelectValueIfValid(select, value, fallback, options) {
 $(".forme").change(function () {
 	var altForme = pokedex[$(this).val()],
 		container = $(this).closest(".info-group").siblings(),
-		fullSetName = container.find(".select2-chosen").first().text(),
+		fullSetName = $(this).closest(".poke-info").find("input.set-selector").val() || "",
 		pokemonName = fullSetName.substring(0, fullSetName.indexOf(" (")),
 		setName = fullSetName.substring(fullSetName.indexOf("(") + 1, fullSetName.lastIndexOf(")"));
 	if (!altForme) {
@@ -4369,7 +4391,7 @@ function getSetOptions(sets) {
 					id: pokeName + " (" + setName + ")",
 					isCustom: setdex[pokeName][setName].isCustomSet,
 					isCustomOpponentTeam: !!setdex[pokeName][setName].isCustomOpponentTeam,
-					nickname: setdex[pokeName][setName].nickname || ""
+					nickname: setName === "My Box" ? getBoxSetNickname(setdex[pokeName][setName]) : ""
 				});
 			}
 		}
@@ -4651,7 +4673,7 @@ $(document).ready(async function () {
       var set = restoredOpposingSet
       $('.opposing').val(set)
       $('.opposing').change()
-      $('.opposing .select2-chosen').text(set)
+      $('.opposing .select2-chosen').text(getSetSelectorLabel(set))
       if ($('.info-group.opp > * > .forme').is(':visible')) {
           $('.info-group.opp > * > .forme').change()
       }

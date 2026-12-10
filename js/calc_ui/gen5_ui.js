@@ -1982,10 +1982,8 @@
     }
 
     function speciesOf(fieldset) {
-        var chosen = fieldset.querySelector(".set-selector .select2-chosen");
-        var text = chosen ? chosen.textContent.trim() : "";
-        var paren = text.indexOf(" (");
-        return paren > 0 ? text.slice(0, paren) : text;
+        var selector = fieldset.querySelector("input.set-selector");
+        return selector ? selector.value.split(" (", 1)[0].trim() : "";
     }
 
     // ---------- One line per move ----------
