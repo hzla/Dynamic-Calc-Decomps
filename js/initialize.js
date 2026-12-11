@@ -1133,7 +1133,7 @@ function getCurrentBackupFileName() {
 
 const backupFileCacheKeys = {
     emeraldblitz: "mechanics1",
-    hardlove: "beta-dfccd29c",
+    hardlove: "beta-dfccd29c-trainer-labels",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
     frd: "hard-1.2.1",
@@ -1840,12 +1840,6 @@ function initCalc() {
   setTimeout(function() {
     initializing = false
   }, 2000)
-
-
-  var head= document.getElementsByTagName('head')[0];
-  var script= document.createElement('script');
-  script.src= './js/shared_controls.js?emeraldblitz-mechanics1';
-  head.appendChild(script);
 
   memoizedCalc = deepMemoize(calculateAllMoves);
 }
@@ -2680,7 +2674,9 @@ function loadDataSource(data) {
         "bp": 0,
         "category": "Status",
         "type": "Normal"
-    }  
+    }
+
+    refreshCalcControls()
 }
 
 

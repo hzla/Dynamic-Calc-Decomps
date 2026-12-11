@@ -1247,10 +1247,6 @@ $(".evs").bind("keyup change", function () {
 	syncEvColumnVisibility();
 });
 
-$(document).ready(function () {
-	syncEvColumnVisibility();
-});
-
 function getHPDVs(poke) {
 	return (~~poke.find(".at .dvs").val() % 2) * 8 +
 (~~poke.find(".df .dvs").val() % 2) * 4 +
@@ -1418,9 +1414,12 @@ function showAbilityExtras(abilityObj, resetMoveTypeToggle) {
 	if (!recipe) {
 		const previousToggleAbility = abilityToggle.attr("data-ability");
 		const blitzToggle = TITLE === EMERALD_BLITZ_TITLE && {Forecast: "Switch-in", Eelevate: "After KO"}[ability];
-		const showToggle = !!blitzToggle || TOGGLE_ABILITIES.includes(ability);
-		if ((blitzToggle || ["Imposter", "Electromorphosis"].includes(ability)) && (resetMoveTypeToggle || previousToggleAbility !== ability)) {
-			abilityToggle.prop("checked", ability === "Imposter");
+		const hardloveTypeToggle = TITLE === "Hardlove Gold" && hasMoveTypeChangeAbility(ability);
+		const wasHardloveTypeToggle = TITLE === "Hardlove Gold" && hasMoveTypeChangeAbility(previousToggleAbility);
+		const showToggle = !!blitzToggle || hardloveTypeToggle || TOGGLE_ABILITIES.includes(ability);
+		if ((blitzToggle || hardloveTypeToggle || wasHardloveTypeToggle || ["Imposter", "Electromorphosis"].includes(ability)) &&
+			(resetMoveTypeToggle || previousToggleAbility !== ability)) {
+			abilityToggle.prop("checked", hardloveTypeToggle || ability === "Imposter");
 		}
 		const blitzLabel = blitzToggle ? ability + ": " + blitzToggle : "";
 		abilityToggle.attr({
@@ -2268,11 +2267,6 @@ function syncItemState(itemObj) {
 
 $(".item").change(function () {
 	syncItemState(this);
-});
-
-$(document).ready(function () {
-	syncItemEffectToggle($('#p1'));
-	syncItemEffectToggle($('#p2'));
 });
 
 function smogonAnalysis(pokemonName) {
@@ -3867,7 +3861,8 @@ function createPokemon(pokeInfo, customMoves=false, ignoreStatMods=false) {
 		var curHP = ~~pokeInfo.find(".current-hp").val();
 		// FIXME the Pokemon constructor expects non-dynamaxed HP
 		if (isDynamaxed) curHP = Math.floor(curHP / 2);
-		var types = [pokeInfo.find(".type1").val(), pokeInfo.find(".type2").val()];
+		var types = (TITLE === "Hardlove Gold" && getMoveTypeOverride(pokeInfo)) ||
+			[pokeInfo.find(".type1").val(), pokeInfo.find(".type2").val()];
 		
 		if (customMoves) {
 			var move1 = customMoves[0]
@@ -4629,9 +4624,11 @@ function allPokemon(selector) {
 
 var g = settings.gen
 
-$(document).ready(async function () {
-	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
-	
+function refreshCalcControls() {
+	g = settings.gen;
+	syncEvColumnVisibility();
+	syncItemEffectToggle($('#p1'));
+	syncItemEffectToggle($('#p2'));
 
 	if (!settings.damageGen) {
 		settings.damageGen = Math.min(parseInt(g),5)
@@ -4679,6 +4676,11 @@ $(document).ready(async function () {
       }
     }         
 
-	$(".terrain-trigger").bind("change keyup", getTerrainEffects);
 	performCalculations();
+}
+
+$(document).ready(async function () {
+	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
+	$(".terrain-trigger").bind("change keyup", getTerrainEffects);
+	refreshCalcControls();
 });

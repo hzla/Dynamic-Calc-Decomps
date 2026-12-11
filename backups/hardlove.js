@@ -51276,7 +51276,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Will Will2": {
+            "Lvl 81 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51340,7 +51340,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 73 Swimmer M Harold": {
+            "Lvl 73 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -51592,7 +51592,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 30,
                     "at": 31,
@@ -51848,7 +51848,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -52451,7 +52451,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Gentleman Edward": {
+            "Lvl 78 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -56486,7 +56486,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 42 Elite Four Bruno Bruno": {
+            "Lvl 42 Elite Four Bruno": {
                 "ivs": {
                     "hp": 30,
                     "at": 30,
@@ -62498,7 +62498,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Pkmn Trainer Cheryl Cheryl": {
+            "Lvl 61 Pkmn Trainer Cheryl": {
                 "ivs": {
                     "hp": 24,
                     "at": 24,
@@ -62529,7 +62529,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Pkmn Trainer Marley Marley": {
+            "Lvl 61 Pkmn Trainer Marley": {
                 "ivs": {
                     "hp": 24,
                     "at": 24,
@@ -62560,7 +62560,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Pkmn Trainer Mira Mira": {
+            "Lvl 61 Pkmn Trainer Mira": {
                 "ivs": {
                     "hp": 24,
                     "at": 24,
@@ -62591,7 +62591,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Pkmn Trainer Riley Riley": {
+            "Lvl 61 Pkmn Trainer Riley": {
                 "ivs": {
                     "hp": 24,
                     "at": 24,
@@ -62622,7 +62622,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Pkmn Trainer Buck Buck": {
+            "Lvl 61 Pkmn Trainer Buck": {
                 "ivs": {
                     "hp": 24,
                     "at": 24,
@@ -63428,7 +63428,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 62 Elite Four Bruno Bruno2": {
+            "Lvl 62 Elite Four Bruno2": {
                 "ivs": {
                     "hp": 30,
                     "at": 30,
@@ -63459,7 +63459,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 61 Elite Four Bruno Bruno2": {
+            "Lvl 61 Elite Four Bruno2": {
                 "ivs": {
                     "hp": 30,
                     "at": 30,
@@ -64647,7 +64647,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 13 Sage": {
+            "Lvl 13 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64901,7 +64901,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 72 Swimmer M Harold": {
+            "Lvl 72 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -65343,7 +65343,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 70 Executive Proton Patrick": {
+            "Lvl 70 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -65756,7 +65756,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Bird Keeper Gs Jose2": {
+            "Lvl 76 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -65882,7 +65882,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Bird Keeper Gs Jose2": {
+            "Lvl 76 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -66072,7 +66072,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Picnicker Tiffany": {
+            "Lvl 78 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -66417,7 +66417,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -66902,7 +66902,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Psychic M Eli": {
+            "Lvl 77 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67063,7 +67063,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 71 Bird Keeper Gs Vance": {
+            "Lvl 71 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67317,7 +67317,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67571,7 +67571,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 40 Bird Keeper Gs Bob": {
+            "Lvl 40 Gentleman Baoba": {
                 "ivs": {
                     "hp": 31,
                     "at": 30,
@@ -67699,7 +67699,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67957,7 +67957,7 @@ backup_data = {
             }
         },
         "Sizzlipede": {
-            "Lvl 18 Camper Roland": {
+            "Lvl 18 Youngster Roland": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -67990,7 +67990,7 @@ backup_data = {
             }
         },
         "Lairon": {
-            "Lvl 16 Camper Roland": {
+            "Lvl 16 Youngster Roland": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -68023,7 +68023,7 @@ backup_data = {
             }
         },
         "Girafarig": {
-            "Lvl 16 Camper Roland": {
+            "Lvl 16 Youngster Roland": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -68783,7 +68783,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69012,7 +69012,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Elite Four Will Will": {
+            "Lvl 81 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69043,7 +69043,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Will Will2": {
+            "Lvl 81 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69361,7 +69361,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69456,7 +69456,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69710,7 +69710,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 73 Swimmer M Harold": {
+            "Lvl 73 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69803,7 +69803,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 76 Bird Keeper Gs Jose2": {
+            "Lvl 76 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -69931,7 +69931,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Picnicker Tiffany": {
+            "Lvl 79 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70414,7 +70414,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 82 Elite Four Karen Karen": {
+            "Lvl 82 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70829,7 +70829,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -71469,7 +71469,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Hiker Clarke": {
+            "Lvl 79 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72235,7 +72235,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 77 Psychic M Vernon": {
+            "Lvl 77 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72394,7 +72394,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72425,7 +72425,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 39 Bird Keeper Gs Boris": {
+            "Lvl 39 Pkmn Ranger Conrad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72456,7 +72456,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Ariana Brianna": {
+            "Lvl 69 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72551,7 +72551,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Hiker Clarke": {
+            "Lvl 79 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72805,7 +72805,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -72964,7 +72964,7 @@ backup_data = {
             }
         },
         "Weezing-Galar": {
-            "Lvl 79 Guitarist Clyde": {
+            "Lvl 79 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73026,7 +73026,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 74 Swimmer M Harold": {
+            "Lvl 74 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73152,7 +73152,7 @@ backup_data = {
             }
         },
         "Samurott-Hisui": {
-            "Lvl 79 Guitarist Clyde": {
+            "Lvl 79 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73247,7 +73247,7 @@ backup_data = {
             }
         },
         "Registeel": {
-            "Lvl 79 Guitarist Clyde": {
+            "Lvl 79 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73280,7 +73280,7 @@ backup_data = {
             }
         },
         "Noivern": {
-            "Lvl 79 Guitarist Clyde": {
+            "Lvl 79 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73406,7 +73406,7 @@ backup_data = {
             }
         },
         "Slaking": {
-            "Lvl 78 Guitarist Clyde": {
+            "Lvl 78 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73501,7 +73501,7 @@ backup_data = {
             }
         },
         "Starmie-Mega": {
-            "Lvl 79 Guitarist Clyde": {
+            "Lvl 79 Ace Trainer Clyde": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73633,7 +73633,7 @@ backup_data = {
             }
         },
         "Skiploom": {
-            "Lvl 13 Sage": {
+            "Lvl 13 Bird Keeper Chow": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73697,7 +73697,7 @@ backup_data = {
             }
         },
         "Archen": {
-            "Lvl 13 Sage": {
+            "Lvl 13 Bird Keeper Chow": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73730,7 +73730,7 @@ backup_data = {
             }
         },
         "Pikachu": {
-            "Lvl 13 Sage": {
+            "Lvl 13 Bird Keeper Chow": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73792,7 +73792,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73887,7 +73887,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Burglar Corey": {
+            "Lvl 79 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -73982,7 +73982,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 60 Boarder Gerardo": {
+            "Lvl 60 Boarder Alex": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74172,7 +74172,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74329,7 +74329,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Boarder Gerardo": {
+            "Lvl 61 Boarder Alex": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74552,7 +74552,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75237,7 +75237,7 @@ backup_data = {
             }
         },
         "Spearow": {
-            "Lvl 14 Sage": {
+            "Lvl 14 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75270,7 +75270,7 @@ backup_data = {
             }
         },
         "Hoothoot": {
-            "Lvl 14 Sage": {
+            "Lvl 14 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75303,7 +75303,7 @@ backup_data = {
             }
         },
         "Misdreavus": {
-            "Lvl 13 Sage": {
+            "Lvl 13 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75660,7 +75660,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 40 Bird Keeper Gs Bob": {
+            "Lvl 40 Gentleman Baoba": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -76971,7 +76971,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Bug Catcher Ken": {
+            "Lvl 79 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -77128,7 +77128,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Hiker Clarke": {
+            "Lvl 79 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78311,7 +78311,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78664,7 +78664,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Hiker Clarke": {
+            "Lvl 79 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78695,7 +78695,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Picnicker Tiffany": {
+            "Lvl 78 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78854,7 +78854,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Fisherman Marvin": {
+            "Lvl 78 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78947,7 +78947,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Biker Reese": {
+            "Lvl 47 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -78978,7 +78978,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Biker Dale": {
+            "Lvl 47 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79073,7 +79073,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79709,7 +79709,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Fisherman Scott": {
+            "Lvl 78 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79868,7 +79868,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 75 Ace Trainer F Megan": {
+            "Lvl 75 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -79899,7 +79899,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80058,7 +80058,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 71 Bird Keeper Gs Vance": {
+            "Lvl 71 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80310,7 +80310,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80659,7 +80659,7 @@ backup_data = {
             }
         },
         "Kyogre": {
-            "Lvl 78 Bug Catcher Ken": {
+            "Lvl 78 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80692,7 +80692,7 @@ backup_data = {
             }
         },
         "Abomasnow": {
-            "Lvl 79 Bug Catcher Ken": {
+            "Lvl 79 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80787,7 +80787,7 @@ backup_data = {
             }
         },
         "Kilowattrel": {
-            "Lvl 79 Bug Catcher Ken": {
+            "Lvl 79 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80882,7 +80882,7 @@ backup_data = {
             }
         },
         "Celebi": {
-            "Lvl 78 Bug Catcher Ken": {
+            "Lvl 78 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80915,7 +80915,7 @@ backup_data = {
             }
         },
         "Swampert-Mega": {
-            "Lvl 79 Bug Catcher Ken": {
+            "Lvl 79 Ace Trainer Ken": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -80979,7 +80979,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81136,7 +81136,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81167,7 +81167,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Bird Keeper Gs Jose2": {
+            "Lvl 76 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81390,7 +81390,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 75 Ace Trainer F Megan": {
+            "Lvl 75 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81611,7 +81611,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Fisherman Scott": {
+            "Lvl 78 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81706,7 +81706,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 45 Biker Reese": {
+            "Lvl 45 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -81737,7 +81737,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 45 Biker Dale": {
+            "Lvl 45 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82495,7 +82495,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Elite Four Karen Karen2": {
+            "Lvl 81 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82718,7 +82718,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 73 Swimmer M Harold": {
+            "Lvl 73 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82844,7 +82844,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Psychic M Eli": {
+            "Lvl 76 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82908,7 +82908,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82939,7 +82939,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 47 Young Couple Duff & Eda": {
+            "Lvl 47 Double Team Duff & Eda": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83383,7 +83383,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Ace Trainer F Megan": {
+            "Lvl 76 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83478,7 +83478,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 61 Boarder Gerardo": {
+            "Lvl 61 Boarder Alex": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83606,7 +83606,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83668,7 +83668,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83732,7 +83732,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 47 Young Couple Duff & Eda": {
+            "Lvl 47 Double Team Duff & Eda": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -83955,7 +83955,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84174,7 +84174,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Gentleman Edward": {
+            "Lvl 79 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -84878,7 +84878,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85130,7 +85130,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 69 Executive Ariana Brianna": {
+            "Lvl 69 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85227,7 +85227,7 @@ backup_data = {
             }
         },
         "Gastrodon": {
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85322,7 +85322,7 @@ backup_data = {
             }
         },
         "Garchomp": {
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85415,7 +85415,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85479,7 +85479,7 @@ backup_data = {
             }
         },
         "Lucario-Mega": {
-            "Lvl 76 Ace Trainer M Blake": {
+            "Lvl 76 Ace Trainer Syntia": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85669,7 +85669,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Picnicker Tiffany": {
+            "Lvl 78 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85859,7 +85859,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Proton Patrick": {
+            "Lvl 69 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -85923,7 +85923,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 40 Bird Keeper Gs Bob": {
+            "Lvl 40 Gentleman Baoba": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86565,7 +86565,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Karen Karen": {
+            "Lvl 81 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86627,7 +86627,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Elite Four Karen Karen2": {
+            "Lvl 81 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86850,7 +86850,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87042,7 +87042,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 42 Biker Reese": {
+            "Lvl 42 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87073,7 +87073,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 42 Biker Dale": {
+            "Lvl 42 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87748,7 +87748,7 @@ backup_data = {
             }
         },
         "Claydol": {
-            "Lvl 76 Ace Trainer F Megan": {
+            "Lvl 76 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87874,7 +87874,7 @@ backup_data = {
             }
         },
         "Archeops": {
-            "Lvl 76 Ace Trainer F Megan": {
+            "Lvl 76 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -87938,7 +87938,7 @@ backup_data = {
             }
         },
         "Metagross": {
-            "Lvl 76 Ace Trainer F Megan": {
+            "Lvl 76 Ace Trainer Stephen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88547,7 +88547,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -88611,7 +88611,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89152,7 +89152,7 @@ backup_data = {
             }
         },
         "Kecleon": {
-            "Lvl 78 Fisherman Marvin": {
+            "Lvl 78 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89216,7 +89216,7 @@ backup_data = {
             }
         },
         "Zekrom": {
-            "Lvl 78 Fisherman Marvin": {
+            "Lvl 78 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89249,7 +89249,7 @@ backup_data = {
             }
         },
         "Blastoise": {
-            "Lvl 78 Fisherman Marvin": {
+            "Lvl 78 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89280,7 +89280,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89375,7 +89375,7 @@ backup_data = {
             }
         },
         "Kartana": {
-            "Lvl 79 Fisherman Marvin": {
+            "Lvl 79 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89406,7 +89406,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Hiker Clarke": {
+            "Lvl 81 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -89439,7 +89439,7 @@ backup_data = {
             }
         },
         "Blaziken-Mega": {
-            "Lvl 79 Fisherman Marvin": {
+            "Lvl 79 Ace Trainer Marvin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90234,7 +90234,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90486,7 +90486,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Gentleman Edward": {
+            "Lvl 78 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90959,7 +90959,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91087,7 +91087,7 @@ backup_data = {
             }
         },
         "Incineroar": {
-            "Lvl 55 Poke Maniac Shane": {
+            "Lvl 55 Poke Maniac Wolfey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91118,7 +91118,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 55 Poke Maniac Shane #129-1": {
+            "Lvl 55 Poke Maniac Wolfey #129-1": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91149,7 +91149,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 55 Poke Maniac Shane #129-2": {
+            "Lvl 55 Poke Maniac Wolfey #129-2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91180,7 +91180,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 55 Poke Maniac Shane #129-3": {
+            "Lvl 55 Poke Maniac Wolfey #129-3": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91273,7 +91273,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 70 Executive Ariana Brianna": {
+            "Lvl 70 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91335,7 +91335,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Elite Four Koga Koga2": {
+            "Lvl 81 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -91525,7 +91525,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 47 Young Couple Duff & Eda": {
+            "Lvl 47 Double Team Duff & Eda": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92037,7 +92037,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 72 Bird Keeper Gs Vance": {
+            "Lvl 72 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92165,7 +92165,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 39 Bird Keeper Gs Bob": {
+            "Lvl 39 Gentleman Baoba": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92262,7 +92262,7 @@ backup_data = {
             }
         },
         "Hippowdon": {
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92326,7 +92326,7 @@ backup_data = {
             }
         },
         "Iron Boulder": {
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92359,7 +92359,7 @@ backup_data = {
             }
         },
         "Volcanion": {
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92392,7 +92392,7 @@ backup_data = {
             }
         },
         "Excadrill-Mega": {
-            "Lvl 79 Poke Maniac Morgan": {
+            "Lvl 79 Cowgirl Morgan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92456,7 +92456,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Fisherman Scott": {
+            "Lvl 78 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92489,7 +92489,7 @@ backup_data = {
             }
         },
         "Bisharp": {
-            "Lvl 70 Bird Keeper Gs Vance": {
+            "Lvl 70 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92615,7 +92615,7 @@ backup_data = {
             }
         },
         "Feraligatr": {
-            "Lvl 71 Bird Keeper Gs Vance": {
+            "Lvl 71 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -92741,7 +92741,7 @@ backup_data = {
             }
         },
         "Beheeyem": {
-            "Lvl 71 Bird Keeper Gs Vance": {
+            "Lvl 71 Bird Keeper Vance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93666,7 +93666,7 @@ backup_data = {
             }
         },
         "Venusaur-Mega": {
-            "Lvl 74 Camper Ted": {
+            "Lvl 74 Ace Trainer Rad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93761,7 +93761,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Proton Patrick": {
+            "Lvl 69 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93825,7 +93825,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 72 Swimmer M Harold": {
+            "Lvl 72 Clown Harold": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93953,7 +93953,7 @@ backup_data = {
             }
         },
         "Fezandipiti": {
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -93986,7 +93986,7 @@ backup_data = {
             }
         },
         "Absol-Mega-Z": {
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94017,7 +94017,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94050,7 +94050,7 @@ backup_data = {
             }
         },
         "Munkidori": {
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94083,7 +94083,7 @@ backup_data = {
             }
         },
         "Okidogi": {
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94116,7 +94116,7 @@ backup_data = {
             }
         },
         "Naganadel": {
-            "Lvl 79 Camper Dean": {
+            "Lvl 79 Ninja Boy Dean": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94149,7 +94149,7 @@ backup_data = {
             }
         },
         "Ogerpon-Cornerstone": {
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94182,7 +94182,7 @@ backup_data = {
             }
         },
         "Dracozolt": {
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94246,7 +94246,7 @@ backup_data = {
             }
         },
         "Aerodactyl-Mega": {
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94310,7 +94310,7 @@ backup_data = {
             }
         },
         "Blissey": {
-            "Lvl 79 Camper Sid": {
+            "Lvl 79 Hiker Sid": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -94787,7 +94787,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 76 Psychic M Eli": {
+            "Lvl 76 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95266,7 +95266,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Psychic M Vernon": {
+            "Lvl 77 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95741,7 +95741,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 76 Psychic M Eli": {
+            "Lvl 76 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -95805,7 +95805,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 82 Elite Four Will Will": {
+            "Lvl 82 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97143,7 +97143,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Psychic M Eli": {
+            "Lvl 77 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97527,7 +97527,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -97901,7 +97901,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -98793,7 +98793,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Koga Koga": {
+            "Lvl 81 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99301,7 +99301,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -99520,7 +99520,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100123,7 +100123,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100383,7 +100383,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100641,7 +100641,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 68 Executive Proton Patrick": {
+            "Lvl 68 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100769,7 +100769,7 @@ backup_data = {
             }
         },
         "Reshiram": {
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100802,7 +100802,7 @@ backup_data = {
             }
         },
         "Charizard-Mega-Y": {
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100833,7 +100833,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100866,7 +100866,7 @@ backup_data = {
             }
         },
         "Shiftry": {
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100930,7 +100930,7 @@ backup_data = {
             }
         },
         "Kleavor": {
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101025,7 +101025,7 @@ backup_data = {
             }
         },
         "Cryogonal": {
-            "Lvl 79 Beauty Cassie": {
+            "Lvl 79 Ace Trainer Cassie": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101248,7 +101248,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101888,7 +101888,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -101919,7 +101919,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102245,7 +102245,7 @@ backup_data = {
                     "Froakie": 285
                 }
             },
-            "Lvl 39 Bird Keeper Gs Boris": {
+            "Lvl 39 Pkmn Ranger Conrad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102730,7 +102730,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 82 Elite Four Koga Koga": {
+            "Lvl 82 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102794,7 +102794,7 @@ backup_data = {
             }
         },
         "Tapu Koko": {
-            "Lvl 78 Gentleman Edward": {
+            "Lvl 78 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102827,7 +102827,7 @@ backup_data = {
             }
         },
         "Iron Leaves": {
-            "Lvl 78 Gentleman Edward": {
+            "Lvl 78 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102860,7 +102860,7 @@ backup_data = {
             }
         },
         "Eelektross-Mega": {
-            "Lvl 79 Gentleman Edward": {
+            "Lvl 79 Ace Trainer Edward": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103021,7 +103021,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 69 Executive Ariana Brianna": {
+            "Lvl 69 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103054,7 +103054,7 @@ backup_data = {
             }
         },
         "Raichu-Mega-X": {
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103087,7 +103087,7 @@ backup_data = {
             }
         },
         "Iron Bundle": {
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103120,7 +103120,7 @@ backup_data = {
             }
         },
         "Silvally": {
-            "Lvl 79 Hiker Eoin": {
+            "Lvl 79 Poke Kid Eoin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103762,7 +103762,7 @@ backup_data = {
             }
         },
         "Deoxys-Defense": {
-            "Lvl 81 Elite Four Will Will": {
+            "Lvl 81 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103795,7 +103795,7 @@ backup_data = {
             }
         },
         "Slowbro": {
-            "Lvl 81 Elite Four Will Will": {
+            "Lvl 81 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103859,7 +103859,7 @@ backup_data = {
             }
         },
         "Lugia": {
-            "Lvl 81 Elite Four Will Will": {
+            "Lvl 81 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103890,7 +103890,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Will Will2": {
+            "Lvl 81 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103923,7 +103923,7 @@ backup_data = {
             }
         },
         "Lunala": {
-            "Lvl 81 Elite Four Will Will": {
+            "Lvl 81 Elite Four Will": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103956,7 +103956,7 @@ backup_data = {
             }
         },
         "Hatterene": {
-            "Lvl 81 Elite Four Karen Karen": {
+            "Lvl 81 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104082,7 +104082,7 @@ backup_data = {
             }
         },
         "Urshifu-Rapid-Strike": {
-            "Lvl 81 Elite Four Karen Karen": {
+            "Lvl 81 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104113,7 +104113,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Karen Karen2": {
+            "Lvl 81 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104146,7 +104146,7 @@ backup_data = {
             }
         },
         "Enamorus-Therian": {
-            "Lvl 82 Elite Four Karen Karen": {
+            "Lvl 82 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104179,7 +104179,7 @@ backup_data = {
             }
         },
         "Floette-Eternal": {
-            "Lvl 81 Elite Four Karen Karen": {
+            "Lvl 81 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104210,7 +104210,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Karen Karen2": {
+            "Lvl 81 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104243,7 +104243,7 @@ backup_data = {
             }
         },
         "Landorus": {
-            "Lvl 81 Elite Four Koga Koga": {
+            "Lvl 81 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104276,7 +104276,7 @@ backup_data = {
             }
         },
         "Greninja-Mega": {
-            "Lvl 82 Elite Four Koga Koga": {
+            "Lvl 82 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104309,7 +104309,7 @@ backup_data = {
             }
         },
         "Iron Valiant": {
-            "Lvl 81 Elite Four Koga Koga": {
+            "Lvl 81 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104342,7 +104342,7 @@ backup_data = {
             }
         },
         "Spectrier": {
-            "Lvl 81 Elite Four Koga Koga": {
+            "Lvl 81 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104796,7 +104796,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105019,7 +105019,7 @@ backup_data = {
             }
         },
         "Tapu Lele": {
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105050,7 +105050,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 77 Psychic M Vernon": {
+            "Lvl 77 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105083,7 +105083,7 @@ backup_data = {
             }
         },
         "Zacian-Crowned": {
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105116,7 +105116,7 @@ backup_data = {
             }
         },
         "Greninja-Ash": {
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105149,7 +105149,7 @@ backup_data = {
             }
         },
         "Melmetal": {
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -105182,7 +105182,7 @@ backup_data = {
             }
         },
         "Mewtwo-Mega-X": {
-            "Lvl 83 Pkmn Trainer Red Red": {
+            "Lvl 83 Pkmn Trainer Red": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106235,7 +106235,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 Picnicker Tiffany": {
+            "Lvl 78 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106460,7 +106460,7 @@ backup_data = {
                 "partner": 499,
                 "tagPartner": 675
             },
-            "Lvl 81 Elite Four Will Will2": {
+            "Lvl 81 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106877,7 +106877,7 @@ backup_data = {
             }
         },
         "Weavile": {
-            "Lvl 78 Burglar Corey": {
+            "Lvl 78 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106908,7 +106908,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Doubles"
             },
-            "Lvl 45 Biker Reese": {
+            "Lvl 45 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107001,7 +107001,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 45 Biker Dale": {
+            "Lvl 45 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107032,7 +107032,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 82 Elite Four Koga Koga2": {
+            "Lvl 82 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107065,7 +107065,7 @@ backup_data = {
             }
         },
         "Froslass-Mega": {
-            "Lvl 78 Burglar Corey": {
+            "Lvl 78 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107098,7 +107098,7 @@ backup_data = {
             }
         },
         "Rotom-Frost": {
-            "Lvl 78 Burglar Corey": {
+            "Lvl 78 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107131,7 +107131,7 @@ backup_data = {
             }
         },
         "Glastrier": {
-            "Lvl 78 Burglar Corey": {
+            "Lvl 78 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107164,7 +107164,7 @@ backup_data = {
             }
         },
         "Orthworm": {
-            "Lvl 78 Burglar Corey": {
+            "Lvl 78 Ace Trainer Corey": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107560,7 +107560,7 @@ backup_data = {
             }
         },
         "Slowbro-Galar": {
-            "Lvl 39 Bird Keeper Gs Boris": {
+            "Lvl 39 Pkmn Ranger Conrad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107593,7 +107593,7 @@ backup_data = {
             }
         },
         "Lycanroc": {
-            "Lvl 39 Bird Keeper Gs Boris": {
+            "Lvl 39 Pkmn Ranger Conrad": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107626,7 +107626,7 @@ backup_data = {
             }
         },
         "Tapu Fini": {
-            "Lvl 44 Biker Reese": {
+            "Lvl 44 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107657,7 +107657,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 44 Biker Dale": {
+            "Lvl 44 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107690,7 +107690,7 @@ backup_data = {
             }
         },
         "Toedscruel": {
-            "Lvl 46 Biker Reese": {
+            "Lvl 46 Pkmn Trainer Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107721,7 +107721,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 46 Biker Dale": {
+            "Lvl 46 Pkmn Trainer Lyra": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107983,7 +107983,7 @@ backup_data = {
             }
         },
         "Slither Wing": {
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108016,7 +108016,7 @@ backup_data = {
             }
         },
         "Ogerpon-Hearthflame": {
-            "Lvl 79 Picnicker Edna": {
+            "Lvl 79 Battle Girl Edna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108212,7 +108212,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108278,7 +108278,7 @@ backup_data = {
             }
         },
         "Ogerpon-Wellspring": {
-            "Lvl 79 Hiker Clarke": {
+            "Lvl 79 Aroma Lady Flora": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108342,7 +108342,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108639,7 +108639,7 @@ backup_data = {
             }
         },
         "Mesprit": {
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108672,7 +108672,7 @@ backup_data = {
             }
         },
         "Palafin": {
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108703,7 +108703,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108736,7 +108736,7 @@ backup_data = {
             }
         },
         "Salamence": {
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108767,7 +108767,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108800,7 +108800,7 @@ backup_data = {
             }
         },
         "Zamazenta-Crowned": {
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108833,7 +108833,7 @@ backup_data = {
             }
         },
         "Blaziken": {
-            "Lvl 78 Super Nerd Shawn": {
+            "Lvl 78 Veteran Ethan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108895,7 +108895,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -108926,7 +108926,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109151,7 +109151,7 @@ backup_data = {
             }
         },
         "Hydrapple": {
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109184,7 +109184,7 @@ backup_data = {
             }
         },
         "Landorus-Therian": {
-            "Lvl 79 Swimmer M Jerome": {
+            "Lvl 79 Clown Jerome": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109215,7 +109215,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 81 Elite Four Koga Koga2": {
+            "Lvl 81 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -109574,7 +109574,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 82 Elite Four Karen Karen2": {
+            "Lvl 82 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110100,7 +110100,7 @@ backup_data = {
             }
         },
         "Magearna": {
-            "Lvl 78 Picnicker Tiffany": {
+            "Lvl 78 Ace Trainer Tiffany": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110131,7 +110131,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Doubles"
             },
-            "Lvl 82 Elite Four Karen Karen2": {
+            "Lvl 82 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110164,7 +110164,7 @@ backup_data = {
             }
         },
         "Sceptile-Mega": {
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110197,7 +110197,7 @@ backup_data = {
             }
         },
         "Probopass": {
-            "Lvl 78 Camper Spencer": {
+            "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110585,7 +110585,7 @@ backup_data = {
             }
         },
         "Walrein": {
-            "Lvl 77 Psychic M Vernon": {
+            "Lvl 77 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110649,7 +110649,7 @@ backup_data = {
             }
         },
         "Malamar-Mega": {
-            "Lvl 78 Psychic M Vernon": {
+            "Lvl 78 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110682,7 +110682,7 @@ backup_data = {
             }
         },
         "Eldegoss": {
-            "Lvl 77 Psychic M Vernon": {
+            "Lvl 77 Ace Trainer Vernon": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110746,7 +110746,7 @@ backup_data = {
             }
         },
         "Chandelure-Mega": {
-            "Lvl 77 Psychic M Eli": {
+            "Lvl 77 Ace Trainer Eli": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110779,7 +110779,7 @@ backup_data = {
             }
         },
         "Regirock": {
-            "Lvl 78 Fisherman Scott": {
+            "Lvl 78 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110812,7 +110812,7 @@ backup_data = {
             }
         },
         "Iron Treads": {
-            "Lvl 79 Fisherman Scott": {
+            "Lvl 79 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110845,7 +110845,7 @@ backup_data = {
             }
         },
         "Banette-Mega": {
-            "Lvl 80 Fisherman Scott": {
+            "Lvl 80 Ace Trainer Scott": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110878,7 +110878,7 @@ backup_data = {
             }
         },
         "Tyranitar-Mega": {
-            "Lvl 77 Bird Keeper Gs Jose2": {
+            "Lvl 77 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110911,7 +110911,7 @@ backup_data = {
             }
         },
         "Keldeo": {
-            "Lvl 76 Bird Keeper Gs Jose2": {
+            "Lvl 76 Ace Trainer Jose": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111235,7 +111235,7 @@ backup_data = {
             }
         },
         "Golisopod-Mega": {
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111268,7 +111268,7 @@ backup_data = {
             }
         },
         "Moltres-Galar": {
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111301,7 +111301,7 @@ backup_data = {
             }
         },
         "Raging Bolt": {
-            "Lvl 79 Psychic M Rodney": {
+            "Lvl 79 Roughneck Rodney": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111495,7 +111495,7 @@ backup_data = {
             }
         },
         "Arceus": {
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111528,7 +111528,7 @@ backup_data = {
             }
         },
         "Garchomp-Mega-Z": {
-            "Lvl 78 School Kid M Nate": {
+            "Lvl 78 Veteran Ethan #428": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111561,7 +111561,7 @@ backup_data = {
             }
         },
         "Uxie": {
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111625,7 +111625,7 @@ backup_data = {
             }
         },
         "Xerneas": {
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111658,7 +111658,7 @@ backup_data = {
             }
         },
         "Lucario-Mega-Z": {
-            "Lvl 78 School Kid M Ricky": {
+            "Lvl 78 Veteran Ethan #429": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111757,7 +111757,7 @@ backup_data = {
             }
         },
         "Latios": {
-            "Lvl 70 Executive Ariana Brianna": {
+            "Lvl 70 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111790,7 +111790,7 @@ backup_data = {
             }
         },
         "Barbaracle-Mega": {
-            "Lvl 70 Executive Ariana Brianna": {
+            "Lvl 70 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111988,7 +111988,7 @@ backup_data = {
             }
         },
         "Iron Thorns": {
-            "Lvl 60 Boarder Gerardo": {
+            "Lvl 60 Boarder Alex": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112021,7 +112021,7 @@ backup_data = {
             }
         },
         "Baxcalibur": {
-            "Lvl 60 Boarder Gerardo": {
+            "Lvl 60 Boarder Alex": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112671,7 +112671,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 77 Camper Pedro": {
+            "Lvl 77 Clown Pedro": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112702,7 +112702,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 82 Elite Four Koga Koga2": {
+            "Lvl 82 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113785,7 +113785,7 @@ backup_data = {
             }
         },
         "Salamence-Mega": {
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -113818,7 +113818,7 @@ backup_data = {
             }
         },
         "Dialga": {
-            "Lvl 60 Pkmn Trainer Lance Lance": {
+            "Lvl 60 Pkmn Trainer Lance": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114057,7 +114057,7 @@ backup_data = {
             }
         },
         "Delphox-Mega": {
-            "Lvl 82 Elite Four Will Will2": {
+            "Lvl 82 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114090,7 +114090,7 @@ backup_data = {
             }
         },
         "Solgaleo": {
-            "Lvl 81 Elite Four Will Will2": {
+            "Lvl 81 Elite Four Will2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114123,7 +114123,7 @@ backup_data = {
             }
         },
         "Thundurus": {
-            "Lvl 81 Elite Four Koga Koga2": {
+            "Lvl 81 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114156,7 +114156,7 @@ backup_data = {
             }
         },
         "Darkrai-Mega": {
-            "Lvl 82 Elite Four Koga Koga2": {
+            "Lvl 82 Elite Four Koga2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114189,7 +114189,7 @@ backup_data = {
             }
         },
         "Heatran": {
-            "Lvl 69 Executive Proton Patrick": {
+            "Lvl 69 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114222,7 +114222,7 @@ backup_data = {
             }
         },
         "Scolipede-Mega": {
-            "Lvl 70 Executive Proton Patrick": {
+            "Lvl 70 Executive Patrick": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -114286,7 +114286,7 @@ backup_data = {
                 "sub_index": 4,
                 "battle_type": "Doubles"
             },
-            "Lvl 47 Young Couple Duff & Eda": {
+            "Lvl 47 Double Team Duff & Eda": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,

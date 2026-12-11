@@ -421,15 +421,18 @@ function calculateSMSSSVVanilla(gen, attacker, defender, move, field) {
             desc.isCritical = isCritical;
         }
         var stabMod = 4096;
+        var hardloveGold = title === 'Hardlove Gold';
         if (attacker.hasOriginalType(move.type)) {
             stabMod += 2048;
         }
-        else if (attacker.hasAbility('Libero') && !attacker.teraType) {
+        else if (!attacker.teraType && (hardloveGold
+            ? attacker.abilityOn && move.type !== '???' && attacker.hasAbility('Protean', 'Libero')
+            : attacker.hasAbility('Libero'))) {
             stabMod += 2048;
             desc.attackerAbility = attacker.ability;
         }
 
-        if (attacker.hasAbility('Protean') && !attacker.teraType) {
+        if (!hardloveGold && attacker.hasAbility('Protean') && !attacker.teraType) {
             if (!attacker.hasOriginalType(move.type) && (!title.includes(" Null") || attacker.abilityOn)) {
                 stabMod += 2048;
             }

@@ -15,6 +15,7 @@ function shouldUseVanillaGen789(title) {
         (0, util_1.toID)(title).includes("hardlove") ||
         (typeof title === "string" && title.indexOf("Little Emerald") !== -1);
 }
+exports.shouldUseVanillaGen789 = shouldUseVanillaGen789;
 function isCalcingForSwitchInsActive() {
     return typeof calcingForSwitchIns !== "undefined" && calcingForSwitchIns;
 }

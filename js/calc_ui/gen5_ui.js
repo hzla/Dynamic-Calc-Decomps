@@ -1616,18 +1616,16 @@
 
     // What each item does, for the picker's readout.
     var ITEM_EFFECTS = {
-        "Choice Band": "1.5× Attack; locked into one move",
-        "Choice Specs": "1.5× Sp. Atk; locked into one move",
-        "Choice Scarf": "1.5× Speed; locked into one move",
+        "Choice Band": "1.5× Attack",
+        "Choice Specs": "1.5× Sp. Atk",
+        "Choice Scarf": "1.5× Speed",
         "Life Orb": "1.3× damage; loses 10% of max HP per hit",
         "Expert Belt": "1.2× damage on super-effective hits",
-        "Muscle Band": "1.1× power of physical moves",
-        "Wise Glasses": "1.1× power of special moves",
         "Metronome": "More power each time the same move is used in a row",
         "Punching Glove": "1.1× power of punching moves, which no longer make contact",
         "Leftovers": "Restores 1/16 of max HP each turn",
         "Black Sludge": "Poison types restore 1/16 of max HP each turn; others lose 1/8",
-        "Sitrus Berry": "Restores HP at half HP or less, then it is eaten",
+        "Sitrus Berry": "Restores HP at half HP or less",
         "Figy Berry": "Restores HP at low HP; confuses if the flavor is disliked",
         "Wiki Berry": "Restores HP at low HP; confuses if the flavor is disliked",
         "Mago Berry": "Restores HP at low HP; confuses if the flavor is disliked",
@@ -1667,16 +1665,47 @@
     };
 
     function itemEffect(name) {
+        var dataGen = typeof gen === "number" ? gen : 5;
+        var damageGen = typeof gameGen === "number" ? gameGen : dataGen;
+        var title = typeof TITLE === "string" ? TITLE : "";
+        var profile = calc.getMechanicsProfile(title, dataGen).id;
+        var platinumRedux = damageGen === 4 && profile === "platinum-redux";
+        if (platinumRedux) {
+            if (name === "Choice Band") return "1.25× Attack";
+            if (name === "Choice Specs") return "1.25× Sp. Atk";
+            if (name === "Life Orb") return "1.25× damage; loses 10% of max HP per hit";
+            if (name === "Expert Belt") return "1.25× damage on super-effective hits";
+        }
+        if (name === "Muscle Band" || name === "Wise Glasses") {
+            if (damageGen < 4) return "No damage boost in this calc";
+            return (platinumRedux ? "1.15×" : "1.1×") + (name === "Muscle Band" ? " physical damage" : " special damage");
+        }
         if (ITEM_EFFECTS[name]) return ITEM_EFFECTS[name];
-        var game = typeof gen === "number" ? gen : 5;
-        for (var g = 0; g < ITEM_TYPE_GROUPS.length; g++) {
-            var index = -1;
-            ITEM_TYPE_GROUPS[g][1].forEach(function (entry, i) { if (entry === name) index = i; });
-            if (index < 0) continue;
-            var type = ITEM_TYPES[index];
-            if (g === 0) return (game <= 3 ? "1.1×" : "1.2×") + " power of " + type + "-type moves";
-            if (g === 1) return (game === 5 ? "1.5×" : "1.3×") + " power of the first " + type + "-type move, then it is used up";
-            return type === "Normal" ? "Halves one Normal-type hit, then it is eaten" : "Halves one super-effective " + type + "-type hit, then it is eaten";
+        var gemType = name.endsWith(" Gem") ? name.slice(0, -4) : "";
+        if (ITEM_TYPES.includes(gemType)) {
+            if (damageGen < 5) return "No damage boost in this calc";
+            var boostedGem = damageGen < 7
+                ? dataGen <= 5 || calc.toID(title).includes("hardlove")
+                : calc.shouldUseVanillaGen789(title) || title.includes("Radical");
+            return (boostedGem ? "1.5×" : "1.3×") + " for first " + gemType + " move";
+        }
+        var boostType = calc.getItemBoostType(damageGen === 2 && name === "Dragon Scale" ? "Dragon Fang" : name);
+        if (boostType) {
+            if (damageGen === 1 || (damageGen === 2 && name === "Dragon Fang")) return "No damage boost in this calc";
+            var boost = 1.2;
+            if (damageGen === 2) {
+                boost = 1.1;
+            } else if (damageGen === 3) {
+                boost = name === "Sea Incense" ? 1.05 : title === "Autumn Red" || title.includes("Colors") ? 1.2 : 1.1;
+            } else if (name.endsWith(" Plate")) {
+                if (damageGen === 4 && profile === "platinum-kaizo") boost = 1.5;
+                if (damageGen >= 5 && damageGen <= 6 && profile === "cascade-white") boost = 1.35;
+            }
+            return boost + "× for " + boostType + " moves";
+        }
+        var resistType = calc.getBerryResistType(name);
+        if (resistType) {
+            return resistType === "Normal" ? "Halves one Normal-type hit" : "Halves one super-effective " + resistType + "-type hit";
         }
         return "";
     }

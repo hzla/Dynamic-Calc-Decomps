@@ -4444,7 +4444,7 @@ body.hide-party-data .player-party .bp-info {
 .info-group.info-selectors .inline-toggle-field .ability-toggles,
 .info-group.info-selectors .inline-toggle-field .itemToggle {
     position: absolute;
-    left: -24px;
+    right: calc(100% + 6px);
     top: 50%;
     transform: translateY(-50%);
     margin: 0;
@@ -4452,8 +4452,6 @@ body.hide-party-data .player-party .bp-info {
 }
 
 .info-group.info-selectors .inline-toggle-field .ability-toggles {
-    right: calc(100% + 6px);
-    left: auto;
     display: flex;
     align-items: center;
     gap: 4px;
