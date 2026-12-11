@@ -430,10 +430,7 @@ function calculateSMSSSVVanilla(gen, attacker, defender, move, field) {
         }
 
         if (attacker.hasAbility('Protean') && !attacker.teraType) {
-            if (TITLE.includes(" Null") && attacker.abilityOn && !attacker.hasOriginalType(move.type)) {
-                stabMod += 2048;
-            } else if (TITLE.includes(" Null")) {
-            } else {
+            if (!attacker.hasOriginalType(move.type) && (!title.includes(" Null") || attacker.abilityOn)) {
                 stabMod += 2048;
             }
             desc.attackerAbility = attacker.ability;
