@@ -1501,7 +1501,7 @@ function buildBoxSpriteHTML(setId, highlights) {
     var highlightClasses = highlights ? ` ${highlights.trim()}` : ""
     return `<div class="box-sort-card${highlightClasses}" data-set-id="${setId}">
         <div class="box-sort-metric"></div>
-        <img class="trainer-pok left-side ${sprite_style} ${highlights}" src="./img/${sprite_style}/${pok_name}.png" data-id="${setId}">
+        <img class="trainer-pok left-side ${sprite_style} ${highlights}" src="${getPartySpritePath(speciesName, pok_name, sprite_style)}" data-id="${setId}">
     </div>`
 }
 
@@ -1509,7 +1509,7 @@ function generateCompactPreviewHTML({ setData, speciesName, dataId, interactiveC
     var sprite_name = getPreviewSpriteName(speciesName)
     var imageClass = interactiveClass ? ` ${interactiveClass}` : ""
     var pok = `<div class="trainer-pok-container">
-        <img class="trainer-pok${imageClass}" src="./img/${sprite_style}/${sprite_name}.png" data-id="${dataId}">`
+        <img class="trainer-pok${imageClass}" src="${getPartySpritePath(speciesName, sprite_name, sprite_style)}" data-id="${dataId}">`
 
     if (showItem && setData['item']) {
         var item_name = setData['item'].toLowerCase().replace(" ", "_").replace("'", "")

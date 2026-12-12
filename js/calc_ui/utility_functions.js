@@ -2,6 +2,34 @@
 
 function cleanString(str) {return str.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()};
 
+function getEmeraldButBadPartySpriteSlug(speciesName) {
+  const name = String(speciesName || "");
+  const unown = /^unown[- ]?([a-z!?]|exclamation|question)$/i.exec(name);
+  if (unown) {
+    const form = unown[1].toLowerCase();
+    if (form === "a") return "unown";
+    if (form === "!") return "unown-exclamation";
+    if (form === "?") return "unown-question";
+    return "unown-" + form;
+  }
+  if (/^deoxys[- ]speed$/i.test(name)) return "deoxys-speed";
+  // These calculator forms share their base species' art in the supplied pack.
+  if (/^deoxys-(attack|defense)$/i.test(name)) return "deoxys";
+  if (/^castform-(sunny|rainy|snowy)$/i.test(name)) return "castform";
+  if (typeof backup_data !== "undefined" && backup_data?.poks && Object.hasOwn(backup_data.poks, name)) {
+    return cleanString(name);
+  }
+  return "";
+}
+
+function getPartySpritePath(speciesName, defaultSlug, folder = "pokesprite") {
+  if (typeof TITLE === "string" && TITLE === "Emerald but Bad") {
+    const slug = getEmeraldButBadPartySpriteSlug(speciesName);
+    if (slug) return `./img/party-sprites/badem/${slug}.png`;
+  }
+  return `./img/${folder}/${defaultSlug}.png`;
+}
+
 const FNV_OFFSET = 0x811c9dc5;
 const FNV_PRIME  = 0x01000193;
 const stats = ["hp","atk","def","spa","spd","spe"];

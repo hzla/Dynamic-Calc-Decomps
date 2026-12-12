@@ -2162,7 +2162,7 @@
         // As the box names its icons (player_box.js buildBoxSpriteHTML).
         var name = typeof getSpriteSpeciesName === "function" ? getSpriteSpeciesName(species) : String(species || "").replace(/-Totem$/i, "");
         name = name.toLowerCase().replace(" ", "-").replace(".", "").replace(".", "").replace("’", "").replace(":", "-");
-        return "./img/" + (typeof sprite_style === "string" && sprite_style ? sprite_style : "pokesprite") + "/" + name + ".png";
+        return getPartySpritePath(species, name, typeof sprite_style === "string" && sprite_style ? sprite_style : undefined);
     }
 
     // What a count picker counts, by the select it stands for.

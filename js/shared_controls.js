@@ -2440,7 +2440,7 @@ function renderTrainerPreviewPok(next_pok, inactiveTeam = false) {
 	var isLead = isTrainerPreviewLead(setData, inactiveTeam) ? "lead" : ""
 
 	var pok = `<div class="trainer-pok-container ${isFainted}">
-	<img class="trainer-pok right-side hl-disabled ${isFainted} ${isLead}" src="./img/${sprite_style}/${pok_name.replace(" ", "").replace(/-s$/, "")}.png" data-id="${dataID}">`
+	<img class="trainer-pok right-side hl-disabled ${isFainted} ${isLead}" src="${getPartySpritePath(species, pok_name.replace(" ", "").replace(/-s$/, ""), sprite_style)}" data-id="${dataID}">`
 
 	var item = setData["item"]
 
