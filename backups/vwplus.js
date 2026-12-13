@@ -91777,8 +91777,8 @@ backup_data = {
         ""
       ]
     },
-    "": {
-      "name": "",
+    "Deoxys-Defense": {
+      "name": "Deoxys-Defense",
       "num": 651,
       "types": [
         "Psychic"

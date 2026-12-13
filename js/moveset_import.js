@@ -692,6 +692,7 @@ function ExportPokemon(pokeInfo, exportOptions) {
 	}
 	finalText = finalText.trim();
 	$("textarea.import-team-text").val(finalText);
+	return finalText;
 }
 
 function getExportStatValue(valuesByStat, statKeys, fallbackValue) {
@@ -820,8 +821,8 @@ $('#save-pok').click(function () {
 		updatedWritableSave = updatePartyPKMN() === true;
 	}
 
-	ExportPokemon($("#p1"), { includeStatus: typeof rememberHpStatusEnabled === "function" ? rememberHpStatusEnabled() : true });
-	$('#import').click()
+	var text = ExportPokemon($("#p1"), { includeStatus: typeof rememberHpStatusEnabled === "function" ? rememberHpStatusEnabled() : true });
+	importShowdownTextIntoImporter(text, true, { editingSetId: $("#p1 input.set-selector").val() });
 	$(this).text("Saved!")
 
 	if (updatedWritableSave && typeof addSaveBtn === "function") {
@@ -829,7 +830,6 @@ $('#save-pok').click(function () {
 	}
 
 
-	$('.import-team-text').val("")
 	displayParty()
 	
 	setTimeout(function() {
@@ -1714,6 +1714,15 @@ function upsertImportedSet(customsets, poke, importOptions) {
 		customsets[importedSet.speciesName] = {};
 	}
 
+	// Only an explicit Save on this set should retain metadata absent from the paste.
+	var previous = customsets[importedSet.speciesName]["My Box"];
+	if (previous && importOptions && importOptions.editingSetId === importedSet.speciesName + " (My Box)") {
+		for (var key of ["met", "abilitySlotId", "abilityIndex", "trainerIdSecret"]) {
+			if (previous[key] !== undefined && importedSet.dexObject[key] === undefined) {
+				importedSet.dexObject[key] = previous[key];
+			}
+		}
+	}
 	customsets[importedSet.speciesName]["My Box"] = importedSet.dexObject;
 	if (importedSet.dexObject && importedSet.dexObject.isEgg) {
 		console.log("[egg-debug][import] stored egg set", {
@@ -2632,8 +2641,8 @@ function addSets(pokes, name, importOptions) {
 					}
 					importedHeaderProcessed = true;
 
-					currentPoke = importSpecies[currentSpeciesCandidate];
-					currentPoke.name = currentSpeciesCandidate;
+					// The species table is a lookup, not storage for an individual set.
+					currentPoke = { name: currentSpeciesCandidate };
 					currentPoke.boxImportBatchId = importBatchId;
 					currentPoke.gender = headerInfo.gender;
 					currentPoke.item = getItem(currentRow, j + 1);

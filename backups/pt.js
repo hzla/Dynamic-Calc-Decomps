@@ -43192,6 +43192,64 @@ backup_data = {
         "evs": {
           "df": 0
         }
+      },
+      "Lvl 14 Bug Catcher Donald 1": {
+        "level": 14,
+        "tr_id": 203,
+        "ai": 1,
+        "battle_type": "Singles",
+        "reward_item": "",
+        "form": 1,
+        "item": "-",
+        "ivs": {
+          "hp": 1,
+          "at": 1,
+          "df": 1,
+          "sa": 1,
+          "sd": 1,
+          "sp": 1
+        },
+        "nature": "Lonely",
+        "moves": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sub_index": 0,
+        "ability": "Shed Skin",
+        "evs": {
+          "df": 0
+        }
+      },
+      "Lvl 14 Bug Catcher Donald 2": {
+        "level": 14,
+        "tr_id": 203,
+        "ai": 1,
+        "battle_type": "Singles",
+        "reward_item": "",
+        "form": 2,
+        "item": "-",
+        "ivs": {
+          "hp": 1,
+          "at": 1,
+          "df": 1,
+          "sa": 1,
+          "sd": 1,
+          "sp": 1
+        },
+        "nature": "Lonely",
+        "moves": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sub_index": 1,
+        "ability": "Shed Skin",
+        "evs": {
+          "df": 0
+        }
       }
     },
     "Bidoof": {
@@ -67688,7 +67746,7 @@ backup_data = {
         }
       }
     },
-    " ": {
+    "Shellos-East": {
       "Lvl 25 Tuber Jared 1": {
         "level": 25,
         "tr_id": 107,
@@ -67743,122 +67801,6 @@ backup_data = {
         ],
         "sub_index": 1,
         "ability": "Sticky Hold",
-        "evs": {
-          "df": 0
-        }
-      },
-      "Lvl 14 Bug Catcher Donald 1": {
-        "level": 14,
-        "tr_id": 203,
-        "ai": 1,
-        "battle_type": "Singles",
-        "reward_item": "",
-        "form": 1,
-        "item": "-",
-        "ivs": {
-          "hp": 1,
-          "at": 1,
-          "df": 1,
-          "sa": 1,
-          "sd": 1,
-          "sp": 1
-        },
-        "nature": "Lonely",
-        "moves": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "sub_index": 0,
-        "ability": "Shed Skin",
-        "evs": {
-          "df": 0
-        }
-      },
-      "Lvl 14 Bug Catcher Donald 2": {
-        "level": 14,
-        "tr_id": 203,
-        "ai": 1,
-        "battle_type": "Singles",
-        "reward_item": "",
-        "form": 2,
-        "item": "-",
-        "ivs": {
-          "hp": 1,
-          "at": 1,
-          "df": 1,
-          "sa": 1,
-          "sd": 1,
-          "sp": 1
-        },
-        "nature": "Lonely",
-        "moves": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "sub_index": 1,
-        "ability": "Shed Skin",
-        "evs": {
-          "df": 0
-        }
-      },
-      "Lvl 24 Beauty Devon 1": {
-        "level": 24,
-        "tr_id": 491,
-        "ai": 1,
-        "battle_type": "Singles",
-        "reward_item": "",
-        "form": 1,
-        "item": "-",
-        "ivs": {
-          "hp": 0,
-          "at": 0,
-          "df": 0,
-          "sa": 0,
-          "sd": 0,
-          "sp": 0
-        },
-        "nature": "Jolly",
-        "moves": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "sub_index": 1,
-        "ability": "Anticipation",
-        "evs": {
-          "df": 0
-        }
-      },
-      "Lvl 24 Beauty Devon 2": {
-        "level": 24,
-        "tr_id": 491,
-        "ai": 1,
-        "battle_type": "Singles",
-        "reward_item": "",
-        "form": 2,
-        "item": "-",
-        "ivs": {
-          "hp": 0,
-          "at": 0,
-          "df": 0,
-          "sa": 0,
-          "sd": 0,
-          "sp": 0
-        },
-        "nature": "Jolly",
-        "moves": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "sub_index": 2,
-        "ability": "Anticipation",
         "evs": {
           "df": 0
         }
@@ -67920,7 +67862,71 @@ backup_data = {
         "evs": {
           "df": 0
         }
-      },
+      }
+    },
+    "Wormadam-Sandy": {
+      "Lvl 24 Beauty Devon 1": {
+        "level": 24,
+        "tr_id": 491,
+        "ai": 1,
+        "battle_type": "Singles",
+        "reward_item": "",
+        "form": 1,
+        "item": "-",
+        "ivs": {
+          "hp": 0,
+          "at": 0,
+          "df": 0,
+          "sa": 0,
+          "sd": 0,
+          "sp": 0
+        },
+        "nature": "Jolly",
+        "moves": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sub_index": 1,
+        "ability": "Anticipation",
+        "evs": {
+          "df": 0
+        }
+      }
+    },
+    "Wormadam-Trash": {
+      "Lvl 24 Beauty Devon 2": {
+        "level": 24,
+        "tr_id": 491,
+        "ai": 1,
+        "battle_type": "Singles",
+        "reward_item": "",
+        "form": 2,
+        "item": "-",
+        "ivs": {
+          "hp": 0,
+          "at": 0,
+          "df": 0,
+          "sa": 0,
+          "sd": 0,
+          "sp": 0
+        },
+        "nature": "Jolly",
+        "moves": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "sub_index": 2,
+        "ability": "Anticipation",
+        "evs": {
+          "df": 0
+        }
+      }
+    },
+    "Gastrodon-East": {
       "Lvl 51 Tuber Jared3 1": {
         "level": 51,
         "tr_id": 772,
