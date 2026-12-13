@@ -1050,7 +1050,7 @@ function getImportedSpeciesMatchesFromHeader(headerLine, importOptions) {
 		}
 		var candidate = checkExeptions(rawCandidate, importOptions);
 		candidate = resolveRadicalRedGenderedSpeciesName(candidate, headerInfo.gender, importOptions);
-		if (importSpecies[candidate] !== undefined) {
+		if (candidate && importSpecies[candidate] !== undefined) {
 			matches.push({
 				index: i,
 				speciesName: candidate,

@@ -2076,7 +2076,9 @@ function loadPoksData() {
     if (settings.customPoks == 1) {
         for (pok in poksData) {
             var pok_id = cleanString(pok)
-            const importedName = TITLE === "Hardlove Gold" && poksData[pok]?.name || pok
+            if (!pok_id) continue;
+            const nameOverride = poksData[pok]?.name
+            const importedName = TITLE === "Hardlove Gold" && typeof nameOverride === "string" && nameOverride.trim() || pok
 
             if (typeof SPECIES_BY_ID[gen][pok_id] === "undefined" || SPECIES_BY_ID[gen][pok_id].name != importedName) {
 
@@ -2440,6 +2442,12 @@ function addPokewebEffectOptions(data) {
     });
 }
 
+function removeBlankSpeciesKeys(speciesMap) {
+    for (const name of Object.keys(speciesMap || {})) {
+        if (!name.trim()) delete speciesMap[name];
+    }
+}
+
 function loadDataSource(data) {
     const pokewebRules = data?.pokewebBattleRules;
     if (pokewebRules?.version === 1) {
@@ -2478,7 +2486,8 @@ function loadDataSource(data) {
 
         if (data.poks_replacements) {
             hasPokReplacements = true
-            pok_subs = data.poks_replacements
+            pok_subs = Object.fromEntries(Object.entries(data.poks_replacements)
+                .filter(([name, replacement]) => name.trim() && typeof replacement === "string" && replacement.trim()))
         }
 
 
@@ -2494,6 +2503,8 @@ function loadDataSource(data) {
         }
     }
 
+    removeBlankSpeciesKeys(data.poks)
+    removeBlankSpeciesKeys(setdex)
     TR_NAMES = get_trainer_names()
     if ('move_replacements' in data) {
         CHANGES = data['move_replacements']

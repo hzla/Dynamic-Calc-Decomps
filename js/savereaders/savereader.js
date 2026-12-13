@@ -1662,11 +1662,8 @@ function getSaveSyncSpeciesName(speciesNameOverride=false) {
         return speciesNameOverride;
     }
 
-    if (!$('.set-selector')[0] || !$('.set-selector')[0].value) {
-        return "";
-    }
-
-    return $('.set-selector')[0].value.split("(")[0].trim();
+    var setId = $('#p1 input.set-selector').val();
+    return (setId || "").split(" (", 1)[0].trim();
 }
 
 function hasWritableDsSaveForCurrentSelection(speciesNameOverride=false) {
@@ -1753,13 +1750,14 @@ function updatePKMNLevel(decryptedData, expIndex, expTable, level, edge=false, s
         var selected = speciesName || getSaveSyncSpeciesName()
         changelog += `<p>${selected} edged to level ${level + 1}</p>`    
     } else {
-        level = level - 1
-        var desiredExp = expTable[level]
+        var desiredExp = expTable[level - 1]
         if (!Number.isFinite(desiredExp)) {
             throw new Error("Cannot update Pokemon level: target EXP is unavailable.");
         }
-        if (parseInt($('#levelL1').val()) != currentLvl) {
-            console.log("updating level to " + $('#levelL1').val())
+        var storedExp = ((decryptedData[expIndex + 1] << 16) | decryptedData[expIndex]) >>> 0
+        var nextLevelExp = expTable[level]
+        if (storedExp < desiredExp || (Number.isFinite(nextLevelExp) && storedExp >= nextLevelExp)) {
+            console.log("updating level to " + level)
             decryptedData[expIndex] = desiredExp & 0xFFFF
             decryptedData[expIndex + 1] = (desiredExp >>> 16) & 0xFFFF  
         }
@@ -1783,6 +1781,9 @@ function resolveDsSaveMoveId(moveName, titleMoveChanges, moveNames) {
     }
 
     var storedMoveName = String(moveName || "").trim()
+    if (storedMoveName === "(No Move)") {
+        return 0
+    }
     var normalizedMoveName = normalizeDsSaveMoveName(storedMoveName)
     if (titleMoveChanges && typeof titleMoveChanges === "object" && normalizedMoveName) {
         for (var originalMoveName in titleMoveChanges) {
@@ -1862,7 +1863,7 @@ function updatePKMNProps(decryptedData, expIndex, movesIndex) {
 
     var titleMoveChanges = typeof getMoveChangesForTitle === "function" ? getMoveChangesForTitle(TITLE) : (moveChanges[TITLE] || {})
     for (let moveID = 0;moveID<4;moveID++) {
-        var move_name = $(`.move${moveID + 1} .select2-container`).first().text().trim()
+        var move_name = $(`#p1 .move${moveID + 1} select.move-selector`).val()
         var move_index = resolveDsSaveMoveId(move_name, titleMoveChanges, sav_move_names)
         if (move_index > -1) {
             decryptedData[movesIndex + moveID] = move_index

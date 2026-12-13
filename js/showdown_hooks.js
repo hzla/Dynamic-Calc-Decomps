@@ -232,8 +232,6 @@ $(document).ready(function() {
 
         get_box()
         refreshBoxDisplaySafely()
-
-        currentLvl = parseInt($('#levelL1').val())
     }
 
     $(document).on('blur', 'input, select', function() {
