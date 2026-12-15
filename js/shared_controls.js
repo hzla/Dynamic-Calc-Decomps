@@ -34,6 +34,48 @@ localStorage.boxspriteindex = 1
 }
 sprite_style = boxSprites[parseInt(localStorage.boxspriteindex)]
 
+// Battle sprites are animated GIFs in img/front and img/back. With the "Animated Sprites" setting off
+// (localStorage.stillSprites == "1") they come from img/front-still and img/back-still instead: each GIF's first
+// frame as a PNG, made by scripts/make_still_sprites.py.
+function areBattleSpritesStill() {
+	return localStorage.stillSprites === "1";
+}
+
+function battleSpriteFolder(folder) {
+	return areBattleSpritesStill() ? folder + "-still" : folder;
+}
+
+function battleSpriteSuffix() {
+	return areBattleSpritesStill() ? "png" : "gif";
+}
+
+var BATTLE_SPRITE_PATH = /\/img\/(front|back)(?:-still)?\/([^\/?#]+)\.(?:gif|png)(?=$|[?#])/;
+
+// Point the sprite globals and every battle sprite on the page at the current setting.
+function applyBattleSpriteMotion() {
+	var still = areBattleSpritesStill();
+	document.documentElement.classList.toggle("still-sprites", still);
+	trainerSprites = battleSpriteFolder("front");
+	playerSprites = battleSpriteFolder("back");
+	suffix = battleSpriteSuffix();
+	$("img.poke-sprite").each(function () {
+		var src = this.getAttribute("src") || "";
+		var next = src.replace(BATTLE_SPRITE_PATH, function (match, folder, name) {
+			return "/img/" + battleSpriteFolder(folder) + "/" + name + "." + battleSpriteSuffix();
+		});
+		if (next !== src) this.setAttribute("src", next);
+	});
+}
+
+// A sprite added after the stills were made has no still yet: show its GIF rather than a broken image.
+document.addEventListener("error", function (event) {
+	var img = event.target;
+	if (!img || img.tagName !== "IMG" || !img.classList.contains("poke-sprite")) return;
+	var src = img.getAttribute("src") || "";
+	var match = src.match(/\/img\/(front|back)-still\/([^\/?#]+)\.png/);
+	if (match) img.setAttribute("src", src.replace(match[0], "/img/" + match[1] + "/" + match[2] + ".gif"));
+}, true);
+
 function startsWith(string, target) {
 	return (string || '').slice(0, target.length) === target;
 }
@@ -4642,14 +4684,14 @@ function refreshCalcControls() {
 	} 
 
 		if ((settings.damageGen <= 5 && settings.switchIn < 10 && !(typeof TITLE === "string" && TITLE.includes("Platinum Redux"))) || TITLE.includes("Lumi")) {
-		trainerSprites = "front"
-		playerSprites = "back"
-		suffix = "gif"
+		trainerSprites = battleSpriteFolder("front")
+		playerSprites = battleSpriteFolder("back")
+		suffix = battleSpriteSuffix()
 	} else {
-		trainerSprites = "front"
-		playerSprites = "back"
+		trainerSprites = battleSpriteFolder("front")
+		playerSprites = battleSpriteFolder("back")
 		$('.poke-sprite').css('background', 'none')
-		suffix = "gif"
+		suffix = battleSpriteSuffix()
 	}
 	console.log(`Initializing Calc with moves from gen ${g} and mechanics from gen ${settings.damageGen}`)
 	$("#gen" + g).prop("checked", true);

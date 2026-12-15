@@ -234,6 +234,7 @@
     }
 
     function playStill(event) {
+        if (document.documentElement.classList.contains("still-sprites")) return;
         var host = event.target && event.target.closest ? event.target.closest(".g5-anim-host") : null;
         var anim = host ? host.querySelector("img.g5-anim[data-src]:not([src])") : null;
         if (!anim) return;

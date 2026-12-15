@@ -260,6 +260,9 @@ function performCalculations() {
 	if (typeof PlatinumMoveAiPreviewUI !== "undefined" && PlatinumMoveAiPreviewUI.refresh) {
 		PlatinumMoveAiPreviewUI.refresh();
 	}
+	if (typeof queueBoxMatchupRefreshIfChanged === "function") {
+		queueBoxMatchupRefreshIfChanged();
+	}
 
 }
 

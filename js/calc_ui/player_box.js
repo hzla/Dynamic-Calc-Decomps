@@ -46,9 +46,25 @@ var BOX_DAMAGE_SORT_KEYS = {
     damage_dealt: true,
     damage_taken: true
 }
+// Metrics per matchup fingerprint. The box and the enemy preview each have their own fingerprint, so a few are kept:
+// with one slot, refreshing one threw away the other's results every time.
 var BOX_MATCHUP_METRICS_CACHE = {
-    fingerprint: null,
-    metricsBySetId: {}
+    order: [],
+    byFingerprint: {}
+}
+var BOX_MATCHUP_CACHE_LIMIT = 6
+
+function getBoxMatchupMetricsBucket(fingerprint) {
+    var bucket = BOX_MATCHUP_METRICS_CACHE.byFingerprint[fingerprint]
+    if (bucket) {
+        return bucket
+    }
+    bucket = BOX_MATCHUP_METRICS_CACHE.byFingerprint[fingerprint] = {}
+    BOX_MATCHUP_METRICS_CACHE.order.push(fingerprint)
+    while (BOX_MATCHUP_METRICS_CACHE.order.length > BOX_MATCHUP_CACHE_LIMIT) {
+        delete BOX_MATCHUP_METRICS_CACHE.byFingerprint[BOX_MATCHUP_METRICS_CACHE.order.shift()]
+    }
+    return bucket
 }
 var BOX_MATCHUP_HIGHLIGHT_CLASSES = 'faster killer defender ohko mb-ohko ohkod mb-ohkod'
 var ENEMY_PREVIEW_BOX_FILTER_STORAGE_KEY = 'enemyPreviewBoxrolls'
@@ -380,6 +396,22 @@ function getBoxInputFingerprint(selector) {
     }).get().join("|")
 }
 
+// Everything on the page that changes a box matchup: both panels, the field, and the speed badge and opening
+// conditions wherever they sit.
+function getBoxMatchupInputsFingerprint() {
+    return [
+        localStorage.customsets || "",
+        String(settings && settings.damageGen),
+        String($('#filter-move').val() || ""),
+        String($('#adv-boxrolls').prop('checked')),
+        String($('#SpeL').prop('checked')),
+        getBoxInputFingerprint('#p1'),
+        getBoxInputFingerprint('#p2'),
+        getBoxInputFingerprint('.field-info'),
+        getBoxInputFingerprint('#pokeweb-opening-global, #pokeweb-opening-side-l, #pokeweb-opening-side-r')
+    ].join("::")
+}
+
 function getBoxMatchupContextOptions() {
     var opponentInfo = $("#p2")
     if (!opponentInfo.length) {
@@ -406,16 +438,12 @@ function getBoxMatchupContextOptions() {
 
     return {
         fingerprint: [
-            localStorage.customsets || "",
+            "box",
             $('.opposing.set-selector').first().val() || "",
-            String(settings && settings.damageGen),
-            String($('#filter-move').val() || ""),
-            String($('#adv-boxrolls').prop('checked')),
-            getBoxInputFingerprint('#p1'),
-            getBoxInputFingerprint('#p2'),
-            getBoxInputFingerprint('.field-info')
+            getBoxMatchupInputsFingerprint()
         ].join("::"),
         opponent: opponent,
+        opponentIsPlayer: false,
         p1field: p1field,
         p2field: p2field,
         opponentCurrentHp: opponentCurrentHp,
@@ -473,16 +501,11 @@ function getEnemyPreviewBoxMatchupContextOptions() {
     return {
         fingerprint: [
             "enemy-preview",
-            localStorage.customsets || "",
             $('.player.set-selector').first().val() || "",
-            String(settings && settings.damageGen),
-            String($('#filter-move').val() || ""),
-            String($('#adv-boxrolls').prop('checked')),
-            getBoxInputFingerprint('#p1'),
-            getBoxInputFingerprint('#p2'),
-            getBoxInputFingerprint('.field-info')
+            getBoxMatchupInputsFingerprint()
         ].join("::"),
         opponent: player,
+        opponentIsPlayer: true,
         p1field: enemyField,
         p2field: playerField,
         opponentCurrentHp: playerCurrentHp,
@@ -578,7 +601,12 @@ function refreshEnemyPreviewBoxFiltersSafely() {
     }
 }
 
-function getBoxMatchupSpeed(pokemon, resultPokemon, side) {
+// The speed the calc's panel would show for this Pokémon in this matchup: the calc's final speed (stat stages, item,
+// ability, status, Tailwind, weather), then the player's speed badge and Mistralton's airborne boost, which
+// performCalculations adds on top. Both sides of a box matchup go through here, so a -1 Speed foe or a Scarf
+// changes the borders the same way it changes the panel.
+function getBoxMatchupSpeed(pokemon, resultPokemon, isPlayerSide) {
+    var source = resultPokemon && resultPokemon.stats ? resultPokemon : pokemon
     var speed = Number(resultPokemon && resultPokemon.stats && resultPokemon.stats.spe)
     if (!Number.isFinite(speed)) {
         speed = Number(pokemon && pokemon.stats && pokemon.stats.spe)
@@ -587,8 +615,11 @@ function getBoxMatchupSpeed(pokemon, resultPokemon, side) {
         speed = Number(pokemon && pokemon.rawStats && pokemon.rawStats.spe) || 0
     }
 
-    if (settings && settings.damageGen == 3 && side && side.isBadgeSpeed) {
+    if (isPlayerSide && $('#SpeL').prop('checked')) {
         speed = Math.floor(speed * 1.1)
+    }
+    if ($('#mistralton').prop('checked') && typeof isAirborne === "function" && source && typeof source.hasItem === "function" && isAirborne(source)) {
+        speed = Math.floor(speed * 1.5)
     }
 
     return speed
@@ -807,6 +838,29 @@ function createFallbackBoxMatchupMetrics(setId) {
     }
 }
 
+// How many tiles the box's first row holds at its current width (6 while the box isn't laid out, as on another tab).
+function getBoxFirstRowCount(container) {
+    var element = container[0]
+    if (!element || element.offsetParent === null) {
+        return 6
+    }
+    var firstTop = null
+    var count = 0
+    container.children('.box-sort-card').each(function() {
+        if (this.offsetParent === null) {
+            return
+        }
+        if (firstTop === null) {
+            firstTop = this.offsetTop
+        }
+        if (Math.abs(this.offsetTop - firstTop) > 2) {
+            return false
+        }
+        count += 1
+    })
+    return count || 6
+}
+
 function updateFeaturedBoxResults(selector, sortValueMap) {
     var container = $(selector)
     var cards = container.children('.box-sort-card')
@@ -814,10 +868,14 @@ function updateFeaturedBoxResults(selector, sortValueMap) {
     cards.find('.box-sort-metric').text('')
 
     if (!isFeaturedBoxSortKey(BOX_SORT_STATE.key)) {
+        container.removeAttr('data-featured-count')
         return
     }
 
-    cards.slice(0, 6).each(function() {
+    // Every tile in the first row shows its value, however many tiles the row fits.
+    var featuredCount = getBoxFirstRowCount(container)
+    container.attr('data-featured-count', featuredCount)
+    cards.filter(function() { return this.style.display !== 'none' }).slice(0, featuredCount).each(function() {
         var setId = $(this).attr('data-set-id')
         var sortValue = sortValueMap && Object.prototype.hasOwnProperty.call(sortValueMap, setId)
             ? sortValueMap[setId]
@@ -838,18 +896,14 @@ function getBoxMatchupMetrics(setId, options) {
         return fallbackMetrics
     }
 
-    if (BOX_MATCHUP_METRICS_CACHE.fingerprint !== options.fingerprint) {
-        BOX_MATCHUP_METRICS_CACHE.fingerprint = options.fingerprint
-        BOX_MATCHUP_METRICS_CACHE.metricsBySetId = {}
-    }
-
-    if (BOX_MATCHUP_METRICS_CACHE.metricsBySetId[setId]) {
-        return BOX_MATCHUP_METRICS_CACHE.metricsBySetId[setId]
+    var cachedMetrics = getBoxMatchupMetricsBucket(options.fingerprint)
+    if (cachedMetrics[setId]) {
+        return cachedMetrics[setId]
     }
 
     var mon = normalizeBoxAbilityForCalc(createPokemon(setId))
     if (!mon || !Array.isArray(mon.types) || !mon.types[0]) {
-        BOX_MATCHUP_METRICS_CACHE.metricsBySetId[setId] = fallbackMetrics
+        cachedMetrics[setId] = fallbackMetrics
         return fallbackMetrics
     }
 
@@ -860,7 +914,10 @@ function getBoxMatchupMetrics(setId, options) {
     var results = calculateAllMoves(settings.damageGen, options.opponent, options.p2field, mon, options.p1field, false)
     var opposingResults = results[0] || []
     var playerResults = results[1] || []
-    var monSpeed = getBoxMatchupSpeed(mon, playerResults[0] && playerResults[0].attacker, options.p1field && options.p1field.attackerSide)
+    var monSpeed = getBoxMatchupSpeed(mon, playerResults[0] && playerResults[0].attacker, !options.opponentIsPlayer)
+    var opponentSpeed = opposingResults[0] && opposingResults[0].attacker
+        ? getBoxMatchupSpeed(options.opponent, opposingResults[0].attacker, !!options.opponentIsPlayer)
+        : options.opponentSpeed
     var matchingMoveCount = 0
     var hasUnsafeTakenMove = false
     var metrics = {
@@ -871,7 +928,8 @@ function getBoxMatchupMetrics(setId, options) {
         bestMinDealtMove: "",
         worstMaxTakenPercent: null,
         worstMaxTakenMove: "",
-        faster: monSpeed > options.opponentSpeed,
+        opponentSpeed: opponentSpeed,
+        faster: monSpeed > opponentSpeed,
         killer: false,
         defender: false,
         ohko: false,
@@ -942,7 +1000,7 @@ function getBoxMatchupMetrics(setId, options) {
         metrics.defender = true
     }
 
-    BOX_MATCHUP_METRICS_CACHE.metricsBySetId[setId] = metrics
+    cachedMetrics[setId] = metrics
     return metrics
 }
 
@@ -1060,7 +1118,16 @@ function maybeShowBoxDamageTooltip(event) {
     updateBoxDamageTooltipPosition(event)
 }
 
+var BOX_MATCHUP_LAST_REFRESH = null
+
+function getBoxMatchupRefreshKey() {
+    return [isBoxFilterVisible(), BOX_SORT_STATE.key, $('#min-dealt').val(), $('#max-taken').val(),
+        $('.opposing.set-selector').first().val() || "", $('.player.set-selector').first().val() || "",
+        getBoxMatchupInputsFingerprint()].join("::")
+}
+
 function refreshBoxDisplay() {
+    BOX_MATCHUP_LAST_REFRESH = getBoxMatchupRefreshKey()
     hideBoxDamageTooltip()
     if ($('#player-poks-filter:visible').length > 0) {
         box_rolls()
@@ -1091,6 +1158,46 @@ function queueBoxMatchupRefresh() {
         BOX_MATCHUP_REFRESH_TIMEOUT = null
         refreshBoxDisplaySafely()
     }, 0)
+}
+
+// After every recalculation: when the box shows matchup borders or a damage sort and anything that feeds them has
+// changed (the foe's stages, item, status or HP, the field, either set), redraw them. Debounced so typing in a field
+// or a burst of changes redraws once.
+var BOX_MATCHUP_AUTO_REFRESH_TIMEOUT = null
+function queueBoxMatchupRefreshIfChanged() {
+    if (BOX_MATCHUP_AUTO_REFRESH_TIMEOUT !== null) {
+        clearTimeout(BOX_MATCHUP_AUTO_REFRESH_TIMEOUT)
+    }
+    BOX_MATCHUP_AUTO_REFRESH_TIMEOUT = setTimeout(function() {
+        BOX_MATCHUP_AUTO_REFRESH_TIMEOUT = null
+        if (!isBoxFilterVisible() && !isDamageBoxSortKey(BOX_SORT_STATE.key)) {
+            return
+        }
+        if (getBoxMatchupRefreshKey() === BOX_MATCHUP_LAST_REFRESH) {
+            return
+        }
+        refreshBoxDisplaySafely()
+    }, 60)
+}
+
+// A wider or narrower box fits a different number of tiles in its first row: relabel them, without sorting again.
+if (typeof ResizeObserver !== "undefined") {
+    var BOX_FEATURED_RESIZE = new ResizeObserver(function(entries) {
+        entries.forEach(function(entry) {
+            var container = $(entry.target)
+            if (!isFeaturedBoxSortKey(BOX_SORT_STATE.key)) {
+                return
+            }
+            if (String(getBoxFirstRowCount(container)) !== container.attr('data-featured-count')) {
+                updateFeaturedBoxResults(entry.target, null)
+            }
+        })
+    })
+    $(function() {
+        $('.player-poks, .player-megas').each(function() {
+            BOX_FEATURED_RESIZE.observe(this)
+        })
+    })
 }
 
 $(document).on('change', '#enemy-preview-boxrolls', function() {

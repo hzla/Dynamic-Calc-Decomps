@@ -1061,10 +1061,10 @@ $(document).ready(function() {
         }
     })
 
+    // Box borders and damage sorts follow every change to either panel or the field (performCalculations also queues
+    // this; inputs that don't trigger a recalculation are caught here). Nothing is redrawn unless something changed.
     $(document).on('change', '#p1 input, #p1 select, #p2 input, #p2 select, .field-info input, .field-info select', function() {
-        if (isDamageBoxSortKey(BOX_SORT_STATE.key) && $('#player-poks-filter:visible').length === 0) {
-            get_box()
-        }
+        queueBoxMatchupRefreshIfChanged()
     })
 
     $(document).on('blur', '#max-taken, #min-dealt', refreshBoxDisplaySafely)

@@ -320,6 +320,8 @@ function setSettingsTogglesFromLocalStorage() {
         $('#toggle-dex-species-modal input').prop('checked', true)
     }
 
+    $('#toggle-animated-sprites input').prop('checked', localStorage.stillSprites != '1')
+
     if (localStorage.showAbilitySlot == '1') {
         $('#toggle-show-ability-slot input').prop('checked', true)
     }
@@ -713,6 +715,13 @@ $('#toggle-battle-notes .slider').click(function(){
 
 $('#toggle-hl-moves .slider').click(function(){
     localStorage.highlightMoves = (parseInt(localStorage.highlightMoves) + 1) % 2   
+})
+
+$('#toggle-animated-sprites input').on('change', function(){
+    localStorage.stillSprites = $(this).prop('checked') ? '0' : '1'
+    if (typeof applyBattleSpriteMotion === "function") {
+        applyBattleSpriteMotion()
+    }
 })
 
 $('#toggle-dex-species-modal .slider').click(function(){

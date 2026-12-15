@@ -3337,12 +3337,12 @@ table td {
 
 .box-sort-card.featured {
     margin-bottom: 8px;
-    padding-top: 22px;
+    padding-top: 26px;
 }
 
 .box-sort-card.featured .box-sort-metric {
     position: absolute;
-    top: 8px;
+    top: 6px;
     left: 50%;
     transform: translateX(-50%);
     display: block;
@@ -3350,7 +3350,8 @@ table td {
     padding: 2px 6px;
     border-radius: 999px;
     text-align: center;
-    font-size: 11px;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -7080,7 +7081,7 @@ table.field {
         top: 0;
         width: 52px;
         padding: 1px 3px;
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.1;
     }
 

@@ -1432,15 +1432,15 @@ html.gen5ui #calculator-view .player-poks .box-sort-metric {
   display: none;
 }
 
-/* The first six after a stat or damage sort carry their value on a plate above the tile; every tile sits at the foot
-   of its row, so the rest of the top row lines up with them. */
+/* After a stat or damage sort, every tile in the first row carries its value on a plate above it; every tile sits at
+   the foot of its row, so the row lines up. */
 html.gen5ui #calculator-view .player-poks .box-sort-card {
   align-self: end;
 }
 
 html.gen5ui #calculator-view .player-poks .box-sort-card.featured {
   position: relative;
-  padding-top: 17px;
+  padding-top: 21px;
 }
 
 html.gen5ui #calculator-view .player-poks .box-sort-card.featured .box-sort-metric {
@@ -1450,13 +1450,13 @@ html.gen5ui #calculator-view .player-poks .box-sort-card.featured .box-sort-metr
   right: 0;
   display: block;
   width: auto;
-  height: 15px;
+  height: 19px;
   padding: 0 2px;
   border-radius: 0;
   transform: none;
   background: var(--g5-ground);
   color: var(--g5-selected);
-  font: 600 11px/15px var(--g5-font);
+  font: 700 14px/19px var(--g5-font);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -3515,6 +3515,11 @@ html.gen5ui .g5-pop-name {
     padding: 0;
   }
 
+  /* Room for the value plate, so it sits above the sprite rather than over it. */
+  html.gen5ui #calculator-view .panel-wrapper.mobile-dual-panel-layout #p1 .trainer-pok-list.player-poks .box-sort-card.featured {
+    padding-top: 21px;
+  }
+
   html.gen5ui #calculator-view .panel-wrapper.mobile-dual-panel-layout #p1 .player-poks .box-sort-card img.trainer-pok.left-side {
     width: 100%;
     height: 34px;
@@ -3897,6 +3902,10 @@ html.g5-tabs .g5-anim-host:is(:hover, :focus-visible):has(.g5-anim.g5-ready) .g5
   html.g5-tabs .g5-anim-host .g5-anim.g5-ready { display: none; }
   html.g5-tabs .g5-anim-host .g5-still { visibility: visible !important; }
 }
+
+/* "Animated Sprites" off: hovering a sprite keeps its still frame. */
+html.g5-tabs.still-sprites .g5-anim-host .g5-anim.g5-ready { display: none; }
+html.g5-tabs.still-sprites .g5-anim-host .g5-still { visibility: visible !important; }
 
 html.g5-tabs :is(#box-view .g5-box-item, #fragsheet-shell .battle-team-item) {
   position: absolute;
