@@ -140,8 +140,9 @@
 
     // The Gen 5 UI (css/gen5.css) draws battles as rows in a panel per split, the team with still sprites and the
     // battle screen's move buttons, and words a few labels differently. The classic markup is unchanged.
+    // The Battle Log is always in the Gen 5 look (index.html sets html.g5-tabs), whichever look the calculator uses.
     function isGen5Ui() {
-        return document.documentElement.classList.contains("gen5ui");
+        return document.documentElement.classList.contains("g5-tabs");
     }
 
     function renderBattleLogMoveChip(moveName) {

@@ -89,8 +89,7 @@
             root.classList.remove("g5-band");
             unmountBand();
         }
-        applyTabs(on);
-        redrawTabs(on);
+        relabel(on, CALC_RELABELS);
         if (typeof displayParty === "function") {
             try {
                 displayParty();
@@ -101,11 +100,14 @@
     }
 
     // ---------- Box, Fragsheet and Battle Log ----------
+    // These tabs are always in this look (index.html sets html.g5-tabs); the setting changes the calculator only.
 
-    // Labels the Gen 5 UI words differently. The classic text comes back when it is turned off.
-    var RELABELS = [
+    // Labels the Gen 5 UI words differently. The calculator's come back when the setting is turned off.
+    var CALC_RELABELS = [
         // The crit toggle beside each move; its tooltip still spells it out.
-        ["#calculator-view .crit-btn", "C"],
+        ["#calculator-view .crit-btn", "C"]
+    ];
+    var RELABELS = [
         ["#box-search-input", "Search by name, move, ability or item", "placeholder"],
         [".box-stat-view-option[data-box-card-stat-view=\"base-stats\"]", "Base stats"],
         ["#box-clear-filters", "Clear filters"],
@@ -125,8 +127,8 @@
     var G5_STAT_TITLE = "Pick a Pokémon to see its battles";
     var moved = [];
 
-    function relabel(on) {
-        RELABELS.forEach(function (entry) {
+    function relabel(on, entries) {
+        (entries || RELABELS).forEach(function (entry) {
             document.querySelectorAll(entry[0]).forEach(function (element) {
                 var attribute = entry[2];
                 if (on) {
@@ -142,7 +144,7 @@
                 }
             });
         });
-        var statTitle = document.getElementById("stat-title");
+        var statTitle = entries ? null : document.getElementById("stat-title");
         if (statTitle) {
             if (on && statTitle.textContent === STAT_TITLE) statTitle.textContent = G5_STAT_TITLE;
             else if (!on && statTitle.textContent === G5_STAT_TITLE) statTitle.textContent = STAT_TITLE;
@@ -187,22 +189,6 @@
         relabel(on);
         loadHint(on);
         moveButtons(on);
-    }
-
-    // Each tab draws itself differently in the Gen 5 UI, so a switch redraws whichever have been drawn.
-    function redrawTabs(on) {
-        if (typeof window.renderBoxView === "function") window.renderBoxView(true);
-        if (typeof window.renderBattleLogView === "function" && document.getElementById("battle-log-container")) window.renderBattleLogView(true);
-        if (window.gridApi && typeof window.refreshTables === "function") {
-            try {
-                window.gridApi.setGridOption("rowHeight", on ? 56 : 80);
-                window.gridApi.setGridOption("headerHeight", on ? 34 : 40);
-                window.refreshTables();
-                window.gridApi.resetRowHeights();
-            } catch (error) {
-                // The grid may not be ready yet; it reads the setting when it is created.
-            }
-        }
     }
 
     // Still sprites: the Box and the Battle Log show each Pokémon's animated front sprite as a still (its first frame,
@@ -2646,9 +2632,10 @@
         watchPartyText();
         watchSwitchInfo();
         watchBand();
+        applyTabs(true);
         if (enabled()) {
             mountPickers();
-            applyTabs(true);
+            relabel(true, CALC_RELABELS);
             applyBand();
         }
         // Every calculation rewrites the results, so watching them catches set, move and nature changes alike.

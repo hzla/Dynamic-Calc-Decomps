@@ -1686,6 +1686,15 @@ function getDisplayedEnemyMovePP(pp) {
 	return Math.floor(ppNum * 1.6)
 }
 
+// Each move's accuracy in Fog (3/5 of normal) shows beside its PP only while Fog is the weather. Called after every
+// calculation as well as when a move changes, so it follows the weather however the weather was set.
+function syncFogAccuracyCells() {
+	var fogOn = $('#fog').prop('checked') === true
+	$('.move-acc')
+		.css('display', fogOn ? 'inline-block' : 'none')
+		.attr('title', fogOn ? "Accuracy in Fog (3/5 of the move's usual accuracy). A dash means the move never misses." : null)
+}
+
 function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 	if ($(moveObj).hasClass('bait-trigger')) {
 		return
@@ -1710,7 +1719,9 @@ function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 	if (typeof backup_moves != "undefined") {
 		backup_move = backup_moves[moveName] || backup_moves[cleanString(moveName)]
 		if (typeof backup_move != "undefined") {
-			moveAcc = backup_move.acc || 0
+			// Data files name the field acc or accuracy; anything that isn't a number (true, missing) never misses.
+			moveAcc = Number(backup_move.acc ?? backup_move.accuracy)
+			if (!Number.isFinite(moveAcc) || typeof (backup_move.acc ?? backup_move.accuracy) === "boolean") moveAcc = 0
 			fogAcc = parseInt(moveAcc * 0.6) 
 		}
 		
@@ -1742,11 +1753,7 @@ function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 		}	
 	}
 
-	if ($('#fog').prop('checked')) {
-		$('.move-acc').css('display', 'inline-block')
-	} else {
-		$('.move-acc').hide()
-	}
+	syncFogAccuracyCells()
 				
 	var m = moveName.match(HIDDEN_POWER_REGEX);
 	var pokeObj = $(moveObj).closest(".poke-info");

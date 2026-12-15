@@ -72,6 +72,7 @@ function isAirborne(mon) {
 
 function performCalculations() {
     if (!DEFAULTS_LOADED) return;
+    if (typeof syncFogAccuracyCells === 'function') syncFogAccuracyCells()
     if (typeof queuePokemonNullWanderingSpiritRefresh === 'function') queuePokemonNullWanderingSpiritRefresh()
 	var p1info = $("#p1");
 	var p2info = $("#p2");

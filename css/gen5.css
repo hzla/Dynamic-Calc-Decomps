@@ -1,7 +1,7 @@
 /*
  * Gen 5 UI: the calculator in the style of the Black 2 / White 2 battle screen, as in Pokeweb's Mastersheet Viewer.
- * Opt-in: everything here applies under html.gen5ui only (the "Gen 5 UI" setting, or ?gen5ui=1), so the usual look
- * is untouched when it is off. js/calc_ui/gen5_ui.js keeps the data-g5-* attributes current.
+ * Opt-in for the calculator: its rules apply under html.gen5ui only (the "Gen 5 UI" setting, or ?gen5ui=1), so the usual
+ * look is untouched when it is off. The Box, Fragsheet and Battle Log tabs are always in this look (html.g5-tabs). js/calc_ui/gen5_ui.js keeps the data-g5-* attributes current.
  *
  * The layout stays the calculator's own: moves and damage across the top with the result between them, then
  * Pokémon 1, the field with notes and import, and Pokémon 2. The art in img/gen5 is the game's, drawn by Pokeweb from
@@ -16,7 +16,8 @@
 @font-face { font-family: "G5 Menlo"; font-weight: 100 650; font-display: swap; src: local("Menlo-Regular"), local("Menlo Regular"), url("./fonts/dejavu-sans-mono-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "G5 Menlo"; font-weight: 651 1000; font-display: swap; src: local("Menlo-Bold"), local("Menlo Bold"), url("./fonts/dejavu-sans-mono-latin-700-normal.woff2") format("woff2"); }
 
-html.gen5ui {
+/* The palette and shapes. The Box, Fragsheet and Battle Log tabs use them in either look (html.g5-tabs). */
+html:is(.gen5ui, .g5-tabs) {
   --g5-black: #181818;
   --g5-ground: #202020;
   --g5-panel: #282828;
@@ -40,6 +41,9 @@ html.gen5ui {
   --g5-font: "G5 Menlo", Menlo, "DejaVu Sans Mono", monospace;
   --g5-hex: polygon(var(--cut, 7px) 0, calc(100% - var(--cut, 7px)) 0, 100% 50%, calc(100% - var(--cut, 7px)) 100%, var(--cut, 7px) 100%, 0 50%);
   --g5-hex-face: polygon(calc(var(--cut, 7px) - 1px) 0, calc(100% - var(--cut, 7px) + 1px) 0, 100% 50%, calc(100% - var(--cut, 7px) + 1px) 100%, calc(var(--cut, 7px) - 1px) 100%, 0 50%);
+}
+
+html.gen5ui {
   background: var(--g5-ground) url("../img/gen5/ui/grid-ground.svg");
   color-scheme: dark;
 }
@@ -244,6 +248,23 @@ html.gen5ui #calculator-view :is(#sync-lua, #sync-master) {
 html.gen5ui #calculator-view :is(#box-remove, #clearSets) {
   --edge: var(--g5-fight);
   --face: #3a1414;
+}
+
+/* Prev and Next step through the trainers: gold, like Battle Notes. */
+html.gen5ui #calculator-view .nav-tag:is(.prev, .next) {
+  --edge: var(--g5-bag);
+}
+
+/* Buttons that add something (+ Party, + Multi Battle Partner, + Team): green, as Pokeweb colours its add buttons. */
+html.gen5ui :is(#add-party-pok, #add-player-partner, #add-opposing-partner, #add-opposing-team) {
+  --edge: var(--g5-mon);
+  --face: var(--g5-ground);
+  color: #b8f090 !important;
+}
+
+html.gen5ui :is(#add-party-pok, #add-player-partner, #add-opposing-partner, #add-opposing-team):hover:not(:disabled) {
+  --edge: #a8f070;
+  --face: #1c3010;
 }
 
 /* ---------- Title bar and views ---------- */
@@ -585,24 +606,24 @@ html.gen5ui #calculator-view .move-result-group input:checked + label.btn {
   }
 }
 
-html.gen5ui [data-g5-type="normal"] { --l: url("../img/gen5/moves/normal-l.png") !important; --m: url("../img/gen5/moves/normal-m.png") !important; --r: url("../img/gen5/moves/normal-r.png") !important; }
-html.gen5ui [data-g5-type="fighting"] { --l: url("../img/gen5/moves/fighting-l.png") !important; --m: url("../img/gen5/moves/fighting-m.png") !important; --r: url("../img/gen5/moves/fighting-r.png") !important; }
-html.gen5ui [data-g5-type="flying"] { --l: url("../img/gen5/moves/flying-l.png") !important; --m: url("../img/gen5/moves/flying-m.png") !important; --r: url("../img/gen5/moves/flying-r.png") !important; }
-html.gen5ui [data-g5-type="poison"] { --l: url("../img/gen5/moves/poison-l.png") !important; --m: url("../img/gen5/moves/poison-m.png") !important; --r: url("../img/gen5/moves/poison-r.png") !important; }
-html.gen5ui [data-g5-type="ground"] { --l: url("../img/gen5/moves/ground-l.png") !important; --m: url("../img/gen5/moves/ground-m.png") !important; --r: url("../img/gen5/moves/ground-r.png") !important; }
-html.gen5ui [data-g5-type="rock"] { --l: url("../img/gen5/moves/rock-l.png") !important; --m: url("../img/gen5/moves/rock-m.png") !important; --r: url("../img/gen5/moves/rock-r.png") !important; }
-html.gen5ui [data-g5-type="bug"] { --l: url("../img/gen5/moves/bug-l.png") !important; --m: url("../img/gen5/moves/bug-m.png") !important; --r: url("../img/gen5/moves/bug-r.png") !important; }
-html.gen5ui [data-g5-type="ghost"] { --l: url("../img/gen5/moves/ghost-l.png") !important; --m: url("../img/gen5/moves/ghost-m.png") !important; --r: url("../img/gen5/moves/ghost-r.png") !important; }
-html.gen5ui [data-g5-type="steel"] { --l: url("../img/gen5/moves/steel-l.png") !important; --m: url("../img/gen5/moves/steel-m.png") !important; --r: url("../img/gen5/moves/steel-r.png") !important; }
-html.gen5ui [data-g5-type="fire"] { --l: url("../img/gen5/moves/fire-l.png") !important; --m: url("../img/gen5/moves/fire-m.png") !important; --r: url("../img/gen5/moves/fire-r.png") !important; }
-html.gen5ui [data-g5-type="water"] { --l: url("../img/gen5/moves/water-l.png") !important; --m: url("../img/gen5/moves/water-m.png") !important; --r: url("../img/gen5/moves/water-r.png") !important; }
-html.gen5ui [data-g5-type="grass"] { --l: url("../img/gen5/moves/grass-l.png") !important; --m: url("../img/gen5/moves/grass-m.png") !important; --r: url("../img/gen5/moves/grass-r.png") !important; }
-html.gen5ui [data-g5-type="electric"] { --l: url("../img/gen5/moves/electric-l.png") !important; --m: url("../img/gen5/moves/electric-m.png") !important; --r: url("../img/gen5/moves/electric-r.png") !important; }
-html.gen5ui [data-g5-type="psychic"] { --l: url("../img/gen5/moves/psychic-l.png") !important; --m: url("../img/gen5/moves/psychic-m.png") !important; --r: url("../img/gen5/moves/psychic-r.png") !important; }
-html.gen5ui [data-g5-type="ice"] { --l: url("../img/gen5/moves/ice-l.png") !important; --m: url("../img/gen5/moves/ice-m.png") !important; --r: url("../img/gen5/moves/ice-r.png") !important; }
-html.gen5ui [data-g5-type="dragon"] { --l: url("../img/gen5/moves/dragon-l.png") !important; --m: url("../img/gen5/moves/dragon-m.png") !important; --r: url("../img/gen5/moves/dragon-r.png") !important; }
-html.gen5ui [data-g5-type="dark"] { --l: url("../img/gen5/moves/dark-l.png") !important; --m: url("../img/gen5/moves/dark-m.png") !important; --r: url("../img/gen5/moves/dark-r.png") !important; }
-html.gen5ui [data-g5-type="fairy"] { --l: url("../img/gen5/moves/fairy-l.png") !important; --m: url("../img/gen5/moves/fairy-m.png") !important; --r: url("../img/gen5/moves/fairy-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="normal"] { --l: url("../img/gen5/moves/normal-l.png") !important; --m: url("../img/gen5/moves/normal-m.png") !important; --r: url("../img/gen5/moves/normal-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="fighting"] { --l: url("../img/gen5/moves/fighting-l.png") !important; --m: url("../img/gen5/moves/fighting-m.png") !important; --r: url("../img/gen5/moves/fighting-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="flying"] { --l: url("../img/gen5/moves/flying-l.png") !important; --m: url("../img/gen5/moves/flying-m.png") !important; --r: url("../img/gen5/moves/flying-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="poison"] { --l: url("../img/gen5/moves/poison-l.png") !important; --m: url("../img/gen5/moves/poison-m.png") !important; --r: url("../img/gen5/moves/poison-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="ground"] { --l: url("../img/gen5/moves/ground-l.png") !important; --m: url("../img/gen5/moves/ground-m.png") !important; --r: url("../img/gen5/moves/ground-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="rock"] { --l: url("../img/gen5/moves/rock-l.png") !important; --m: url("../img/gen5/moves/rock-m.png") !important; --r: url("../img/gen5/moves/rock-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="bug"] { --l: url("../img/gen5/moves/bug-l.png") !important; --m: url("../img/gen5/moves/bug-m.png") !important; --r: url("../img/gen5/moves/bug-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="ghost"] { --l: url("../img/gen5/moves/ghost-l.png") !important; --m: url("../img/gen5/moves/ghost-m.png") !important; --r: url("../img/gen5/moves/ghost-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="steel"] { --l: url("../img/gen5/moves/steel-l.png") !important; --m: url("../img/gen5/moves/steel-m.png") !important; --r: url("../img/gen5/moves/steel-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="fire"] { --l: url("../img/gen5/moves/fire-l.png") !important; --m: url("../img/gen5/moves/fire-m.png") !important; --r: url("../img/gen5/moves/fire-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="water"] { --l: url("../img/gen5/moves/water-l.png") !important; --m: url("../img/gen5/moves/water-m.png") !important; --r: url("../img/gen5/moves/water-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="grass"] { --l: url("../img/gen5/moves/grass-l.png") !important; --m: url("../img/gen5/moves/grass-m.png") !important; --r: url("../img/gen5/moves/grass-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="electric"] { --l: url("../img/gen5/moves/electric-l.png") !important; --m: url("../img/gen5/moves/electric-m.png") !important; --r: url("../img/gen5/moves/electric-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="psychic"] { --l: url("../img/gen5/moves/psychic-l.png") !important; --m: url("../img/gen5/moves/psychic-m.png") !important; --r: url("../img/gen5/moves/psychic-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="ice"] { --l: url("../img/gen5/moves/ice-l.png") !important; --m: url("../img/gen5/moves/ice-m.png") !important; --r: url("../img/gen5/moves/ice-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="dragon"] { --l: url("../img/gen5/moves/dragon-l.png") !important; --m: url("../img/gen5/moves/dragon-m.png") !important; --r: url("../img/gen5/moves/dragon-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="dark"] { --l: url("../img/gen5/moves/dark-l.png") !important; --m: url("../img/gen5/moves/dark-m.png") !important; --r: url("../img/gen5/moves/dark-r.png") !important; }
+html:is(.gen5ui, .g5-tabs) [data-g5-type="fairy"] { --l: url("../img/gen5/moves/fairy-l.png") !important; --m: url("../img/gen5/moves/fairy-m.png") !important; --r: url("../img/gen5/moves/fairy-r.png") !important; }
 
 /* The result line and its rolls beneath the moves, in one dark box. */
 @media (min-width: 961px) {
@@ -3542,7 +3563,8 @@ html.gen5ui .g5-pop-name {
 }
 
 /* ==========================================================================================================
- * Box, Fragsheet and Battle Log tabs.
+ * Box, Fragsheet and Battle Log tabs: always in this look, whichever look the calculator uses (index.html sets
+ * html.g5-tabs on every page load; the Gen 5 UI setting changes the calculator only).
  * The same parts as the calculator: one frame per panel, black title bars with a white rule, hexagonal command
  * buttons, the battle screen's move buttons and type labels, the game's button grid behind sprites. No rounded
  * corners, no shadows, no outlines inside a panel; groups are made with fills and spacing. Colours keep one
@@ -3550,8 +3572,23 @@ html.gen5ui .g5-pop-name {
  * Sprites are stills (js/calc_ui/gen5_ui.js draws each one's first frame) that animate only under the pointer.
  * ========================================================================================================== */
 
+/* Text in these tabs: the game's font and colour, as the whole page has them when the calculator is in this look. */
+html.g5-tabs :is(#box-view, #fragsheet-shell) {
+  color: var(--g5-text);
+  font-family: var(--g5-font);
+  font-variant-numeric: tabular-nums;
+}
+
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(input, select, textarea, button, label, legend, td, th, div, span, a) {
+  font-family: var(--g5-font);
+}
+
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(img.trainer-pok, img.poke-sprite, img.trainer-pok-item) {
+  image-rendering: pixelated;
+}
+
 /* Command buttons in these tabs. */
-html.gen5ui :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead) {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead) {
   --edge: var(--g5-menu-edge);
   --face: var(--g5-menu);
   position: relative;
@@ -3581,7 +3618,7 @@ html.gen5ui :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-sta
   transition: none;
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead)::before {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead)::before {
   content: "";
   position: absolute;
   inset: 2px;
@@ -3590,64 +3627,64 @@ html.gen5ui :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-sta
   clip-path: var(--g5-hex-face);
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead):hover {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :where(#box-clear-filters, .box-stat-view-option, .box-filter-btn, #g5-box-empty-action, .sheet-btn, #reset-sheet, #delete-enc, .tab, .battle-log-split-tab, .battle-log-toolbar-btn, .battle-team-edit-btn, .status-alive, .status-dead):hover {
   --face: #474766;
 }
 
 /* Small toggles: the sort, view and split choices, the sheet's status, the battle log's KO marks. */
-html.gen5ui :is(#box-view, #fragsheet-shell) :is(.box-filter-btn, .tab, .battle-log-split-tab, .battle-team-edit-btn, .status-alive, .status-dead) {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(.box-filter-btn, .tab, .battle-log-split-tab, .battle-team-edit-btn, .status-alive, .status-dead) {
   --cut: 6px;
   height: 24px;
   padding: 0 12px;
   font-size: 12px !important;
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) :is(.box-stat-view-option, .box-filter-btn, .tab, .battle-log-split-tab):not(.active) {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(.box-stat-view-option, .box-filter-btn, .tab, .battle-log-split-tab):not(.active) {
   color: var(--g5-label) !important;
   font-weight: 500 !important;
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) :is(.box-stat-view-option, .box-filter-btn, .tab, .battle-log-split-tab).active {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(.box-stat-view-option, .box-filter-btn, .tab, .battle-log-split-tab).active {
   --edge: var(--g5-menu-on-edge);
   --face: var(--g5-menu-on);
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) :is(#g5-box-empty-action, #import-sheet) {
+html.g5-tabs :is(#box-view, #fragsheet-shell) :is(#g5-box-empty-action, #import-sheet) {
   --edge: var(--g5-mon);
   --face: #1f3a14;
 }
 
-html.gen5ui #fragsheet-shell :is(#reload-box-battlelog, #sync-battle-log) {
+html.g5-tabs #fragsheet-shell :is(#reload-box-battlelog, #sync-battle-log) {
   --edge: var(--g5-run);
   --face: #0f3150;
 }
 
-html.gen5ui #fragsheet-shell :is(#reset-sheet, #delete-enc, #clear-save-file-battle-log, .status-dead) {
+html.g5-tabs #fragsheet-shell :is(#reset-sheet, #delete-enc, #clear-save-file-battle-log, .status-dead) {
   --edge: var(--g5-fight);
   --face: #3a1414;
 }
 
-html.gen5ui #fragsheet-shell :is(#reset-sheet, #delete-enc) {
+html.g5-tabs #fragsheet-shell :is(#reset-sheet, #delete-enc) {
   width: auto;
   min-width: 0;
 }
 
 /* Delete shows once a Pokémon is picked (the sheet sets it to display: block then). */
-html.gen5ui #fragsheet-shell #delete-enc:not([style*="block"]) {
+html.g5-tabs #fragsheet-shell #delete-enc:not([style*="block"]) {
   display: none !important;
 }
 
-html.gen5ui #fragsheet-shell #delete-enc[style*="block"] {
+html.g5-tabs #fragsheet-shell #delete-enc[style*="block"] {
   display: inline-flex !important;
 }
 
 /* ---------- Box ---------- */
 
-html.gen5ui #box-view {
+html.g5-tabs #box-view {
   padding: 0;
 }
 
-html.gen5ui #box-view #box-controls {
+html.g5-tabs #box-view #box-controls {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -3657,12 +3694,12 @@ html.gen5ui #box-view #box-controls {
   background: var(--g5-panel);
 }
 
-html.gen5ui #box-view .box-controls-search-row {
+html.g5-tabs #box-view .box-controls-search-row {
   gap: 10px;
   margin: 0;
 }
 
-html.gen5ui #box-view #box-search-input {
+html.g5-tabs #box-view #box-search-input {
   height: 32px;
   padding: 0 9px;
   border: 2px solid var(--g5-edge);
@@ -3672,16 +3709,16 @@ html.gen5ui #box-view #box-search-input {
   font: 400 14px/28px var(--g5-font);
 }
 
-html.gen5ui #box-view #box-search-input::placeholder {
+html.g5-tabs #box-view #box-search-input::placeholder {
   color: var(--g5-muted);
 }
 
-html.gen5ui #box-view #box-search-input:focus-visible {
+html.g5-tabs #box-view #box-search-input:focus-visible {
   outline: 2px solid var(--g5-text);
   outline-offset: 1px;
 }
 
-html.gen5ui #box-view .box-stat-view-toggle {
+html.g5-tabs #box-view .box-stat-view-toggle {
   display: flex;
   flex: 0 0 auto;
   gap: 2px;
@@ -3692,12 +3729,12 @@ html.gen5ui #box-view .box-stat-view-toggle {
   background: none;
 }
 
-html.gen5ui #box-view .box-stat-view-option + .box-stat-view-option {
+html.g5-tabs #box-view .box-stat-view-option + .box-stat-view-option {
   border-left: 0;
 }
 
 /* "Sort by" and "Type" label their rows; the choices wrap beside the label. */
-html.gen5ui #box-view :is(#box-sort-buttons, #box-type-filters) {
+html.g5-tabs #box-view :is(#box-sort-buttons, #box-type-filters) {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -3707,11 +3744,11 @@ html.gen5ui #box-view :is(#box-sort-buttons, #box-type-filters) {
   padding-left: 74px;
 }
 
-html.gen5ui #box-view #box-type-filters {
+html.g5-tabs #box-view #box-type-filters {
   gap: 6px;
 }
 
-html.gen5ui #box-view :is(#box-sort-buttons, #box-type-filters)::before {
+html.g5-tabs #box-view :is(#box-sort-buttons, #box-type-filters)::before {
   position: absolute;
   top: 0;
   left: 0;
@@ -3719,10 +3756,10 @@ html.gen5ui #box-view :is(#box-sort-buttons, #box-type-filters)::before {
   font: 400 13px/24px var(--g5-font);
 }
 
-html.gen5ui #box-view #box-sort-buttons::before { content: "Sort by"; }
-html.gen5ui #box-view #box-type-filters::before { content: "Type"; line-height: 28px; }
+html.g5-tabs #box-view #box-sort-buttons::before { content: "Sort by"; }
+html.g5-tabs #box-view #box-type-filters::before { content: "Type"; line-height: 28px; }
 
-html.gen5ui #box-view .box-type-filter {
+html.g5-tabs #box-view .box-type-filter {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -3737,23 +3774,23 @@ html.gen5ui #box-view .box-type-filter {
   transition: none;
 }
 
-html.gen5ui #box-view .box-type-filter:hover {
+html.g5-tabs #box-view .box-type-filter:hover {
   background: var(--g5-raised);
 }
 
-html.gen5ui #box-view .box-type-filter.active {
+html.g5-tabs #box-view .box-type-filter.active {
   outline: 2px solid var(--g5-text);
   outline-offset: -2px;
   background: var(--g5-menu-on);
   color: var(--g5-text);
 }
 
-html.gen5ui #box-view .box-type-filter-count {
+html.g5-tabs #box-view .box-type-filter-count {
   font: inherit;
 }
 
 /* The type labels are the game's own (img/gen5/types). */
-html.gen5ui .g5-box-type {
+html.g5-tabs .g5-box-type {
   display: inline-block;
   flex: none;
   width: 48px;
@@ -3762,38 +3799,38 @@ html.gen5ui .g5-box-type {
   image-rendering: pixelated;
 }
 
-html.gen5ui .g5-box-type[data-g5-type="normal"] { background-image: url("../img/gen5/types/normal.png"); }
-html.gen5ui .g5-box-type[data-g5-type="fire"] { background-image: url("../img/gen5/types/fire.png"); }
-html.gen5ui .g5-box-type[data-g5-type="water"] { background-image: url("../img/gen5/types/water.png"); }
-html.gen5ui .g5-box-type[data-g5-type="electric"] { background-image: url("../img/gen5/types/electric.png"); }
-html.gen5ui .g5-box-type[data-g5-type="grass"] { background-image: url("../img/gen5/types/grass.png"); }
-html.gen5ui .g5-box-type[data-g5-type="ice"] { background-image: url("../img/gen5/types/ice.png"); }
-html.gen5ui .g5-box-type[data-g5-type="fighting"] { background-image: url("../img/gen5/types/fighting.png"); }
-html.gen5ui .g5-box-type[data-g5-type="poison"] { background-image: url("../img/gen5/types/poison.png"); }
-html.gen5ui .g5-box-type[data-g5-type="ground"] { background-image: url("../img/gen5/types/ground.png"); }
-html.gen5ui .g5-box-type[data-g5-type="flying"] { background-image: url("../img/gen5/types/flying.png"); }
-html.gen5ui .g5-box-type[data-g5-type="psychic"] { background-image: url("../img/gen5/types/psychic.png"); }
-html.gen5ui .g5-box-type[data-g5-type="bug"] { background-image: url("../img/gen5/types/bug.png"); }
-html.gen5ui .g5-box-type[data-g5-type="rock"] { background-image: url("../img/gen5/types/rock.png"); }
-html.gen5ui .g5-box-type[data-g5-type="ghost"] { background-image: url("../img/gen5/types/ghost.png"); }
-html.gen5ui .g5-box-type[data-g5-type="dragon"] { background-image: url("../img/gen5/types/dragon.png"); }
-html.gen5ui .g5-box-type[data-g5-type="dark"] { background-image: url("../img/gen5/types/dark.png"); }
-html.gen5ui .g5-box-type[data-g5-type="steel"] { background-image: url("../img/gen5/types/steel.png"); }
-html.gen5ui .g5-box-type[data-g5-type="fairy"] { background-image: url("../img/gen5/types/fairy.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="normal"] { background-image: url("../img/gen5/types/normal.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="fire"] { background-image: url("../img/gen5/types/fire.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="water"] { background-image: url("../img/gen5/types/water.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="electric"] { background-image: url("../img/gen5/types/electric.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="grass"] { background-image: url("../img/gen5/types/grass.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="ice"] { background-image: url("../img/gen5/types/ice.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="fighting"] { background-image: url("../img/gen5/types/fighting.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="poison"] { background-image: url("../img/gen5/types/poison.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="ground"] { background-image: url("../img/gen5/types/ground.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="flying"] { background-image: url("../img/gen5/types/flying.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="psychic"] { background-image: url("../img/gen5/types/psychic.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="bug"] { background-image: url("../img/gen5/types/bug.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="rock"] { background-image: url("../img/gen5/types/rock.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="ghost"] { background-image: url("../img/gen5/types/ghost.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="dragon"] { background-image: url("../img/gen5/types/dragon.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="dark"] { background-image: url("../img/gen5/types/dark.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="steel"] { background-image: url("../img/gen5/types/steel.png"); }
+html.g5-tabs .g5-box-type[data-g5-type="fairy"] { background-image: url("../img/gen5/types/fairy.png"); }
 
-html.gen5ui #box-view #g5-box-count {
+html.g5-tabs #box-view #g5-box-count {
   margin: 0 0 10px;
   color: var(--g5-label);
   font: 400 13px/1.45 var(--g5-font);
 }
 
-html.gen5ui #box-view #box-card-grid.g5-box-grid {
+html.g5-tabs #box-view #box-card-grid.g5-box-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
   gap: 16px;
 }
 
-html.gen5ui #box-view .g5-box-card {
+html.g5-tabs #box-view .g5-box-card {
   container: g5boxcard / inline-size;
   display: flex;
   flex-direction: column;
@@ -3804,14 +3841,14 @@ html.gen5ui #box-view .g5-box-card {
   background: var(--g5-panel);
 }
 
-html.gen5ui #box-view .g5-box-top {
+html.g5-tabs #box-view .g5-box-top {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 14px;
 }
 
 /* Sprite windows: the game's button grid, the sprite in the middle, the held item in the corner. */
-html.gen5ui :is(#box-view .g5-box-win, #fragsheet-shell .battle-team-sprite-wrap) {
+html.g5-tabs :is(#box-view .g5-box-win, #fragsheet-shell .battle-team-sprite-wrap) {
   position: relative;
   display: grid;
   place-items: center;
@@ -3823,45 +3860,45 @@ html.gen5ui :is(#box-view .g5-box-win, #fragsheet-shell .battle-team-sprite-wrap
   background: var(--g5-ground) url("../img/gen5/ui/grid-button.svg");
 }
 
-html.gen5ui #box-view .g5-box-win {
+html.g5-tabs #box-view .g5-box-win {
   width: 150px;
   height: 132px;
   cursor: pointer;
 }
 
-html.gen5ui #box-view .g5-box-win:hover {
+html.g5-tabs #box-view .g5-box-win:hover {
   background-color: var(--g5-raised);
 }
 
-html.gen5ui :is(.g5-still, .g5-anim) {
+html.g5-tabs :is(.g5-still, .g5-anim) {
   grid-area: 1 / 1;
   max-width: 100%;
   height: auto !important;
   image-rendering: pixelated;
 }
 
-html.gen5ui .g5-still.g5-smooth {
+html.g5-tabs .g5-still.g5-smooth {
   image-rendering: auto;
 }
 
-html.gen5ui .g5-anim {
+html.g5-tabs .g5-anim {
   display: none;
 }
 
-html.gen5ui .g5-anim-host:is(:hover, :focus-visible) .g5-anim.g5-ready {
+html.g5-tabs .g5-anim-host:is(:hover, :focus-visible) .g5-anim.g5-ready {
   display: block;
 }
 
-html.gen5ui .g5-anim-host:is(:hover, :focus-visible):has(.g5-anim.g5-ready) .g5-still {
+html.g5-tabs .g5-anim-host:is(:hover, :focus-visible):has(.g5-anim.g5-ready) .g5-still {
   visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.gen5ui .g5-anim-host .g5-anim.g5-ready { display: none; }
-  html.gen5ui .g5-anim-host .g5-still { visibility: visible !important; }
+  html.g5-tabs .g5-anim-host .g5-anim.g5-ready { display: none; }
+  html.g5-tabs .g5-anim-host .g5-still { visibility: visible !important; }
 }
 
-html.gen5ui :is(#box-view .g5-box-item, #fragsheet-shell .battle-team-item) {
+html.g5-tabs :is(#box-view .g5-box-item, #fragsheet-shell .battle-team-item) {
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -3871,20 +3908,20 @@ html.gen5ui :is(#box-view .g5-box-item, #fragsheet-shell .battle-team-item) {
   image-rendering: pixelated;
 }
 
-html.gen5ui #box-view .g5-box-id {
+html.g5-tabs #box-view .g5-box-id {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
-html.gen5ui #box-view .g5-box-name {
+html.g5-tabs #box-view .g5-box-name {
   display: flex;
   align-items: baseline;
   gap: 8px;
 }
 
-html.gen5ui #box-view .g5-box-name h3 {
+html.g5-tabs #box-view .g5-box-name h3 {
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -3894,27 +3931,27 @@ html.gen5ui #box-view .g5-box-name h3 {
   white-space: nowrap;
 }
 
-html.gen5ui #box-view .g5-box-name .box-card-gender {
+html.g5-tabs #box-view .g5-box-name .box-card-gender {
   font-size: 15px;
 }
 
-html.gen5ui #box-view .g5-box-name .gender-male { color: var(--g5-down); }
-html.gen5ui #box-view .g5-box-name .gender-female { color: var(--g5-up); }
+html.g5-tabs #box-view .g5-box-name .gender-male { color: var(--g5-down); }
+html.g5-tabs #box-view .g5-box-name .gender-female { color: var(--g5-up); }
 
-html.gen5ui #box-view .g5-box-level {
+html.g5-tabs #box-view .g5-box-level {
   margin-left: auto;
   color: var(--g5-soft);
   font-size: 14px;
   white-space: nowrap;
 }
 
-html.gen5ui #box-view .g5-box-types {
+html.g5-tabs #box-view .g5-box-types {
   display: flex;
   gap: 4px;
   margin: 4px 0 6px;
 }
 
-html.gen5ui #box-view .g5-box-fact {
+html.g5-tabs #box-view .g5-box-fact {
   margin: 0;
   overflow: hidden;
   color: var(--g5-soft);
@@ -3923,23 +3960,23 @@ html.gen5ui #box-view .g5-box-fact {
   white-space: nowrap;
 }
 
-html.gen5ui #box-view .g5-box-fact.g5-box-met {
+html.g5-tabs #box-view .g5-box-fact.g5-box-met {
   color: var(--g5-label);
 }
 
-html.gen5ui #box-view .g5-box-record {
+html.g5-tabs #box-view .g5-box-record {
   margin: auto 0 0;
   padding-top: 4px;
   color: var(--g5-soft);
   font-size: 13px;
 }
 
-html.gen5ui :is(#box-view, #fragsheet-shell) .g5-on {
+html.g5-tabs :is(#box-view, #fragsheet-shell) .g5-on {
   color: var(--g5-selected);
   font-weight: 600;
 }
 
-html.gen5ui #box-view table.g5-box-stats {
+html.g5-tabs #box-view table.g5-box-stats {
   display: none;
   width: 100%;
   margin: 0;
@@ -3948,35 +3985,35 @@ html.gen5ui #box-view table.g5-box-stats {
   background: var(--g5-black);
 }
 
-html.gen5ui #box-view table.g5-box-stats.active {
+html.g5-tabs #box-view table.g5-box-stats.active {
   display: table;
 }
 
-html.gen5ui #box-view .g5-box-stats th {
+html.g5-tabs #box-view .g5-box-stats th {
   padding: 6px 0 0;
   color: var(--g5-muted);
   font: 400 12px/1.3 var(--g5-font);
   text-align: center;
 }
 
-html.gen5ui #box-view .g5-box-stats th.g5-up { color: var(--g5-up); }
-html.gen5ui #box-view .g5-box-stats th.g5-down { color: var(--g5-down); }
+html.g5-tabs #box-view .g5-box-stats th.g5-up { color: var(--g5-up); }
+html.g5-tabs #box-view .g5-box-stats th.g5-down { color: var(--g5-down); }
 
-html.gen5ui #box-view .g5-box-stats td {
+html.g5-tabs #box-view .g5-box-stats td {
   padding: 0 0 6px;
   color: var(--g5-text);
   font: 600 15px/1.4 var(--g5-font);
   text-align: center;
 }
 
-html.gen5ui #box-view .g5-box-moves {
+html.g5-tabs #box-view .g5-box-moves {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
 /* Moves on the battle screen's move buttons, drawn from the type's ROM frame pieces. */
-html.gen5ui :is(.g5-box-move, .g5-log-move) {
+html.g5-tabs :is(.g5-box-move, .g5-log-move) {
   --s: 1.5;
   display: block;
   min-width: 0;
@@ -3990,7 +4027,7 @@ html.gen5ui :is(.g5-box-move, .g5-log-move) {
   image-rendering: pixelated;
 }
 
-html.gen5ui :is(.g5-box-move, .g5-log-move) > span {
+html.g5-tabs :is(.g5-box-move, .g5-log-move) > span {
   display: block;
   margin: 0 calc(8px - 22px * var(--s)) 0 calc(8px - 24px * var(--s));
   overflow: hidden;
@@ -4000,23 +4037,23 @@ html.gen5ui :is(.g5-box-move, .g5-log-move) > span {
 
 /* Narrow cards (phones): a smaller sprite window, so the name and facts keep their room. */
 @container g5boxcard (max-width: 380px) {
-  html.gen5ui #box-view .g5-box-top {
+  html.g5-tabs #box-view .g5-box-top {
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 10px;
   }
 
-  html.gen5ui #box-view .g5-box-win {
+  html.g5-tabs #box-view .g5-box-win {
     width: 112px;
     height: 112px;
   }
 
-  html.gen5ui #box-view .g5-box-name h3 {
+  html.g5-tabs #box-view .g5-box-name h3 {
     font-size: 15px;
   }
 }
 
 /* An empty box, or a search with no matches: a panel that says what to do next. */
-html.gen5ui #box-view #box-view-empty.box-placeholder-card {
+html.g5-tabs #box-view #box-view-empty.box-placeholder-card {
   max-width: 720px;
   min-height: 0;
   padding: 0;
@@ -4025,11 +4062,11 @@ html.gen5ui #box-view #box-view-empty.box-placeholder-card {
   background: var(--g5-panel);
 }
 
-html.gen5ui #box-view #box-empty-kicker:empty {
+html.g5-tabs #box-view #box-empty-kicker:empty {
   display: none;
 }
 
-html.gen5ui #box-view #box-empty-title {
+html.g5-tabs #box-view #box-empty-title {
   margin: 0;
   padding: 7px 12px;
   border-bottom: 2px solid var(--g5-text);
@@ -4038,7 +4075,7 @@ html.gen5ui #box-view #box-empty-title {
   font: 600 15px/1.3 var(--g5-font);
 }
 
-html.gen5ui #box-view #box-empty-copy {
+html.g5-tabs #box-view #box-empty-copy {
   max-width: 60ch;
   margin: 0;
   padding: 14px 16px 0;
@@ -4046,35 +4083,35 @@ html.gen5ui #box-view #box-empty-copy {
   font: 400 14px/1.45 var(--g5-font);
 }
 
-html.gen5ui #box-view #g5-box-empty-action {
+html.g5-tabs #box-view #g5-box-empty-action {
   margin: 14px 16px 16px;
 }
 
 /* ---------- Fragsheet ---------- */
 
-html.gen5ui #fragsheet-shell #sheet-btns {
+html.g5-tabs #fragsheet-shell #sheet-btns {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 12px;
 }
 
-html.gen5ui #fragsheet-shell #sheet-btns > :is(#import-sheet, #export-sheet, #reload-box-battlelog, #reset-sheet) {
+html.g5-tabs #fragsheet-shell #sheet-btns > :is(#import-sheet, #export-sheet, #reload-box-battlelog, #reset-sheet) {
   flex: 0 0 auto;
   width: auto;
   line-height: 1;
 }
 
-html.gen5ui #fragsheet-shell #sheet-btns > #reset-sheet {
+html.g5-tabs #fragsheet-shell #sheet-btns > #reset-sheet {
   margin-left: auto;
 }
 
-html.gen5ui #fragsheet-shell .btn-icon,
-html.gen5ui #fragsheet-shell #delete-btns {
+html.g5-tabs #fragsheet-shell .btn-icon,
+html.g5-tabs #fragsheet-shell #delete-btns {
   display: none;
 }
 
 /* The views: "Show" totals, by split or stats and IVs; "One split" picks a split's KOs. */
-html.gen5ui #fragsheet-shell #tabs {
+html.g5-tabs #fragsheet-shell #tabs {
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 2px;
@@ -4087,39 +4124,39 @@ html.gen5ui #fragsheet-shell #tabs {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell #tabs::before,
-html.gen5ui #fragsheet-shell #tabs::after {
+html.g5-tabs #fragsheet-shell #tabs::before,
+html.g5-tabs #fragsheet-shell #tabs::after {
   color: var(--g5-muted);
   font: 400 13px/24px var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #tabs::before {
+html.g5-tabs #fragsheet-shell #tabs::before {
   content: "Show";
   order: 0;
   margin-right: 8px;
 }
 
-html.gen5ui #fragsheet-shell #tabs::after {
+html.g5-tabs #fragsheet-shell #tabs::after {
   content: "One split";
   order: 4;
   margin: 0 8px 0 26px;
 }
 
-html.gen5ui #fragsheet-shell #tabs:not(:has(.tab[data-split="0"]:not([style*="none"])))::after {
+html.g5-tabs #fragsheet-shell #tabs:not(:has(.tab[data-split="0"]:not([style*="none"])))::after {
   display: none;
 }
 
-html.gen5ui #fragsheet-shell #tabs > .tab { order: 5; }
-html.gen5ui #fragsheet-shell #tabs > #all-simple-tab { order: 1; }
-html.gen5ui #fragsheet-shell #tabs > #all-tab { order: 2; }
-html.gen5ui #fragsheet-shell #tabs > #stats-tab { order: 3; margin-left: 0; }
+html.g5-tabs #fragsheet-shell #tabs > .tab { order: 5; }
+html.g5-tabs #fragsheet-shell #tabs > #all-simple-tab { order: 1; }
+html.g5-tabs #fragsheet-shell #tabs > #all-tab { order: 2; }
+html.g5-tabs #fragsheet-shell #tabs > #stats-tab { order: 3; margin-left: 0; }
 
-html.gen5ui #fragsheet-shell #tabs .tab[style*="none"] {
+html.g5-tabs #fragsheet-shell #tabs .tab[style*="none"] {
   display: none !important;
 }
 
 /* The sheet: the grid's theme variables in Gen 5 colours. */
-html.gen5ui #fragsheet-shell #myGrid.ag-theme-alpine-dark {
+html.g5-tabs #fragsheet-shell #myGrid.ag-theme-alpine-dark {
   --ag-background-color: var(--g5-panel);
   --ag-odd-row-background-color: var(--g5-panel);
   --ag-header-background-color: var(--g5-black);
@@ -4146,61 +4183,61 @@ html.gen5ui #fragsheet-shell #myGrid.ag-theme-alpine-dark {
   font-family: var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-root-wrapper {
+html.g5-tabs #fragsheet-shell #myGrid .ag-root-wrapper {
   border: 2px solid var(--g5-black);
   border-radius: 0;
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-header {
+html.g5-tabs #fragsheet-shell #myGrid .ag-header {
   border-bottom: 2px solid var(--g5-text);
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-header-cell-text {
+html.g5-tabs #fragsheet-shell #myGrid .ag-header-cell-text {
   font: 600 13px/1 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-cell {
+html.g5-tabs #fragsheet-shell #myGrid .ag-cell {
   display: flex;
   align-items: center;
   border-right: 0;
 }
 
-html.gen5ui #fragsheet-shell #myGrid :is(.rank-1, .rank-2, .rank-3) {
+html.g5-tabs #fragsheet-shell #myGrid :is(.rank-1, .rank-2, .rank-3) {
   background: transparent;
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-cell > span {
+html.g5-tabs #fragsheet-shell #myGrid .ag-cell > span {
   display: flex;
   align-items: center;
   width: 100%;
   min-width: 0;
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-header-cell-resize::after {
+html.g5-tabs #fragsheet-shell #myGrid .ag-header-cell-resize::after {
   background: transparent;
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-cell[col-id="rank"] {
+html.g5-tabs #fragsheet-shell #myGrid .ag-cell[col-id="rank"] {
   justify-content: flex-end;
   color: var(--g5-label);
 }
 
 /* The Pokémon you picked: the menus' selection blue with a ring, the way the calculator marks a choice. */
-html.gen5ui #fragsheet-shell #myGrid .ag-row.ag-row-focus {
+html.g5-tabs #fragsheet-shell #myGrid .ag-row.ag-row-focus {
   outline: 2px solid var(--g5-menu-on-edge);
   outline-offset: -2px;
   background: var(--g5-menu-on);
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-row.ag-row-focus .ag-cell {
+html.g5-tabs #fragsheet-shell #myGrid .ag-row.ag-row-focus .ag-cell {
   color: var(--g5-text);
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-cell-focus:not(.ag-cell-range-selected):focus-within {
+html.g5-tabs #fragsheet-shell #myGrid .ag-cell-focus:not(.ag-cell-range-selected):focus-within {
   border-color: transparent;
 }
 
-html.gen5ui #fragsheet-shell .g5-sheet-mon {
+html.g5-tabs #fragsheet-shell .g5-sheet-mon {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -4208,37 +4245,37 @@ html.gen5ui #fragsheet-shell .g5-sheet-mon {
   line-height: 1.25;
 }
 
-html.gen5ui #fragsheet-shell .g5-sheet-mon img {
+html.g5-tabs #fragsheet-shell .g5-sheet-mon img {
   flex: none;
   width: 60px;
   height: 45px;
   image-rendering: pixelated;
 }
 
-html.gen5ui #fragsheet-shell .g5-sheet-mon > span {
+html.g5-tabs #fragsheet-shell .g5-sheet-mon > span {
   min-width: 0;
   overflow: hidden;
 }
 
-html.gen5ui #fragsheet-shell .g5-sheet-mon b {
+html.g5-tabs #fragsheet-shell .g5-sheet-mon b {
   display: block;
   overflow: hidden;
   font-weight: 600;
   text-overflow: ellipsis;
 }
 
-html.gen5ui #fragsheet-shell .g5-sheet-mon small {
+html.g5-tabs #fragsheet-shell .g5-sheet-mon small {
   display: block;
   color: var(--g5-label);
   font-size: 12px;
 }
 
-html.gen5ui #fragsheet-shell #myGrid .ag-row-focus .g5-sheet-mon small {
+html.g5-tabs #fragsheet-shell #myGrid .ag-row-focus .g5-sheet-mon small {
   color: var(--g5-text);
 }
 
 /* Share of KOs: the game's EXP bar, its percentage beside it. */
-html.gen5ui #fragsheet-shell .progress-bar {
+html.g5-tabs #fragsheet-shell .progress-bar {
   position: relative;
   box-sizing: border-box;
   flex: 0 1 200px;
@@ -4251,14 +4288,14 @@ html.gen5ui #fragsheet-shell .progress-bar {
   background: #2b3131;
 }
 
-html.gen5ui #fragsheet-shell .progress-fill {
+html.g5-tabs #fragsheet-shell .progress-fill {
   height: 100%;
   border-radius: 0;
   background: var(--g5-run);
   transition: none;
 }
 
-html.gen5ui #fragsheet-shell .progress-text {
+html.g5-tabs #fragsheet-shell .progress-text {
   position: absolute;
   top: 50%;
   left: calc(100% + 8px);
@@ -4271,14 +4308,14 @@ html.gen5ui #fragsheet-shell .progress-text {
 }
 
 /* The battles panel beside the sheet. */
-html.gen5ui #fragsheet-shell #frag-history {
+html.g5-tabs #fragsheet-shell #frag-history {
   box-sizing: border-box;
   border: 2px solid var(--g5-black);
   border-radius: 0;
   background: var(--g5-panel);
 }
 
-html.gen5ui #fragsheet-shell #stat-title {
+html.g5-tabs #fragsheet-shell #stat-title {
   box-sizing: border-box;
   height: auto;
   min-height: 34px;
@@ -4292,17 +4329,17 @@ html.gen5ui #fragsheet-shell #stat-title {
   white-space: normal;
 }
 
-html.gen5ui #fragsheet-shell #g5-frag-sum {
+html.g5-tabs #fragsheet-shell #g5-frag-sum {
   margin: 12px 12px 0;
   color: var(--g5-soft);
   font: 400 14px/1.45 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #split-1-container {
+html.g5-tabs #fragsheet-shell #split-1-container {
   padding: 0 12px 4px;
 }
 
-html.gen5ui :is(#fragsheet-shell, #box-view) .g5-band {
+html.g5-tabs :is(#fragsheet-shell, #box-view) .g5-band {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -4314,13 +4351,13 @@ html.gen5ui :is(#fragsheet-shell, #box-view) .g5-band {
   clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
 
-html.gen5ui #fragsheet-shell .g5-band-aside {
+html.g5-tabs #fragsheet-shell .g5-band-aside {
   margin-left: auto;
   color: var(--g5-label);
   font-weight: 400;
 }
 
-html.gen5ui #fragsheet-shell .frag-row {
+html.g5-tabs #fragsheet-shell .frag-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4332,7 +4369,7 @@ html.gen5ui #fragsheet-shell .frag-row {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .fragged-tr {
+html.g5-tabs #fragsheet-shell .fragged-tr {
   height: auto;
   padding: 0;
   border: 0;
@@ -4340,7 +4377,7 @@ html.gen5ui #fragsheet-shell .fragged-tr {
   font: 400 14px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .fragged-mons {
+html.g5-tabs #fragsheet-shell .fragged-mons {
   justify-content: flex-end;
   gap: 2px;
   width: auto;
@@ -4348,29 +4385,29 @@ html.gen5ui #fragsheet-shell .fragged-mons {
   padding: 0;
 }
 
-html.gen5ui #fragsheet-shell .fragged-mons img {
+html.g5-tabs #fragsheet-shell .fragged-mons img {
   width: 40px;
   height: 30px;
 }
 
-html.gen5ui #fragsheet-shell .fragged-note {
+html.g5-tabs #fragsheet-shell .fragged-note {
   flex-basis: 100%;
   padding: 0;
   color: var(--g5-label);
   font: 400 12px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #frag-history > #delete-enc {
+html.g5-tabs #fragsheet-shell #frag-history > #delete-enc {
   margin: 10px 12px 14px;
 }
 
-html.gen5ui body.battle-log-mode #fragsheet-shell #frag-history > #delete-enc {
+html.g5-tabs body.battle-log-mode #fragsheet-shell #frag-history > #delete-enc {
   display: none !important;
 }
 
 /* ---------- Battle Log ---------- */
 
-html.gen5ui #fragsheet-shell #battle-log-split-tabs {
+html.g5-tabs #fragsheet-shell #battle-log-split-tabs {
   flex-wrap: wrap;
   gap: 2px;
   width: 100%;
@@ -4383,7 +4420,7 @@ html.gen5ui #fragsheet-shell #battle-log-split-tabs {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell #battle-log-view {
+html.g5-tabs #fragsheet-shell #battle-log-view {
   min-height: 0;
   padding: 0;
   border: 0;
@@ -4391,7 +4428,7 @@ html.gen5ui #fragsheet-shell #battle-log-view {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell #battle-log-toolbar {
+html.g5-tabs #fragsheet-shell #battle-log-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4402,16 +4439,16 @@ html.gen5ui #fragsheet-shell #battle-log-toolbar {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell #g5-load-hint {
+html.g5-tabs #fragsheet-shell #g5-load-hint {
   color: var(--g5-label);
   font: 400 13px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #load-battle-log-file[style*="none"] + #g5-load-hint {
+html.g5-tabs #fragsheet-shell #load-battle-log-file[style*="none"] + #g5-load-hint {
   display: none;
 }
 
-html.gen5ui #fragsheet-shell #battle-log-upload-status {
+html.g5-tabs #fragsheet-shell #battle-log-upload-status {
   flex-basis: 100%;
   margin: 0 !important;
   padding: 0;
@@ -4422,7 +4459,7 @@ html.gen5ui #fragsheet-shell #battle-log-upload-status {
 }
 
 /* Switches: a menu-navy track, selection blue when on (as in settings). */
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -4435,7 +4472,7 @@ html.gen5ui #fragsheet-shell .battle-log-edit-toggle {
   font: 400 13px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle-slider {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle-slider {
   position: relative;
   flex: none;
   box-sizing: border-box;
@@ -4446,7 +4483,7 @@ html.gen5ui #fragsheet-shell .battle-log-edit-toggle-slider {
   background: var(--g5-menu);
 }
 
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle-slider::after {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle-slider::after {
   top: 2px;
   left: 2px;
   width: 12px;
@@ -4458,27 +4495,27 @@ html.gen5ui #fragsheet-shell .battle-log-edit-toggle-slider::after {
   transition: none;
 }
 
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle input:checked + .battle-log-edit-toggle-slider {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle input:checked + .battle-log-edit-toggle-slider {
   border-color: var(--g5-menu-on-edge);
   background: var(--g5-menu-on);
 }
 
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle input:checked + .battle-log-edit-toggle-slider::after {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle input:checked + .battle-log-edit-toggle-slider::after {
   left: 18px;
   background: var(--g5-text);
 }
 
-html.gen5ui #fragsheet-shell .battle-log-edit-toggle input:focus-visible + .battle-log-edit-toggle-slider {
+html.g5-tabs #fragsheet-shell .battle-log-edit-toggle input:focus-visible + .battle-log-edit-toggle-slider {
   outline: 2px solid var(--g5-text);
   outline-offset: 2px;
 }
 
-html.gen5ui #fragsheet-shell #battle-log-container {
+html.g5-tabs #fragsheet-shell #battle-log-container {
   padding: 0;
 }
 
-html.gen5ui #fragsheet-shell #battle-log-container .battle-log-note,
-html.gen5ui #fragsheet-shell #battle-log-container .battle-log-edit-toggle-row {
+html.g5-tabs #fragsheet-shell #battle-log-container .battle-log-note,
+html.g5-tabs #fragsheet-shell #battle-log-container .battle-log-edit-toggle-row {
   margin: 0 0 12px;
   padding: 0;
   border: 0;
@@ -4488,7 +4525,7 @@ html.gen5ui #fragsheet-shell #battle-log-container .battle-log-edit-toggle-row {
   font: 400 13px/1.45 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell #battle-log-container .battle-log-empty {
+html.g5-tabs #fragsheet-shell #battle-log-container .battle-log-empty {
   padding: 14px 16px;
   border: 2px solid var(--g5-black);
   border-radius: 0;
@@ -4497,13 +4534,13 @@ html.gen5ui #fragsheet-shell #battle-log-container .battle-log-empty {
 }
 
 /* One panel per split; each battle a row in it. */
-html.gen5ui #fragsheet-shell .g5-log-split {
+html.g5-tabs #fragsheet-shell .g5-log-split {
   margin: 0 0 14px;
   border: 2px solid var(--g5-black);
   background: var(--g5-panel);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split-bar {
+html.g5-tabs #fragsheet-shell .g5-log-split-bar {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -4514,19 +4551,19 @@ html.gen5ui #fragsheet-shell .g5-log-split-bar {
   background: var(--g5-black);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split-bar h3 {
+html.g5-tabs #fragsheet-shell .g5-log-split-bar h3 {
   margin: 0;
   color: var(--g5-text);
   font: 600 15px/1.25 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split-bar span {
+html.g5-tabs #fragsheet-shell .g5-log-split-bar span {
   margin-left: auto;
   color: var(--g5-label);
   font: 400 13px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session {
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -4534,11 +4571,11 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session {
   box-shadow: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session + .battle-session {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session + .battle-session {
   border-top: 2px solid var(--g5-black);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 12px;
   align-items: center;
@@ -4552,17 +4589,17 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header {
   cursor: pointer;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header:hover {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header:hover {
   background: var(--g5-raised);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header:focus-visible {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header:focus-visible {
   outline: 2px solid var(--g5-text);
   outline-offset: -2px;
 }
 
 /* The arrow that opens and closes a battle. */
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header::after {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header::after {
   content: "";
   width: 12px;
   height: 8px;
@@ -4570,11 +4607,11 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header::after {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header[aria-expanded="true"]::after {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header[aria-expanded="true"]::after {
   transform: rotate(180deg);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header-main {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header-main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4586,7 +4623,7 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header-main {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title {
   display: flex;
   flex: 0 0 300px;
   align-items: center;
@@ -4599,7 +4636,7 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-trainer-sprite-wrap {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-trainer-sprite-wrap {
   flex: none;
   width: 80px;
   height: 80px;
@@ -4610,21 +4647,21 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-trainer-sprite-wrap {
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-trainer-sprite {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-trainer-sprite {
   width: 80px;
   height: 80px;
   object-fit: contain;
   image-rendering: pixelated;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title-text-wrap {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title-text-wrap {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title-text,
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title-highlighted .battle-session-title-text {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title-text,
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title-highlighted .battle-session-title-text {
   margin: 0;
   color: var(--g5-text);
   font: 600 16px/1.3 var(--g5-font);
@@ -4632,13 +4669,13 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title-highlighted .ba
   text-shadow: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title-highlighted .battle-session-title-text-suffix {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title-highlighted .battle-session-title-text-suffix {
   color: var(--g5-label);
   font-size: 13px;
   font-weight: 400;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4646,32 +4683,32 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary {
   min-width: 0;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary-group {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary-group {
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary-sprite {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary-sprite {
   width: 60px;
   height: 45px;
   margin: 0;
   image-rendering: pixelated;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary-vs {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary-vs {
   color: var(--g5-muted);
   font: 400 13px/1 var(--g5-font);
   letter-spacing: 0;
   text-transform: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary-empty {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary-empty {
   color: var(--g5-label);
   font: 400 13px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-meta {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-meta {
   margin: 0;
   padding: 0;
   border: 0;
@@ -4680,11 +4717,11 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session-meta {
   white-space: nowrap;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-meta.deathless { color: var(--g5-mon); }
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session-meta.deaths { color: var(--g5-up); }
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-meta.deathless { color: var(--g5-mon); }
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-meta.deaths { color: var(--g5-up); }
 
 /* An open battle: the team, then who knocked out whom. */
-html.gen5ui #fragsheet-shell .g5-log-split .battle-session.expanded .battle-session-body {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-session.expanded .battle-session-body {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -4693,14 +4730,14 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-session.expanded .battle-sess
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-team {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-team {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-team-card {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-team-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -4717,21 +4754,21 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-team-card {
   filter: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-team-sprite-wrap {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-team-sprite-wrap {
   width: auto;
   height: 112px;
   min-height: 0;
   margin: 0 0 4px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-team-edit-btn {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-team-edit-btn {
   position: absolute;
   top: 4px;
   left: 4px;
   z-index: 1;
 }
 
-html.gen5ui #fragsheet-shell .g5-team-name {
+html.g5-tabs #fragsheet-shell .g5-team-name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -4740,12 +4777,12 @@ html.gen5ui #fragsheet-shell .g5-team-name {
   font: 600 15px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .g5-fainted {
+html.g5-tabs #fragsheet-shell .g5-fainted {
   color: var(--g5-up);
   font-size: 13px;
 }
 
-html.gen5ui #fragsheet-shell .g5-team-fact {
+html.g5-tabs #fragsheet-shell .g5-team-fact {
   overflow: hidden;
   color: var(--g5-soft);
   font: 400 13px/1.4 var(--g5-font);
@@ -4753,20 +4790,20 @@ html.gen5ui #fragsheet-shell .g5-team-fact {
   white-space: nowrap;
 }
 
-html.gen5ui #fragsheet-shell .g5-team-moves {
+html.g5-tabs #fragsheet-shell .g5-team-moves {
   display: grid;
   gap: 4px;
   margin-top: 6px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-events {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-events {
   overflow: hidden;
   border: 0;
   border-radius: 0;
   background: var(--g5-ground);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-events-header {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-events-header {
   min-height: 30px;
   align-items: center;
   border-bottom: 2px solid var(--g5-text);
@@ -4777,39 +4814,39 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-events-header {
   text-transform: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split :is(.battle-events-header, .battle-event-row) > div {
+html.g5-tabs #fragsheet-shell .g5-log-split :is(.battle-events-header, .battle-event-row) > div {
   padding: 6px 12px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-row {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-row {
   border: 0;
   background: none;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-row + .battle-event-row {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-row + .battle-event-row {
   border-top: 2px solid var(--g5-panel);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-row > div {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-row > div {
   padding-top: 2px;
   padding-bottom: 2px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-cell {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-cell {
   gap: 10px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-cell img {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-cell img {
   width: 60px;
   height: 45px;
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-event-main {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-main {
   color: var(--g5-text);
   font: 400 14px/1.3 var(--g5-font);
 }
 
-html.gen5ui #fragsheet-shell .g5-log-split .battle-events-empty {
+html.g5-tabs #fragsheet-shell .g5-log-split .battle-events-empty {
   padding: 10px 12px;
   background: none;
   color: var(--g5-label);
@@ -4818,62 +4855,62 @@ html.gen5ui #fragsheet-shell .g5-log-split .battle-events-empty {
 
 /* Narrower windows: the team three across, then two; a battle's row stacks its parts. */
 @media (max-width: 1180px) {
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-team {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-team {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 960px) {
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header {
     min-height: 0;
     padding: 8px 12px 8px 8px;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header-main {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header-main {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-title {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-title {
     flex: none;
     align-self: flex-start;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-trainer-sprite-wrap,
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-trainer-sprite {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-trainer-sprite-wrap,
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-trainer-sprite {
     width: 56px;
     height: 56px;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-summary-sprite {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-summary-sprite {
     width: 40px;
     height: 30px;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-events-header,
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-event-row {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-events-header,
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-event-row {
     grid-template-columns: 1fr 1fr;
   }
 
-  html.gen5ui #fragsheet-shell .battle-log-edit-toggle {
+  html.g5-tabs #fragsheet-shell .battle-log-edit-toggle {
     margin-left: 0;
   }
 
-  html.gen5ui #fragsheet-shell #sheet-btns > #reset-sheet {
+  html.g5-tabs #fragsheet-shell #sheet-btns > #reset-sheet {
     margin-left: 0;
   }
 }
 
 @media (max-width: 640px) {
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-team {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-team {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-header {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-header {
     grid-template-columns: minmax(0, 1fr) 12px;
   }
 
-  html.gen5ui #fragsheet-shell .g5-log-split .battle-session-meta {
+  html.g5-tabs #fragsheet-shell .g5-log-split .battle-session-meta {
     grid-row: 2;
     grid-column: 1;
   }

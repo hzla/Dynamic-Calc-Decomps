@@ -66,8 +66,9 @@
         sp: "highest base Spe first"
     };
 
+    // The Box is always in the Gen 5 look (index.html sets html.g5-tabs), whichever look the calculator uses.
     function isGen5Ui() {
-        return document.documentElement.classList.contains("gen5ui");
+        return document.documentElement.classList.contains("g5-tabs");
     }
 
     function getSortLabel(option) {

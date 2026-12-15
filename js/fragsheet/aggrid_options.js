@@ -122,8 +122,9 @@ const splitsCellRenderer = (params) => {
 
 // The Gen 5 UI (css/gen5.css) gives the sheet one Pokémon column (icon, nickname, species), puts Status last, and
 // words a few headers differently. The classic columns are unchanged.
+// The Fragsheet is always in the Gen 5 look (index.html sets html.g5-tabs), whichever look the calculator uses.
 function isGen5FragsheetUi() {
-    return document.documentElement.classList.contains("gen5ui");
+    return document.documentElement.classList.contains("g5-tabs");
 }
 
 const gen5PokemonCellRenderer = (params) => {

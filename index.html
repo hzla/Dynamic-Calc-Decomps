@@ -7,6 +7,8 @@
     <meta name="color-scheme" content="dark">
     <script>
         // Gen 5 UI (css/gen5.css, js/calc_ui/gen5_ui.js): set before the page paints so the other look never flashes.
+        // The Box, Fragsheet and Battle Log tabs are always in the Gen 5 look; the setting below is the calculator's.
+        document.documentElement.classList.add("g5-tabs");
         try {
             // ?gen5ui=1 or ?gen5ui=0 shows or hides it for this visit without changing the saved setting. Otherwise the
             // saved setting decides once the user has switched it on or off; until then a calc whose link has ?ui=unova
@@ -65,7 +67,7 @@
     <script src="./js/vendor/jquery.terminal-2.43.0.min.js"></script>
     <script src="./js/vendor/ai.min.js?30e82835"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/ag-grid-community.min.js"></script>
-    <link type="text/css" rel="stylesheet" href="./css/gen5.css?move-user-effects2" />
+    <link type="text/css" rel="stylesheet" href="./css/gen5.css?g5-tabs1" />
 
 
 </head>
@@ -2707,13 +2709,13 @@
     <script type="text/javascript" src="./js/calc_ui/utility_functions.js?badem-icons1"></script>
     <script type="text/javascript" src="./js/calc_ui/master_file_poller.js"></script>
     <script type="text/javascript" src="./js/calc_ui/menu_settings.js?emeraldblitz"></script>
-    <script type="text/javascript" src="./js/calc_ui/gen5_ui.js?badem-icons1"></script>
-    <script type="text/javascript" src="./js/fragsheet/aggrid_options.js?hardlove-frags1"></script>
+    <script type="text/javascript" src="./js/calc_ui/gen5_ui.js?g5-tabs1"></script>
+    <script type="text/javascript" src="./js/fragsheet/aggrid_options.js?g5-tabs1"></script>
     <script type="text/javascript" src="./js/fragsheet/controls.js?b065caa4"></script>
     <script type="text/javascript" src="./js/fragsheet/move_changes.js?100000"></script>
     <script type="text/javascript" src="./js/fragsheet/battle_log_split_rules.js?hardlove-frags1"></script>
-    <script type="text/javascript" src="./js/fragsheet/battle_log.js?hardlove-frags1"></script>
-    <script type="text/javascript" src="./js/calc_ui/box_view.js?box-nicknames1"></script>
+    <script type="text/javascript" src="./js/fragsheet/battle_log.js?g5-tabs1"></script>
+    <script type="text/javascript" src="./js/calc_ui/box_view.js?g5-tabs1"></script>
     <script src="./calc/mechanics/pokeweb-ability-catalog.js"></script>
     <script src="./calc/mechanics/pokeweb-ability-sync.js"></script>
     <script type="text/javascript" src="./js/calc_ui/dev_data_override.js?json-upload1"></script>
@@ -2831,8 +2833,8 @@
     <script type="text/javascript" src="./calc/result.js?pokeweb-abilities1"></script>
     <script type="text/javascript" src="./calc/adaptable.js?afeb3759"></script>
     <script type="text/javascript" src="./calc/index.js?item-picker-effects1"></script>
-    <script type="text/javascript" src="./js/shared_controls.js?badem-icons1"></script>
-    <script type="text/javascript" src="./js/index_randoms_controls.js?pk-nightmare1"></script>
+    <script type="text/javascript" src="./js/shared_controls.js?fog-accuracy1"></script>
+    <script type="text/javascript" src="./js/index_randoms_controls.js?fog-accuracy1"></script>
     <script type="text/javascript" src="./js/moveset_import.js?fresh-import-sets"></script>
     <script type="text/javascript" src="./js/fragsheet/frags.js?box-nicknames1"></script>
     <script type="text/javascript" src="./js/analytics/index.js?63b9ba20"></script>
