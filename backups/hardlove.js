@@ -51495,7 +51495,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Intimidate",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 237
             }
         },
         "Manectric": {
@@ -67123,7 +67124,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Scrappy",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 237
             },
             "Lvl 67 Scientist Gs Trenton": {
                 "ivs": {
@@ -67410,7 +67412,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Rough Skin",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 319
             },
             "Lvl 13 Super Nerd Teru": {
                 "ivs": {
@@ -67474,7 +67477,8 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "Pickpocket",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 319
             },
             "Lvl 28 Firebreather Walt": {
                 "ivs": {
@@ -70827,7 +70831,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Iron Fist",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 144
             },
             "Lvl 78 Ace Trainer Spencer": {
                 "ivs": {
@@ -79323,7 +79328,8 @@ backup_data = {
                 "nature": "Timid",
                 "ability": "Thick Fat",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 354
             },
             "Lvl 61 Skier Jill": {
                 "ivs": {
@@ -81291,7 +81297,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Levitate",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 237
             }
         },
         "Coalossal": {
@@ -83476,7 +83483,8 @@ backup_data = {
                 "nature": "Modest",
                 "ability": "Tangled Feet",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 408
             },
             "Lvl 61 Boarder Alex": {
                 "ivs": {
@@ -86974,7 +86982,8 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "Guts",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 236
             }
         },
         "Zygarde": {
@@ -87457,7 +87466,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Own Tempo",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 408
             }
         },
         "Shuckle": {
@@ -87870,7 +87880,8 @@ backup_data = {
                 "nature": "Timid",
                 "ability": "Levitate",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 407
             }
         },
         "Archeops": {
@@ -92995,7 +93006,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Intimidate",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 146
             },
             "Lvl 62 Ace Trainer F Emma": {
                 "ivs": {
@@ -93090,7 +93102,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Huge Power",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 146
             },
             "Lvl 67 Team Rocket Grunt 45": {
                 "ivs": {
@@ -93216,7 +93229,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Slush Rush",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 146
             },
             "Lvl 40 Sailor Terrell": {
                 "ivs": {
@@ -93311,7 +93325,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Parental Bond",
                 "sub_index": 3,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 146
             }
         },
         "Rotom-Wash": {
@@ -93598,7 +93613,8 @@ backup_data = {
                 "nature": "Quiet",
                 "ability": "Snow Warning",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 144
             }
         },
         "Avalugg": {
@@ -93631,7 +93647,8 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "Sturdy",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 144
             },
             "Lvl 60 Boarder Deandre": {
                 "ivs": {
@@ -96189,7 +96206,8 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "Intimidate",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 236
             }
         },
         "Magcargo": {
@@ -96567,7 +96585,8 @@ backup_data = {
                 "nature": "Brave",
                 "ability": "Stench",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 355
             }
         },
         "Marowak-Alola": {
@@ -98151,7 +98170,8 @@ backup_data = {
                 "nature": "Brave",
                 "ability": "Hyper Cutter",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 354
             },
             "Lvl 50 Firebreather Lyle": {
                 "ivs": {
@@ -98758,7 +98778,8 @@ backup_data = {
                 "nature": "Adamant",
                 "ability": "No Guard",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 236
             }
         },
         "Glimmora": {
@@ -102305,7 +102326,8 @@ backup_data = {
                 "nature": "Timid",
                 "ability": "Weak Armor",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 355
             },
             "Lvl 60 Executive Ariana": {
                 "ivs": {
@@ -104889,7 +104911,8 @@ backup_data = {
                 "nature": "Hasty",
                 "ability": "Gluttony",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 407
             }
         },
         "Rapidash": {
@@ -105015,7 +105038,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Flame Body",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 407
             }
         },
         "Tapu Lele": {
@@ -105940,7 +105964,8 @@ backup_data = {
                 "nature": "Jolly",
                 "ability": "Intimidate",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 408
             },
             "Lvl 63 Team Rocket Grunt 28": {
                 "ivs": {
@@ -107816,7 +107841,8 @@ backup_data = {
                 "nature": "Naive",
                 "ability": "Intimidate",
                 "sub_index": 0,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 23
             }
         },
         "Floette": {
@@ -107849,7 +107875,8 @@ backup_data = {
                 "nature": "Timid",
                 "ability": "Flower Veil",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 23
             }
         },
         "Klang": {
@@ -108177,7 +108204,8 @@ backup_data = {
                 "nature": "Brave",
                 "ability": "Stakeout",
                 "sub_index": 2,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 355
             }
         },
         "Oranguru": {
@@ -108210,7 +108238,8 @@ backup_data = {
                 "nature": "Quiet",
                 "ability": "Inner Focus",
                 "sub_index": 1,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 354
             },
             "Lvl 77 Clown Pedro": {
                 "ivs": {
@@ -110451,7 +110480,8 @@ backup_data = {
                 "nature": "Timid",
                 "ability": "No Guard",
                 "sub_index": 3,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 408
             }
         },
         "Slowbro-Mega": {
@@ -110484,7 +110514,8 @@ backup_data = {
                 "nature": "Calm",
                 "ability": "Shell Armor",
                 "sub_index": 3,
-                "battle_type": "Singles"
+                "battle_type": "Doubles",
+                "partner": 407
             }
         },
         "Leavanny": {
