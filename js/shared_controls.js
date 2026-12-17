@@ -1737,6 +1737,29 @@ function syncFogAccuracyCells() {
 		.attr('title', fogOn ? "Accuracy in Fog (3/5 of the move's usual accuracy). A dash means the move never misses." : null)
 }
 
+// Null counts consecutive turns, not multiple hits in one attack. Its counter runs from 0 to 5.
+function syncNullFuryCutterPicker(row, moveName) {
+	const uses = row.children(".stat-drops");
+	const original = uses.data("furyCutterOriginalOptions");
+	const enabled = moveName === "Fury Cutter" && TITLE.startsWith("Pokemon Null");
+	if (enabled && !original) {
+		uses.data("furyCutterOriginalOptions", uses.children().detach());
+		for (let hit = 1; hit <= 6; hit++) {
+			uses.append(new Option("Hit " + hit, hit));
+		}
+	} else if (!enabled && original) {
+		uses.empty().append(original).removeData("furyCutterOriginalOptions");
+	}
+	if (enabled || original) uses.val(1);
+	return enabled;
+}
+
+$(".stat-drops").on("change keyup", function () {
+	if (!$(this).data("furyCutterOriginalOptions")) return;
+	const power = Math.min(160, moves["Fury Cutter"].bp * 2 ** (Number(this.value) - 1));
+	$(this).siblings(".move-bp").val(power);
+});
+
 function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 	if ($(moveObj).hasClass('bait-trigger')) {
 		return
@@ -1880,12 +1903,13 @@ function showMoveExtras(moveObj, ppObj=null, fullSetName="", index=null) {
 	var stat = move.category === 'Special' ? 'spa' : 'atk';
 	var dropsStats =
 		move.self && move.self.boosts && move.self.boosts[stat] && move.self.boosts[stat] < 0;
+	var furyCutter = syncNullFuryCutterPicker(moveGroupObj, moveName);
 	if (isRangedMultiHitMove(move)) {
 		moveGroupObj.children(".stat-drops").hide();
 		moveGroupObj.children(".move-hits").show();
 		var pokemon = $(moveObj).closest(".poke-info");
 		setDefaultMoveHitsForMoveGroup(pokemon, moveGroupObj, move);
-	} else if (dropsStats) {
+	} else if (dropsStats || furyCutter) {
 		moveGroupObj.children(".move-hits").hide();
 		moveGroupObj.children(".stat-drops").show();
 	} else {
