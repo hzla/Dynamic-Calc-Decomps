@@ -1133,7 +1133,7 @@ function getCurrentBackupFileName() {
 
 const backupFileCacheKeys = {
     emeraldblitz: "mechanics1",
-    hardlove: "beta-d7d46e3e",
+    hardlove: "beta-d743973b",
     wishywashywhite2redux: "20261114",
     vw: "original-20261101",
     vwplus: "deoxys-defense",
@@ -1151,7 +1151,7 @@ const backupFileCacheKeys = {
 };
 
 const trainerOrderFileCacheKeys = {
-    hardlove: "beta-dfccd29c-doubles",
+    hardlove: "beta-d743973b",
     frd: "20261028",
     frdnormal: "20261028",
     pkv5h: "pk-pumpkin-clamberclaw",

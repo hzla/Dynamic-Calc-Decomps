@@ -11391,12 +11391,12 @@ backup_data = {
             ],
             "gend": 127,
             "abs": [
-                "Keen Eye",
+                "Stench",
                 "Aftermath",
                 "Keen Eye"
             ],
             "abilities": {
-                "0": "Keen Eye",
+                "0": "Stench",
                 "1": "Aftermath",
                 "H": "Keen Eye"
             },
@@ -11419,12 +11419,12 @@ backup_data = {
             ],
             "gend": 127,
             "abs": [
-                "Keen Eye",
+                "Stench",
                 "Aftermath",
                 "Keen Eye"
             ],
             "abilities": {
-                "0": "Keen Eye",
+                "0": "Stench",
                 "1": "Aftermath",
                 "H": "Keen Eye"
             },
@@ -41347,7 +41347,7 @@ backup_data = {
             "basePower": 0,
             "type": "Normal",
             "pp": 20,
-            "acc": 100,
+            "acc": 0,
             "priority": 0,
             "makesContact": false,
             "flags": {
@@ -64647,7 +64647,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Singles"
             },
-            "Lvl 13 Bird Keeper Jin": {
+            "Lvl 13 Bird Keeper Gs Donald": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -64672,7 +64672,7 @@ backup_data = {
                     "Ancient Power",
                     "Incinerate"
                 ],
-                "tr_id": 53,
+                "tr_id": 392,
                 "nature": "Naive",
                 "ability": "Serene Grace",
                 "sub_index": 0,
@@ -75366,73 +75366,7 @@ backup_data = {
                 "battle_type": "Singles"
             }
         },
-        "Spearow": {
-            "Lvl 14 Bird Keeper Jin": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Scope Lens",
-                "level": 14,
-                "moves": [
-                    "Pluck",
-                    "Pursuit",
-                    "Quick Attack",
-                    "(No Move)"
-                ],
-                "tr_id": 53,
-                "nature": "Jolly",
-                "ability": "Sniper",
-                "sub_index": 1,
-                "battle_type": "Singles"
-            }
-        },
-        "Hoothoot": {
-            "Lvl 14 Bird Keeper Jin": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Eviolite",
-                "level": 14,
-                "moves": [
-                    "Air Cutter",
-                    "Hypnosis",
-                    "Roost",
-                    "Confusion"
-                ],
-                "tr_id": 53,
-                "nature": "Timid",
-                "ability": "Tinted Lens",
-                "sub_index": 2,
-                "battle_type": "Singles"
-            }
-        },
-        "Misdreavus": {
+        "Rufflet": {
             "Lvl 13 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
@@ -75450,21 +75384,23 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Colbur Berry",
+                "item": "Oran Berry",
                 "level": 13,
                 "moves": [
-                    "Hex",
-                    "Will-O-Wisp",
-                    "Foul Play",
+                    "Aerial Ace",
+                    "Rock Smash",
+                    "Slash",
                     "(No Move)"
                 ],
                 "tr_id": 53,
-                "nature": "Timid",
-                "ability": "Levitate",
-                "sub_index": 3,
+                "nature": "Jolly",
+                "ability": "Hustle",
+                "sub_index": 0,
                 "battle_type": "Singles"
-            },
-            "Lvl 19 Executive Proton": {
+            }
+        },
+        "Fletchinder": {
+            "Lvl 14 Bird Keeper Jin": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -75481,18 +75417,84 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Wise Glasses",
-                "level": 19,
+                "item": "Oran Berry",
+                "level": 14,
                 "moves": [
-                    "Hex",
+                    "Aerial Ace",
+                    "Flame Charge",
                     "Will-O-Wisp",
-                    "Draining Kiss",
-                    "Charm"
+                    "Roost"
                 ],
-                "tr_id": 486,
-                "nature": "Timid",
-                "ability": "Levitate",
+                "tr_id": 53,
+                "nature": "Adamant",
+                "ability": "Flame Body",
                 "sub_index": 1,
+                "battle_type": "Singles"
+            }
+        },
+        "Mantyke": {
+            "Lvl 14 Bird Keeper Jin": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Oran Berry",
+                "level": 14,
+                "moves": [
+                    "Air Cutter",
+                    "Water Pulse",
+                    "Icy Wind",
+                    "Roost"
+                ],
+                "tr_id": 53,
+                "nature": "Modest",
+                "ability": "Water Absorb",
+                "sub_index": 2,
+                "battle_type": "Singles"
+            }
+        },
+        "Vullaby": {
+            "Lvl 13 Bird Keeper Jin": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Oran Berry",
+                "level": 13,
+                "moves": [
+                    "Aerial Ace",
+                    "Toxic",
+                    "Protect",
+                    "Roost"
+                ],
+                "tr_id": 53,
+                "nature": "Adamant",
+                "ability": "Overcoat",
+                "sub_index": 3,
                 "battle_type": "Singles"
             }
         },
@@ -109993,8 +109995,8 @@ backup_data = {
                 "battle_type": "Singles"
             }
         },
-        "Rufflet": {
-            "Lvl 13 Bird Keeper Gs Donald": {
+        "Spearow": {
+            "Lvl 14 Bird Keeper Gs Donald": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -110011,55 +110013,22 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Oran Berry",
-                "level": 13,
+                "item": "Scope Lens",
+                "level": 14,
                 "moves": [
-                    "Aerial Ace",
-                    "Rock Smash",
-                    "Slash",
+                    "Pluck",
+                    "Pursuit",
+                    "Quick Attack",
                     "(No Move)"
                 ],
                 "tr_id": 392,
                 "nature": "Jolly",
-                "ability": "Hustle",
-                "sub_index": 0,
-                "battle_type": "Singles"
-            }
-        },
-        "Fletchinder": {
-            "Lvl 14 Bird Keeper Gs Donald": {
-                "ivs": {
-                    "hp": 31,
-                    "at": 31,
-                    "df": 31,
-                    "sp": 31,
-                    "sa": 31,
-                    "sd": 31
-                },
-                "evs": {
-                    "hp": 0,
-                    "at": 0,
-                    "df": 0,
-                    "sp": 0,
-                    "sa": 0,
-                    "sd": 0
-                },
-                "item": "Oran Berry",
-                "level": 14,
-                "moves": [
-                    "Aerial Ace",
-                    "Flame Charge",
-                    "Will-O-Wisp",
-                    "Roost"
-                ],
-                "tr_id": 392,
-                "nature": "Adamant",
-                "ability": "Flame Body",
+                "ability": "Sniper",
                 "sub_index": 1,
                 "battle_type": "Singles"
             }
         },
-        "Mantyke": {
+        "Hoothoot": {
             "Lvl 14 Bird Keeper Gs Donald": {
                 "ivs": {
                     "hp": 31,
@@ -110077,22 +110046,22 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Oran Berry",
+                "item": "Eviolite",
                 "level": 14,
                 "moves": [
                     "Air Cutter",
-                    "Water Pulse",
-                    "Icy Wind",
-                    "Roost"
+                    "Hypnosis",
+                    "Roost",
+                    "Confusion"
                 ],
                 "tr_id": 392,
-                "nature": "Modest",
-                "ability": "Water Absorb",
+                "nature": "Timid",
+                "ability": "Tinted Lens",
                 "sub_index": 2,
                 "battle_type": "Singles"
             }
         },
-        "Vullaby": {
+        "Misdreavus": {
             "Lvl 13 Bird Keeper Gs Donald": {
                 "ivs": {
                     "hp": 31,
@@ -110110,18 +110079,49 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Oran Berry",
+                "item": "Colbur Berry",
                 "level": 13,
                 "moves": [
-                    "Aerial Ace",
-                    "Toxic",
-                    "Protect",
-                    "Roost"
+                    "Hex",
+                    "Will-O-Wisp",
+                    "Foul Play",
+                    "(No Move)"
                 ],
                 "tr_id": 392,
-                "nature": "Adamant",
-                "ability": "Overcoat",
+                "nature": "Timid",
+                "ability": "Levitate",
                 "sub_index": 3,
+                "battle_type": "Singles"
+            },
+            "Lvl 19 Executive Proton": {
+                "ivs": {
+                    "hp": 31,
+                    "at": 31,
+                    "df": 31,
+                    "sp": 31,
+                    "sa": 31,
+                    "sd": 31
+                },
+                "evs": {
+                    "hp": 0,
+                    "at": 0,
+                    "df": 0,
+                    "sp": 0,
+                    "sa": 0,
+                    "sd": 0
+                },
+                "item": "Wise Glasses",
+                "level": 19,
+                "moves": [
+                    "Hex",
+                    "Will-O-Wisp",
+                    "Draining Kiss",
+                    "Charm"
+                ],
+                "tr_id": 486,
+                "nature": "Timid",
+                "ability": "Levitate",
+                "sub_index": 1,
                 "battle_type": "Singles"
             }
         },
@@ -284649,7 +284649,7 @@ backup_data = {
             "egg": []
         }
     },
-    "sourceRevision": "d7d46e3e57a7fac9d8dd132b3ffc0cde2c5c800f",
+    "sourceRevision": "d743973b7d070cfaba5cfc8f5a444fce52ce79ea",
     "hardloveOpenings": {
         "9": {
             "weather": "rain"
