@@ -1134,7 +1134,7 @@ function getCurrentBackupFileName() {
 const backupFileCacheKeys = {
     emeraldblitz: "mechanics1",
     hardlove: "beta-d743973b",
-    wishywashywhite2redux: "20261114",
+    wishywashywhite2redux: "20261219",
     vw: "original-20261101",
     vwplus: "deoxys-defense",
     bw: "deoxys-defense",

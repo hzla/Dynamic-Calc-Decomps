@@ -7575,7 +7575,7 @@ backup_data = {
           ],
           [
             27,
-            "Featherdance"
+            "Wing Attack"
           ],
           [
             32,
@@ -7583,7 +7583,7 @@ backup_data = {
           ],
           [
             37,
-            "Wing Attack"
+            "Featherdance"
           ],
           [
             42,
@@ -7715,7 +7715,7 @@ backup_data = {
           ],
           [
             27,
-            "Featherdance"
+            "Wing Attack"
           ],
           [
             32,
@@ -7723,7 +7723,7 @@ backup_data = {
           ],
           [
             38,
-            "Wing Attack"
+            "Featherdance"
           ],
           [
             44,
@@ -49076,7 +49076,7 @@ backup_data = {
           ],
           [
             45,
-            "Double-Edge"
+            "Encore"
           ]
         ],
         "tms": [
@@ -49128,7 +49128,7 @@ backup_data = {
         ]
       },
       "abs": [
-        "Illuminate",
+        "Swarm",
         "Swarm",
         "Prankster"
       ]
@@ -49160,7 +49160,7 @@ backup_data = {
           ],
           [
             5,
-            "Sweet Scent"
+            "Flatter"
           ],
           [
             9,
@@ -49184,7 +49184,7 @@ backup_data = {
           ],
           [
             29,
-            "Flatter"
+            "Silver Wind"
           ],
           [
             33,
@@ -49250,7 +49250,7 @@ backup_data = {
         ]
       },
       "abs": [
-        "Oblivious",
+        "Tinted Lens",
         "Tinted Lens",
         "Prankster"
       ]
@@ -51071,6 +51071,10 @@ backup_data = {
           ],
           [
             50,
+            "Wish"
+          ],
+          [
+            1,
             "Flail"
           ],
           [
@@ -55436,7 +55440,7 @@ backup_data = {
           ],
           [
             21,
-            "Sweet Scent"
+            "Magical Leaf"
           ],
           [
             27,
@@ -55444,7 +55448,7 @@ backup_data = {
           ],
           [
             31,
-            "Magical Leaf"
+            "Leaf Tornado"
           ],
           [
             37,
@@ -55456,11 +55460,11 @@ backup_data = {
           ],
           [
             47,
-            "Leaf Tornado"
+            "Air Slash"
           ],
           [
             51,
-            "Air Slash"
+            "Swords Dance"
           ],
           [
             57,
@@ -75984,7 +75988,7 @@ backup_data = {
             "Slam"
           ],
           [
-            60,
+            55,
             "Work Up"
           ]
         ],
@@ -100662,9 +100666,9 @@ backup_data = {
         "Ice"
       ],
       "items": [
-        "None",
-        "None",
-        "None"
+        "Never-Melt Ice",
+        "Never-Melt Ice",
+        "Never-Melt Ice"
       ],
       "bs": {
         "hp": 125,
@@ -101569,7 +101573,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Spark",
@@ -101602,7 +101606,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Spark",
@@ -101611,7 +101615,7 @@ backup_data = {
           "Thunder Wave"
         ],
         "sub_index": 1,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/beauty.png",
         "form": 0,
         "evs": {
@@ -101869,7 +101873,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Fire Punch",
@@ -101902,7 +101906,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Flare Blitz",
@@ -102046,7 +102050,7 @@ backup_data = {
           "Bide"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/biker.png",
         "form": 0,
         "evs": {
@@ -102113,7 +102117,7 @@ backup_data = {
           "Low Kick"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -102146,7 +102150,7 @@ backup_data = {
           "Low Kick"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -102179,7 +102183,7 @@ backup_data = {
           "Low Kick"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -102212,7 +102216,7 @@ backup_data = {
           "Focus Energy"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -102278,7 +102282,7 @@ backup_data = {
           "Leer"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -102337,7 +102341,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Hyper Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Hurricane",
@@ -102346,7 +102350,7 @@ backup_data = {
           "Cotton Spore"
         ],
         "sub_index": 0,
-        "ability": "Prankster",
+        "ability": "Infiltrator",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -102370,7 +102374,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Zinc",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Hurricane",
@@ -102403,7 +102407,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Hurricane",
@@ -102436,7 +102440,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Super Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Tailwind",
@@ -102502,7 +102506,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Tailwind",
@@ -102511,7 +102515,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 0,
-        "ability": "Prankster",
+        "ability": "Infiltrator",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -102579,7 +102583,7 @@ backup_data = {
           "Synthesis"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -102612,7 +102616,7 @@ backup_data = {
           "Synthesis"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -102645,7 +102649,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -102678,7 +102682,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -102744,7 +102748,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -102770,7 +102774,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Psychic",
@@ -102803,7 +102807,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Repel",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Hypnosis",
@@ -102812,7 +102816,7 @@ backup_data = {
           "Defense Curl"
         ],
         "sub_index": 0,
-        "ability": "Forewarn",
+        "ability": "Synchronize",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -102836,7 +102840,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Zoom Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Charge Beam",
@@ -102869,7 +102873,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Charge Beam",
@@ -102935,7 +102939,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Hypnosis",
@@ -102977,7 +102981,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 4,
-        "ability": "Telepathy",
+        "ability": "Synchronize",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -103001,7 +103005,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Psychic",
@@ -103034,7 +103038,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Yawn",
@@ -103067,7 +103071,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Yawn",
@@ -103100,7 +103104,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Yawn",
@@ -103116,8 +103120,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Caitlin3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Caitlin3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 775,
@@ -103133,8 +103137,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Zoom Lens",
-        "gender": "Male",
-        "nature": "Quirky",
+        "gender": "Female",
+        "nature": "Jolly",
         "moves": [
           "Charge Beam",
           "Dream Eater",
@@ -103166,7 +103170,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Zoom Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Charge Beam",
@@ -103201,7 +103205,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Ice Fang",
@@ -103243,7 +103247,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -103276,7 +103280,7 @@ backup_data = {
           "Retaliate"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -103300,7 +103304,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Giga Impact",
@@ -103333,7 +103337,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Fire Fang",
@@ -103375,7 +103379,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -103408,7 +103412,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -103507,7 +103511,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -103531,7 +103535,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Roar",
@@ -103606,7 +103610,7 @@ backup_data = {
           "Retaliate"
         ],
         "sub_index": 2,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -103630,7 +103634,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Retaliate",
@@ -103663,7 +103667,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Ice Fang",
@@ -103696,7 +103700,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Ice Fang",
@@ -103729,7 +103733,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Ice Fang",
@@ -103797,7 +103801,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Drain Punch",
@@ -103830,7 +103834,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "U-turn",
@@ -103863,7 +103867,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Quick Guard",
@@ -103977,7 +103981,7 @@ backup_data = {
           "Rest"
         ],
         "sub_index": 0,
-        "ability": "Thick Fat",
+        "ability": "Ice Body",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -104045,7 +104049,7 @@ backup_data = {
           "Ice Beam"
         ],
         "sub_index": 1,
-        "ability": "Inner Focus",
+        "ability": "Ice Body",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -104078,7 +104082,7 @@ backup_data = {
           "Ice Beam"
         ],
         "sub_index": 0,
-        "ability": "Inner Focus",
+        "ability": "Ice Body",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -104113,7 +104117,7 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -104137,7 +104141,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Venoshock",
@@ -104170,7 +104174,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Black Sludge",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Steamroller",
@@ -104203,7 +104207,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Bug Bite",
@@ -104212,7 +104216,7 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/cyclist.png",
         "form": 0,
         "evs": {
@@ -104318,8 +104322,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 18 Leader Roxie2 - Virbank City": {
-        "level": 18,
+      "Lvl 1 Leader Roxie2 - Virbank City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 765,
@@ -104335,8 +104339,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
-        "nature": "Hardy",
+        "gender": "Female",
+        "nature": "Brave",
         "moves": [
           "Venoshock",
           "Poison Sting",
@@ -104368,7 +104372,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Bug Bite",
@@ -104377,7 +104381,7 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/guitarist.png",
         "form": 0,
         "evs": {
@@ -104401,7 +104405,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Rock Climb",
@@ -104410,7 +104414,7 @@ backup_data = {
           "Agility"
         ],
         "sub_index": 1,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -105041,7 +105045,7 @@ backup_data = {
           "Tail Slap"
         ],
         "sub_index": 0,
-        "ability": "Cute Charm",
+        "ability": "Technician",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -105109,7 +105113,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/waiter.png",
         "form": 0,
         "evs": {
@@ -105166,7 +105170,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Sucker Punch",
@@ -105175,7 +105179,7 @@ backup_data = {
           "Night Slash"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/socialite.png",
         "form": 0,
         "evs": {
@@ -105232,7 +105236,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Fake Out",
@@ -105241,7 +105245,7 @@ backup_data = {
           "Fury Swipes"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -105364,7 +105368,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Big Pearl",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Sucker Punch",
@@ -105406,7 +105410,7 @@ backup_data = {
           "Grass Knot"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/game_freak.png",
         "form": 0,
         "evs": {
@@ -105464,7 +105468,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Fake Out",
@@ -105506,7 +105510,7 @@ backup_data = {
           "Pursuit"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/striker.png",
         "form": 0,
         "evs": {
@@ -105563,7 +105567,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Fake Out",
@@ -105629,7 +105633,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Night Slash",
@@ -105704,7 +105708,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 1,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -105728,7 +105732,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Sucker Punch",
@@ -105860,7 +105864,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Assurance",
@@ -105876,8 +105880,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Grimsley3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Grimsley3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 773,
@@ -105894,7 +105898,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Normal Gem",
         "gender": "Female",
-        "nature": "Lonely",
+        "nature": "Bashful",
         "moves": [
           "Night Slash",
           "Fake Out",
@@ -105970,7 +105974,7 @@ backup_data = {
           "Quick Attack"
         ],
         "sub_index": 0,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/striker.png",
         "form": 0,
         "evs": {
@@ -106036,7 +106040,7 @@ backup_data = {
           "Quick Attack"
         ],
         "sub_index": 0,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -106069,7 +106073,7 @@ backup_data = {
           "Quick Attack"
         ],
         "sub_index": 0,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/cyclist.png",
         "form": 0,
         "evs": {
@@ -106102,7 +106106,7 @@ backup_data = {
           "Quick Attack"
         ],
         "sub_index": 0,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -106135,7 +106139,7 @@ backup_data = {
           "Roost"
         ],
         "sub_index": 1,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -106370,7 +106374,7 @@ backup_data = {
           "Flamethrower"
         ],
         "sub_index": 2,
-        "ability": "Stench",
+        "ability": "Aftermath",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -106394,7 +106398,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Explosion",
@@ -106403,7 +106407,7 @@ backup_data = {
           "Flamethrower"
         ],
         "sub_index": 1,
-        "ability": "Stench",
+        "ability": "Aftermath",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -106438,7 +106442,7 @@ backup_data = {
           "Night Slash"
         ],
         "sub_index": 2,
-        "ability": "Hyper Cutter",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/roughneck.png",
         "form": 0,
         "evs": {
@@ -106471,7 +106475,7 @@ backup_data = {
           "Night Slash"
         ],
         "sub_index": 2,
-        "ability": "Hyper Cutter",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -106565,7 +106569,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Belly Drum",
@@ -106710,7 +106714,7 @@ backup_data = {
           "Signal Beam"
         ],
         "sub_index": 0,
-        "ability": "Compound Eyes",
+        "ability": "Tinted Lens",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -106934,7 +106938,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Endeavor",
@@ -106943,7 +106947,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Guts",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -106978,7 +106982,7 @@ backup_data = {
           "Zen Headbutt"
         ],
         "sub_index": 2,
-        "ability": "Shield Dust",
+        "ability": "Tinted Lens",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -107046,7 +107050,7 @@ backup_data = {
           "U-turn"
         ],
         "sub_index": 0,
-        "ability": "Swift Swim",
+        "ability": "Storm Drain",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -107079,7 +107083,7 @@ backup_data = {
           "U-turn"
         ],
         "sub_index": 1,
-        "ability": "Swift Swim",
+        "ability": "Storm Drain",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -107138,7 +107142,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Hydro Pump",
@@ -107410,7 +107414,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Agility",
@@ -107513,7 +107517,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Night Slash",
@@ -107623,7 +107627,7 @@ backup_data = {
           "Flame Charge"
         ],
         "sub_index": 0,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -107656,7 +107660,7 @@ backup_data = {
           "Flame Charge"
         ],
         "sub_index": 1,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -107680,7 +107684,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Super Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Stomp",
@@ -107689,7 +107693,7 @@ backup_data = {
           "Flame Charge"
         ],
         "sub_index": 0,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -107713,7 +107717,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Hyper Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Wild Charge",
@@ -107746,7 +107750,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Zinc",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Thrash",
@@ -107788,7 +107792,7 @@ backup_data = {
           "Spark"
         ],
         "sub_index": 0,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -107821,7 +107825,7 @@ backup_data = {
           "Spark"
         ],
         "sub_index": 1,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -107845,7 +107849,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Thrash",
@@ -107854,7 +107858,7 @@ backup_data = {
           "Discharge"
         ],
         "sub_index": 1,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -107887,7 +107891,7 @@ backup_data = {
           "Flame Charge"
         ],
         "sub_index": 5,
-        "ability": "Lightning Rod",
+        "ability": "Motor Drive",
         "sprite": "./images/trainer_sprites/game_freak.png",
         "form": 0,
         "evs": {
@@ -107911,7 +107915,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Volt Switch",
@@ -108010,7 +108014,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Stomp",
@@ -108043,7 +108047,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Discharge",
@@ -108076,7 +108080,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Thrash",
@@ -108092,8 +108096,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 30 Leader Elesa2 - Nimbasa City": {
-        "level": 30,
+      "Lvl 1 Leader Elesa2 - Nimbasa City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 767,
@@ -108109,8 +108113,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
-        "nature": "Timid",
+        "gender": "Female",
+        "nature": "Brave",
         "moves": [
           "Volt Switch",
           "Flame Charge",
@@ -108153,7 +108157,7 @@ backup_data = {
           "Poison Tail"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -108186,7 +108190,7 @@ backup_data = {
           "Poison Tail"
         ],
         "sub_index": 1,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -108252,7 +108256,7 @@ backup_data = {
           "Baton Pass"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -108318,7 +108322,7 @@ backup_data = {
           "Baton Pass"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -108516,7 +108520,7 @@ backup_data = {
           "Steamroller"
         ],
         "sub_index": 4,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -108540,7 +108544,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Toxic",
@@ -108549,7 +108553,7 @@ backup_data = {
           "Baton Pass"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -108573,7 +108577,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Toxic",
@@ -108606,7 +108610,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Rock Climb",
@@ -108648,7 +108652,7 @@ backup_data = {
           "Bug Bite"
         ],
         "sub_index": 3,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -108740,7 +108744,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Roost",
@@ -108749,7 +108753,7 @@ backup_data = {
           "Featherdance"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -108773,7 +108777,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Roost",
@@ -108782,7 +108786,7 @@ backup_data = {
           "Featherdance"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -108815,7 +108819,7 @@ backup_data = {
           "Aqua Ring"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/striker.png",
         "form": 0,
         "evs": {
@@ -108872,7 +108876,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Roost",
@@ -108905,7 +108909,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Roost",
@@ -109510,7 +109514,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -109543,7 +109547,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -109576,7 +109580,7 @@ backup_data = {
           "Wake-Up Slap"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -109708,7 +109712,7 @@ backup_data = {
           "Wake-Up Slap"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -109741,7 +109745,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -109774,7 +109778,7 @@ backup_data = {
           "Chip Away"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -109873,7 +109877,7 @@ backup_data = {
           "Scary Face"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -109939,7 +109943,7 @@ backup_data = {
           "Chip Away"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -110005,7 +110009,7 @@ backup_data = {
           "Chip Away"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -110038,7 +110042,7 @@ backup_data = {
           "Bulk Up"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -110071,7 +110075,7 @@ backup_data = {
           "Low Kick"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/subway_boss.png",
         "form": 0,
         "evs": {
@@ -110198,7 +110202,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Swords Dance",
@@ -110365,7 +110369,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Stone Edge",
@@ -110466,7 +110470,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Repel",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Explosion",
@@ -110499,7 +110503,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Psychic",
@@ -110532,7 +110536,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Shadow Ball",
@@ -110598,7 +110602,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Spit Up",
@@ -110631,7 +110635,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Spit Up",
@@ -110640,7 +110644,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 1,
-        "ability": "Aftermath",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -110664,7 +110668,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Shadow Ball",
@@ -110680,8 +110684,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Shauntal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Shauntal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 772,
@@ -110697,8 +110701,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
-        "nature": "Serious",
+        "gender": "Female",
+        "nature": "Brave",
         "moves": [
           "Psychic",
           "Thunderbolt",
@@ -110730,7 +110734,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Shadow Ball",
@@ -110763,7 +110767,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Spit Up",
@@ -110772,7 +110776,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 1,
-        "ability": "Aftermath",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -111139,7 +111143,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -111238,7 +111242,7 @@ backup_data = {
           "Mud-Slap"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -111304,7 +111308,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -111328,7 +111332,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rawst Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Scary Face",
@@ -111361,7 +111365,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Dig",
@@ -111370,7 +111374,7 @@ backup_data = {
           "Embargo"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -111394,7 +111398,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Dig",
@@ -111410,8 +111414,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 31 Leader Clay2 - Driftveil City": {
-        "level": 31,
+      "Lvl 1 Leader Clay2 - Driftveil City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 768,
@@ -111428,7 +111432,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Hasty",
+        "nature": "Timid",
         "moves": [
           "Bulldoze",
           "Crunch",
@@ -111469,7 +111473,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -111502,7 +111506,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -111636,7 +111640,7 @@ backup_data = {
           "Featherdance"
         ],
         "sub_index": 2,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/pilot.png",
         "form": 0,
         "evs": {
@@ -111825,7 +111829,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Air Slash",
@@ -111990,7 +111994,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Tailwind",
@@ -111999,7 +112003,7 @@ backup_data = {
           "Featherdance"
         ],
         "sub_index": 4,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -112023,7 +112027,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Air Slash",
@@ -112065,7 +112069,7 @@ backup_data = {
           "Roost"
         ],
         "sub_index": 1,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -112786,7 +112790,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Quiver Dance",
@@ -112819,7 +112823,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Quiver Dance",
@@ -112854,7 +112858,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Hydro Pump",
@@ -112920,7 +112924,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Wish",
@@ -112929,7 +112933,7 @@ backup_data = {
           "Water Pulse"
         ],
         "sub_index": 0,
-        "ability": "Healer",
+        "ability": "Hydration",
         "sprite": "./images/trainer_sprites/swimmer_f.png",
         "form": 0,
         "evs": {
@@ -112986,7 +112990,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Choice Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Facade",
@@ -113019,7 +113023,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Calm Mind",
@@ -113028,7 +113032,7 @@ backup_data = {
           "Ice Beam"
         ],
         "sub_index": 1,
-        "ability": "Healer",
+        "ability": "Hydration",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -113096,7 +113100,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Anger Point",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -113164,7 +113168,7 @@ backup_data = {
           "Amnesia"
         ],
         "sub_index": 1,
-        "ability": "Water Veil",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -113221,7 +113225,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Aqua Tail",
@@ -113230,7 +113234,7 @@ backup_data = {
           "Brine"
         ],
         "sub_index": 0,
-        "ability": "Water Veil",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/swimmer_f.png",
         "form": 0,
         "evs": {
@@ -113254,7 +113258,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Bright Powder",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Aqua Tail",
@@ -113270,8 +113274,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 49 Leader Marlon2 - Humilau City": {
-        "level": 49,
+      "Lvl 1 Leader Marlon2 - Humilau City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 771,
@@ -113288,7 +113292,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Rash",
+        "nature": "Serious",
         "moves": [
           "Scald",
           "Rain Dance",
@@ -113322,7 +113326,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Entrainment",
@@ -113355,7 +113359,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Entrainment",
@@ -113502,7 +113506,7 @@ backup_data = {
           "Foul Play"
         ],
         "sub_index": 1,
-        "ability": "Insomnia",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/rich_boy.png",
         "form": 0,
         "evs": {
@@ -113528,7 +113532,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Feint",
@@ -113561,7 +113565,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Feint",
@@ -113739,7 +113743,7 @@ backup_data = {
           "Tail Whip"
         ],
         "sub_index": 1,
-        "ability": "Run Away",
+        "ability": "Adaptability",
         "sprite": "./images/trainer_sprites/lady.png",
         "form": 0,
         "evs": {
@@ -113765,7 +113769,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Coil",
@@ -113809,7 +113813,7 @@ backup_data = {
           "Flamethrower"
         ],
         "sub_index": 0,
-        "ability": "Early Bird",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/gentleman.png",
         "form": 0,
         "evs": {
@@ -113842,7 +113846,7 @@ backup_data = {
           "Flamethrower"
         ],
         "sub_index": 1,
-        "ability": "Early Bird",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -113936,7 +113940,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Thunder Fang",
@@ -114004,7 +114008,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Will-O-Wisp",
@@ -114037,7 +114041,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Shadow Ball",
@@ -114136,7 +114140,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Shadow Ball",
@@ -114152,8 +114156,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Shauntal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Shauntal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 772,
@@ -114169,8 +114173,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
-        "nature": "Gentle",
+        "gender": "Female",
+        "nature": "Hasty",
         "moves": [
           "Will-O-Wisp",
           "Grass Knot",
@@ -114202,7 +114206,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Shadow Ball",
@@ -114385,8 +114389,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Shauntal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Shauntal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 772,
@@ -114403,7 +114407,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Expert Belt",
         "gender": "",
-        "nature": "Lonely",
+        "nature": "Brave",
         "moves": [
           "Heavy Slam",
           "Earthquake",
@@ -114469,8 +114473,8 @@ backup_data = {
         },
         "battle_type": "Singles",
         "reward_item": "None",
-        "item": "Muscle Band",
-        "gender": "Male",
+        "item": "Focus Sash",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Shadow Claw",
@@ -114536,7 +114540,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Persim Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Sucker Punch",
@@ -114545,7 +114549,7 @@ backup_data = {
           "Feint Attack"
         ],
         "sub_index": 0,
-        "ability": "Insomnia",
+        "ability": "Frisk",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -114585,8 +114589,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Shauntal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Shauntal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 772,
@@ -114602,8 +114606,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
-        "nature": "Naive",
+        "gender": "Female",
+        "nature": "Modest",
         "moves": [
           "Shadow Claw",
           "Will-O-Wisp",
@@ -114637,7 +114641,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Choice Scarf",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Energy Ball",
@@ -114670,7 +114674,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Shadow Ball",
@@ -114703,7 +114707,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Fire Blast",
@@ -114736,7 +114740,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Shadow Ball",
@@ -114769,7 +114773,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Shadow Ball",
@@ -114802,7 +114806,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Shadow Ball",
@@ -114818,8 +114822,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 58 Elite Four Shauntal3 - Pokémon League": {
-        "level": 58,
+      "Lvl 1 Elite Four Shauntal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 772,
@@ -114835,8 +114839,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Choice Scarf",
-        "gender": "Male",
-        "nature": "Rash",
+        "gender": "Female",
+        "nature": "Naughty",
         "moves": [
           "Energy Ball",
           "Fire Blast",
@@ -114868,7 +114872,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Choice Scarf",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Shadow Ball",
@@ -114945,7 +114949,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -114978,7 +114982,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -115077,7 +115081,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -115143,7 +115147,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -115176,15 +115180,15 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Marshal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Marshal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 774,
@@ -115201,7 +115205,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Leftovers",
         "gender": "Male",
-        "nature": "Bold",
+        "nature": "Relaxed",
         "moves": [
           "Storm Throw",
           "Bulldoze",
@@ -115409,7 +115413,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -115508,7 +115512,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -115548,8 +115552,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Marshal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Marshal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 774,
@@ -115566,7 +115570,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Muscle Band",
         "gender": "Male",
-        "nature": "Relaxed",
+        "nature": "Calm",
         "moves": [
           "Brick Break",
           "Retaliate",
@@ -115732,7 +115736,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Bounce",
@@ -115765,7 +115769,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "High Jump Kick",
@@ -115774,7 +115778,7 @@ backup_data = {
           "U-turn"
         ],
         "sub_index": 2,
-        "ability": "Inner Focus",
+        "ability": "Regenerator",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -115798,7 +115802,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Drain Punch",
@@ -115831,7 +115835,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Drain Punch",
@@ -115864,7 +115868,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Drain Punch",
@@ -115880,8 +115884,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Marshal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Marshal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 774,
@@ -115898,7 +115902,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Expert Belt",
         "gender": "Male",
-        "nature": "Impish",
+        "nature": "Timid",
         "moves": [
           "High Jump Kick",
           "U-turn",
@@ -116113,8 +116117,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Marshal3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Marshal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 774,
@@ -116131,7 +116135,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Wise Glasses",
         "gender": "Male",
-        "nature": "Brave",
+        "nature": "Modest",
         "moves": [
           "Aura Sphere",
           "Shadow Ball",
@@ -116273,7 +116277,7 @@ backup_data = {
           "Hammer Arm"
         ],
         "sub_index": 2,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -116339,7 +116343,7 @@ backup_data = {
           "Dynamic Punch"
         ],
         "sub_index": 2,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -116405,7 +116409,7 @@ backup_data = {
           "Hammer Arm"
         ],
         "sub_index": 2,
-        "ability": "Guts",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -116445,8 +116449,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 58 Elite Four Marshal3 - Pokémon League": {
-        "level": 58,
+      "Lvl 1 Elite Four Marshal3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 774,
@@ -116463,7 +116467,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Flame Orb",
         "gender": "Male",
-        "nature": "Modest",
+        "nature": "Serious",
         "moves": [
           "Hammer Arm",
           "Bulk Up",
@@ -116530,7 +116534,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Crunch",
@@ -116563,7 +116567,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Head Smash",
@@ -116704,7 +116708,7 @@ backup_data = {
           "High Jump Kick"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -116770,7 +116774,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 2,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -116794,7 +116798,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Focus Punch",
@@ -116803,7 +116807,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 2,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -116827,7 +116831,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Crunch",
@@ -116843,8 +116847,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Grimsley3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Grimsley3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 773,
@@ -116860,8 +116864,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
-        "nature": "Hasty",
+        "gender": "Female",
+        "nature": "Adamant",
         "moves": [
           "Crunch",
           "Brick Break",
@@ -116926,7 +116930,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Facade",
@@ -116959,7 +116963,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Facade",
@@ -116968,7 +116972,7 @@ backup_data = {
           "High Jump Kick"
         ],
         "sub_index": 2,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -116993,12 +116997,12 @@ backup_data = {
         },
         "battle_type": "Singles",
         "reward_item": "None",
-        "item": "Expert Belt",
-        "gender": "Male",
+        "item": "Chople Berry",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Crunch",
-          "Dragon Claw",
+          "Dragon Tail",
           "Earthquake",
           "Rock Tomb"
         ],
@@ -117036,7 +117040,7 @@ backup_data = {
           "Foul Play"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -117060,7 +117064,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Rock Slide",
@@ -117201,15 +117205,15 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Grimsley3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Grimsley3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 773,
@@ -117225,8 +117229,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Expert Belt",
-        "gender": "Male",
-        "nature": "Docile",
+        "gender": "Female",
+        "nature": "Careful",
         "moves": [
           "Crunch",
           "Dragon Claw",
@@ -117358,8 +117362,8 @@ backup_data = {
         },
         "battle_type": "Singles",
         "reward_item": "None",
-        "item": "Muscle Band",
-        "gender": "Male",
+        "item": "Scope Lens",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Night Slash",
@@ -117474,8 +117478,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Grimsley3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Grimsley3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 773,
@@ -117491,8 +117495,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
-        "nature": "Quirky",
+        "gender": "Female",
+        "nature": "Brave",
         "moves": [
           "Night Slash",
           "Psycho Cut",
@@ -117559,12 +117563,12 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Quick Claw",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Night Slash",
           "X-Scissor",
-          "Metal Claw",
+          "Iron Head",
           "Aerial Ace"
         ],
         "sub_index": 4,
@@ -117658,7 +117662,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Guillotine",
@@ -117724,7 +117728,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Iron Head",
@@ -118037,8 +118041,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 58 Elite Four Grimsley3 - Pokémon League": {
-        "level": 58,
+      "Lvl 1 Elite Four Grimsley3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 773,
@@ -118054,8 +118058,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Quick Claw",
-        "gender": "Male",
-        "nature": "Hasty",
+        "gender": "Female",
+        "nature": "Gentle",
         "moves": [
           "Night Slash",
           "X-Scissor",
@@ -118122,7 +118126,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Psychic",
@@ -118155,7 +118159,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Psychic",
@@ -118171,8 +118175,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Caitlin3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Caitlin3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 775,
@@ -118188,8 +118192,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
-        "nature": "Quirky",
+        "gender": "Female",
+        "nature": "Careful",
         "moves": [
           "Psychic",
           "Energy Ball",
@@ -118221,7 +118225,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Leftovers",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Psychic",
@@ -118256,7 +118260,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Expert Belt",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Psychic",
@@ -118298,7 +118302,7 @@ backup_data = {
           "Air Slash"
         ],
         "sub_index": 1,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -118322,7 +118326,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Air Slash",
@@ -118364,7 +118368,7 @@ backup_data = {
           "Light Screen"
         ],
         "sub_index": 0,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/pilot.png",
         "form": 0,
         "evs": {
@@ -118388,7 +118392,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wacan Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Air Cutter",
@@ -118430,7 +118434,7 @@ backup_data = {
           "Whirlwind"
         ],
         "sub_index": 0,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/artist.png",
         "form": 0,
         "evs": {
@@ -118463,7 +118467,7 @@ backup_data = {
           "Whirlwind"
         ],
         "sub_index": 0,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/motorcyclist.png",
         "form": 0,
         "evs": {
@@ -118496,7 +118500,7 @@ backup_data = {
           "Whirlwind"
         ],
         "sub_index": 1,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/motorcyclist.png",
         "form": 0,
         "evs": {
@@ -118595,7 +118599,7 @@ backup_data = {
           "Light Screen"
         ],
         "sub_index": 1,
-        "ability": "Wonder Skin",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -118718,7 +118722,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Psychic",
@@ -118734,8 +118738,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 37 Leader Skyla2 - Mistralton City": {
-        "level": 37,
+      "Lvl 1 Leader Skyla2 - Mistralton City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 769,
@@ -118751,8 +118755,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
-        "nature": "Docile",
+        "gender": "Female",
+        "nature": "Bashful",
         "moves": [
           "Air Cutter",
           "Psychic",
@@ -118767,8 +118771,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Caitlin3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Caitlin3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 775,
@@ -118784,8 +118788,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Expert Belt",
-        "gender": "Male",
-        "nature": "Quirky",
+        "gender": "Female",
+        "nature": "Serious",
         "moves": [
           "Psychic",
           "Shadow Ball",
@@ -118818,7 +118822,7 @@ backup_data = {
         },
         "battle_type": "Singles",
         "reward_item": "None",
-        "item": "Wise Glasses",
+        "item": "Colbur Berry",
         "gender": "Female",
         "nature": "Gentle",
         "moves": [
@@ -118901,8 +118905,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 56 Elite Four Caitlin3 - Pokémon League": {
-        "level": 56,
+      "Lvl 1 Elite Four Caitlin3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 775,
@@ -118919,7 +118923,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Wise Glasses",
         "gender": "Female",
-        "nature": "Timid",
+        "nature": "Quirky",
         "moves": [
           "Psychic",
           "Shadow Ball",
@@ -119068,8 +119072,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 58 Elite Four Caitlin3 - Pokémon League": {
-        "level": 58,
+      "Lvl 1 Elite Four Caitlin3 - Pokémon League": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 775,
@@ -119086,7 +119090,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Life Orb",
         "gender": "",
-        "nature": "Lonely",
+        "nature": "Brave",
         "moves": [
           "Zen Headbutt",
           "Bullet Punch",
@@ -119285,7 +119289,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Aqua Tail",
@@ -119329,7 +119333,7 @@ backup_data = {
           "Toxic"
         ],
         "sub_index": 1,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -119353,7 +119357,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Swords Dance",
@@ -119362,7 +119366,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 1,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -119395,7 +119399,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 1,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -119494,7 +119498,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 1,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -119527,7 +119531,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 2,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -119551,7 +119555,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Chesto Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Horn Drill",
@@ -119584,7 +119588,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Mud-Slap",
@@ -119593,7 +119597,7 @@ backup_data = {
           "Scratch"
         ],
         "sub_index": 0,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -119617,7 +119621,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Earthquake",
@@ -119633,8 +119637,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 33 Leader Clay2 - Driftveil City": {
-        "level": 33,
+      "Lvl 1 Leader Clay2 - Driftveil City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 768,
@@ -119651,7 +119655,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Brave",
+        "nature": "Quirky",
         "moves": [
           "Bulldoze",
           "Metal Claw",
@@ -119718,7 +119722,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Acrobatics",
@@ -119817,7 +119821,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Air Slash",
@@ -119850,7 +119854,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Cross Poison",
@@ -119894,7 +119898,7 @@ backup_data = {
           "Flamethrower"
         ],
         "sub_index": 3,
-        "ability": "Rough Skin",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -119951,7 +119955,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Life Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Fire Punch",
@@ -120017,7 +120021,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Rocky Helmet",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Substitute",
@@ -120083,7 +120087,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "Zoom Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Dragon Dance",
@@ -120116,7 +120120,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Life Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Fire Punch",
@@ -120132,8 +120136,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 46 Leader Drayden2 - Opelucid City": {
-        "level": 46,
+      "Lvl 1 Leader Drayden2 - Opelucid City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 770,
@@ -120150,7 +120154,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Gentle",
+        "nature": "Careful",
         "moves": [
           "Dragon Tail",
           "Revenge",
@@ -120182,7 +120186,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Life Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Fire Punch",
@@ -120316,7 +120320,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Quick Claw",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Rock Blast",
@@ -120558,7 +120562,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 5,
-        "ability": "Immunity",
+        "ability": "Thick Fat",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -120659,7 +120663,7 @@ backup_data = {
           "Roar"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/policeman.png",
         "form": 0,
         "evs": {
@@ -120692,7 +120696,7 @@ backup_data = {
           "Extreme Speed"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/boss_trainer.png",
         "form": 0,
         "evs": {
@@ -120725,7 +120729,7 @@ backup_data = {
           "Bite"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -120824,7 +120828,7 @@ backup_data = {
           "Roar"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -120892,7 +120896,7 @@ backup_data = {
           "Rapid Spin"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Natural Cure",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -120958,7 +120962,7 @@ backup_data = {
           "Scald"
         ],
         "sub_index": 1,
-        "ability": "Illuminate",
+        "ability": "Natural Cure",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -121059,7 +121063,7 @@ backup_data = {
           "Hone Claws"
         ],
         "sub_index": 1,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -121092,7 +121096,7 @@ backup_data = {
           "Venoshock"
         ],
         "sub_index": 1,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/hooligans.png",
         "form": 0,
         "evs": {
@@ -121158,7 +121162,7 @@ backup_data = {
           "Hone Claws"
         ],
         "sub_index": 0,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -121182,7 +121186,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Scary Face",
@@ -121191,7 +121195,7 @@ backup_data = {
           "Hone Claws"
         ],
         "sub_index": 0,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -121215,7 +121219,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Earthquake",
@@ -121257,7 +121261,7 @@ backup_data = {
           "Hone Claws"
         ],
         "sub_index": 1,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -121281,7 +121285,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Scary Face",
@@ -121448,7 +121452,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Acrobatics",
@@ -121481,7 +121485,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Psychic",
@@ -121589,7 +121593,7 @@ backup_data = {
           "Attract"
         ],
         "sub_index": 0,
-        "ability": "Unaware",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -121613,7 +121617,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Psychic",
@@ -121655,15 +121659,15 @@ backup_data = {
           "Amnesia"
         ],
         "sub_index": 0,
-        "ability": "Unaware",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/doctor.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 37 Leader Skyla2 - Mistralton City": {
-        "level": 37,
+      "Lvl 1 Leader Skyla2 - Mistralton City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 769,
@@ -121679,8 +121683,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
-        "nature": "Docile",
+        "gender": "Female",
+        "nature": "Bashful",
         "moves": [
           "Acrobatics",
           "Psychic",
@@ -121881,7 +121885,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Choice Scarf",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Water Spout",
@@ -121914,7 +121918,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Hyper Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Hex",
@@ -121923,7 +121927,7 @@ backup_data = {
           "Ominous Wind"
         ],
         "sub_index": 0,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -121989,7 +121993,7 @@ backup_data = {
           "Brine"
         ],
         "sub_index": 1,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -122029,8 +122033,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 51 Leader Marlon2 - Humilau City": {
-        "level": 51,
+      "Lvl 1 Leader Marlon2 - Humilau City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 771,
@@ -122047,7 +122051,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Mild",
+        "nature": "Hardy",
         "moves": [
           "Scald",
           "Shadow Ball",
@@ -122248,7 +122252,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Retaliate",
@@ -123981,7 +123985,7 @@ backup_data = {
           "Stealth Rock"
         ],
         "sub_index": 1,
-        "ability": "Rock Head",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -124117,7 +124121,7 @@ backup_data = {
           "Rain Dance"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/striker.png",
         "form": 0,
         "evs": {
@@ -124141,7 +124145,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Tailwind",
@@ -124174,7 +124178,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Tailwind",
@@ -124207,7 +124211,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Hurricane",
@@ -124240,7 +124244,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Hurricane",
@@ -124273,7 +124277,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Air Slash",
@@ -124339,7 +124343,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Brave Bird",
@@ -124348,7 +124352,7 @@ backup_data = {
           "Roost"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -124381,7 +124385,7 @@ backup_data = {
           "Aqua Ring"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Big Pecks",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -124438,7 +124442,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Tailwind",
@@ -124454,8 +124458,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 39 Leader Skyla2 - Mistralton City": {
-        "level": 39,
+      "Lvl 1 Leader Skyla2 - Mistralton City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 769,
@@ -124471,8 +124475,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
-        "nature": "Hasty",
+        "gender": "Female",
+        "nature": "Brave",
         "moves": [
           "Air Slash",
           "Surf",
@@ -124572,7 +124576,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Synchronoise",
@@ -124640,7 +124644,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Air Slash",
@@ -124708,7 +124712,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Punishment",
@@ -124741,7 +124745,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Punishment",
@@ -125174,7 +125178,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Hammer Arm",
@@ -125207,7 +125211,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Flare Blitz",
@@ -125273,7 +125277,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Hammer Arm",
@@ -125317,7 +125321,7 @@ backup_data = {
           "Refresh"
         ],
         "sub_index": 0,
-        "ability": "Own Tempo",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -125341,7 +125345,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Wring Out",
@@ -125374,7 +125378,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Wring Out",
@@ -125383,7 +125387,7 @@ backup_data = {
           "Refresh"
         ],
         "sub_index": 2,
-        "ability": "Own Tempo",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -125611,7 +125615,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Giga Impact",
@@ -125677,7 +125681,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Megahorn",
@@ -125686,7 +125690,7 @@ backup_data = {
           "Revenge"
         ],
         "sub_index": 1,
-        "ability": "Reckless",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -125710,7 +125714,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Head Charge",
@@ -125884,7 +125888,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 2,
-        "ability": "Reckless",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -125950,7 +125954,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 2,
-        "ability": "Reckless",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -126049,7 +126053,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 2,
-        "ability": "Reckless",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -126143,7 +126147,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Power Gem",
@@ -126178,7 +126182,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Hyper Fang",
@@ -126211,7 +126215,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Hyper Fang",
@@ -126356,7 +126360,7 @@ backup_data = {
           "Brine"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -126553,7 +126557,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Brave Bird",
@@ -126562,7 +126566,7 @@ backup_data = {
           "Feint"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -126595,7 +126599,7 @@ backup_data = {
           "Feint"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -126630,7 +126634,7 @@ backup_data = {
           "Body Slam"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Forewarn",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -126766,7 +126770,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 2,
-        "ability": "Rock Head",
+        "ability": "Pressure",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -126801,7 +126805,7 @@ backup_data = {
           "Agility"
         ],
         "sub_index": 0,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -126834,7 +126838,7 @@ backup_data = {
           "Gastro Acid"
         ],
         "sub_index": 1,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -126858,7 +126862,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Sucker Punch",
@@ -126867,7 +126871,7 @@ backup_data = {
           "Electro Ball"
         ],
         "sub_index": 1,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -126891,7 +126895,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Charge Beam",
@@ -126924,7 +126928,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Agility",
@@ -126933,7 +126937,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 0,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -126964,8 +126968,8 @@ backup_data = {
         "moves": [
           "Solar Beam",
           "Natural Gift",
-          "Air Slash",
-          "Leaf Tornado"
+          "Swords Dance",
+          "Air Slash"
         ],
         "sub_index": 1,
         "ability": "Chlorophyll",
@@ -127003,7 +127007,7 @@ backup_data = {
           "Thrash"
         ],
         "sub_index": 2,
-        "ability": "Oblivious",
+        "ability": "Snow Cloak",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -127027,7 +127031,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Blizzard",
@@ -127427,7 +127431,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Dig",
@@ -127460,7 +127464,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Earthquake",
@@ -127476,8 +127480,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 31 Leader Clay2 - Driftveil City": {
-        "level": 31,
+      "Lvl 1 Leader Clay2 - Driftveil City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 768,
@@ -127494,7 +127498,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Mild",
+        "nature": "Naughty",
         "moves": [
           "Bulldoze",
           "Crush Claw",
@@ -127537,7 +127541,7 @@ backup_data = {
           "Steel Wing"
         ],
         "sub_index": 2,
-        "ability": "Keen Eye",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -127561,7 +127565,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Aerial Ace",
@@ -127603,7 +127607,7 @@ backup_data = {
           "Spikes"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -127627,7 +127631,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Night Slash",
@@ -127660,7 +127664,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Steel Wing",
@@ -127709,8 +127713,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 37 Leader Skyla2 - Mistralton City": {
-        "level": 37,
+      "Lvl 1 Leader Skyla2 - Mistralton City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 769,
@@ -127726,8 +127730,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
-        "nature": "Gentle",
+        "gender": "Female",
+        "nature": "Impish",
         "moves": [
           "Aerial Ace",
           "Steel Wing",
@@ -127930,7 +127934,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "PP Max",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Fire Blast",
@@ -127963,7 +127967,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Fire Blast",
@@ -127972,7 +127976,7 @@ backup_data = {
           "Shell Smash"
         ],
         "sub_index": 1,
-        "ability": "Weak Armor",
+        "ability": "Flame Body",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -128132,7 +128136,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "PP Max",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Outrage",
@@ -128209,7 +128213,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -128439,7 +128443,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Fury Swipes",
@@ -128518,7 +128522,7 @@ backup_data = {
           "Psyshock"
         ],
         "sub_index": 5,
-        "ability": "Thick Fat",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -128542,7 +128546,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Power Gem",
@@ -128577,7 +128581,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rare Candy",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Amnesia",
@@ -128586,7 +128590,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Snow Cloak",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -128645,7 +128649,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rare Candy",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Mud Bomb",
@@ -128687,7 +128691,7 @@ backup_data = {
           "Belly Drum"
         ],
         "sub_index": 1,
-        "ability": "Water Absorb",
+        "ability": "Damp",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -128755,7 +128759,7 @@ backup_data = {
           "Sing"
         ],
         "sub_index": 0,
-        "ability": "Cute Charm",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -128815,7 +128819,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rare Candy",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Dragon Rush",
@@ -128848,7 +128852,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Dragon Rush",
@@ -128951,7 +128955,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rare Candy",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Hyper Beam",
@@ -129052,7 +129056,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Iron Defense",
@@ -129096,7 +129100,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 1,
-        "ability": "Limber",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/waiter.png",
         "form": 0,
         "evs": {
@@ -129162,7 +129166,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 1,
-        "ability": "Limber",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -129188,7 +129192,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Moomoo Milk",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Wonder Room",
@@ -129262,7 +129266,7 @@ backup_data = {
           "Water Sport"
         ],
         "sub_index": 1,
-        "ability": "Damp",
+        "ability": "Cloud Nine",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -129497,7 +129501,7 @@ backup_data = {
           "Poison Gas"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Aftermath",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -129624,7 +129628,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ether",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Cross Poison",
@@ -129699,7 +129703,7 @@ backup_data = {
           "Hone Claws"
         ],
         "sub_index": 0,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/biker.png",
         "form": 0,
         "evs": {
@@ -129732,7 +129736,7 @@ backup_data = {
           "Toxic Spikes"
         ],
         "sub_index": 0,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -129798,7 +129802,7 @@ backup_data = {
           "Venoshock"
         ],
         "sub_index": 0,
-        "ability": "Battle Armor",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -129824,7 +129828,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ether",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Gastro Acid",
@@ -129857,7 +129861,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Gastro Acid",
@@ -129866,7 +129870,7 @@ backup_data = {
           "Spit Up"
         ],
         "sub_index": 2,
-        "ability": "Liquid Ooze",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -129901,7 +129905,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Tinted Lens",
         "sprite": "./images/trainer_sprites/lady.png",
         "form": 0,
         "evs": {
@@ -129934,7 +129938,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 1,
-        "ability": "Oblivious",
+        "ability": "Tinted Lens",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -129963,13 +129967,13 @@ backup_data = {
         "gender": "Male",
         "nature": "Calm",
         "moves": [
-          "Double-Edge",
+          "Encore",
           "Bug Buzz",
           "Zen Headbutt",
           "Helping Hand"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/rich_boy.png",
         "form": 0,
         "evs": {
@@ -129996,13 +130000,13 @@ backup_data = {
         "gender": "Male",
         "nature": "Impish",
         "moves": [
-          "Double-Edge",
+          "Encore",
           "Bug Buzz",
           "Zen Headbutt",
           "Helping Hand"
         ],
         "sub_index": 1,
-        "ability": "Illuminate",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130028,7 +130032,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Big Pearl",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Mean Look",
@@ -130037,7 +130041,7 @@ backup_data = {
           "Foul Play"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Stall",
         "sprite": "./images/trainer_sprites/socialite.png",
         "form": 0,
         "evs": {
@@ -130138,7 +130142,7 @@ backup_data = {
           "Psychic"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/gentleman.png",
         "form": 0,
         "evs": {
@@ -130171,7 +130175,7 @@ backup_data = {
           "Calm Mind"
         ],
         "sub_index": 1,
-        "ability": "Oblivious",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -130206,7 +130210,7 @@ backup_data = {
           "Thrash"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Anger Point",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -130239,7 +130243,7 @@ backup_data = {
           "Thrash"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Anger Point",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130406,7 +130410,7 @@ backup_data = {
           "Brick Break"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Guts",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -130430,7 +130434,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Megahorn",
@@ -130439,7 +130443,7 @@ backup_data = {
           "Close Combat"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Guts",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -130540,7 +130544,7 @@ backup_data = {
           "Mega Punch"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Iron Fist",
         "sprite": "./images/trainer_sprites/battle_girl.png",
         "form": 0,
         "evs": {
@@ -130608,7 +130612,7 @@ backup_data = {
           "Psychic"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -130643,7 +130647,7 @@ backup_data = {
           "Withdraw"
         ],
         "sub_index": 1,
-        "ability": "Oblivious",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -130702,7 +130706,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Endeavor",
@@ -130744,7 +130748,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Guts",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130770,7 +130774,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Hyper Voice",
@@ -130779,7 +130783,7 @@ backup_data = {
           "Amnesia"
         ],
         "sub_index": 1,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -130812,7 +130816,7 @@ backup_data = {
           "Amnesia"
         ],
         "sub_index": 1,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130838,7 +130842,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Fling",
@@ -130847,7 +130851,7 @@ backup_data = {
           "Flail"
         ],
         "sub_index": 2,
-        "ability": "Gluttony",
+        "ability": "Quick Feet",
         "sprite": "./images/trainer_sprites/pokfan.png",
         "form": 0,
         "evs": {
@@ -130880,7 +130884,7 @@ backup_data = {
           "Flail"
         ],
         "sub_index": 2,
-        "ability": "Gluttony",
+        "ability": "Quick Feet",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130906,7 +130910,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Curse",
@@ -130948,7 +130952,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 3,
-        "ability": "Simple",
+        "ability": "Unaware",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -130974,7 +130978,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Max Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Slam",
@@ -131104,7 +131108,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Black Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Bide",
@@ -131145,7 +131149,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -131209,7 +131213,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -131269,7 +131273,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/no_data.png",
         "form": 0,
         "evs": {
@@ -131359,7 +131363,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/no_data.png",
         "form": 0,
         "evs": {
@@ -131422,7 +131426,7 @@ backup_data = {
           "Bide"
         ],
         "sub_index": 1,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -131455,7 +131459,7 @@ backup_data = {
           "Bide"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/rich_boy.png",
         "form": 0,
         "evs": {
@@ -131479,13 +131483,13 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -131588,8 +131592,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 11 Leader Cheren2 - Aspertia City": {
-        "level": 11,
+      "Lvl 1 Leader Cheren2 - Aspertia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 764,
@@ -131606,7 +131610,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Bold",
+        "nature": "Quiet",
         "moves": [
           "Work Up",
           "Bite",
@@ -131649,7 +131653,7 @@ backup_data = {
           "Extrasensory"
         ],
         "sub_index": 0,
-        "ability": "Insomnia",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/pilot.png",
         "form": 0,
         "evs": {
@@ -131673,7 +131677,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Dream Eater",
@@ -131682,7 +131686,7 @@ backup_data = {
           "Extrasensory"
         ],
         "sub_index": 1,
-        "ability": "Insomnia",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -131752,7 +131756,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 0,
-        "ability": "Hyper Cutter",
+        "ability": "Intimidate",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -131818,7 +131822,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 1,
-        "ability": "Hyper Cutter",
+        "ability": "Intimidate",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -131844,7 +131848,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Moomoo Milk",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Inferno",
@@ -131877,7 +131881,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Inferno",
@@ -131921,7 +131925,7 @@ backup_data = {
           "Captivate"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Scrappy",
         "sprite": "./images/trainer_sprites/baker.png",
         "form": 0,
         "evs": {
@@ -132189,7 +132193,7 @@ backup_data = {
           "Sing"
         ],
         "sub_index": 0,
-        "ability": "Cute Charm",
+        "ability": "Magic Guard",
         "sprite": "./images/trainer_sprites/doctor.png",
         "form": 0,
         "evs": {
@@ -132224,7 +132228,7 @@ backup_data = {
           "Screech"
         ],
         "sub_index": 0,
-        "ability": "Speed Boost",
+        "ability": "Compound Eyes",
         "sprite": "./images/trainer_sprites/clerk_m.png",
         "form": 0,
         "evs": {
@@ -132417,7 +132421,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Perish Song",
@@ -132494,7 +132498,7 @@ backup_data = {
           "Night Slash"
         ],
         "sub_index": 3,
-        "ability": "Swarm",
+        "ability": "Technician",
         "sprite": "./images/trainer_sprites/clerk_m.png",
         "form": 0,
         "evs": {
@@ -132553,7 +132557,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Lucky Chant",
@@ -132588,7 +132592,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Leaf Storm",
@@ -132597,7 +132601,7 @@ backup_data = {
           "Solar Beam"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Solar Power",
         "sprite": "./images/trainer_sprites/clerk_f.png",
         "form": 0,
         "evs": {
@@ -132630,7 +132634,7 @@ backup_data = {
           "Bullet Seed"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Solar Power",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -132689,7 +132693,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Lucky Chant",
@@ -132757,7 +132761,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Oran Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Venoshock",
@@ -132823,7 +132827,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Venoshock",
@@ -133021,7 +133025,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Clear Smog",
@@ -133037,8 +133041,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 16 Leader Roxie2 - Virbank City": {
-        "level": 16,
+      "Lvl 1 Leader Roxie2 - Virbank City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 765,
@@ -133054,8 +133058,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Oran Berry",
-        "gender": "Male",
-        "nature": "Lonely",
+        "gender": "Female",
+        "nature": "Careful",
         "moves": [
           "Venoshock",
           "Assurance",
@@ -133456,7 +133460,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Detect",
@@ -133489,7 +133493,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Swords Dance",
@@ -133522,7 +133526,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Swords Dance",
@@ -133555,7 +133559,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "X-Scissor",
@@ -133599,7 +133603,7 @@ backup_data = {
           "Egg Bomb"
         ],
         "sub_index": 0,
-        "ability": "Natural Cure",
+        "ability": "Serene Grace",
         "sprite": "./images/trainer_sprites/doctor.png",
         "form": 0,
         "evs": {
@@ -133665,7 +133669,7 @@ backup_data = {
           "Egg Bomb"
         ],
         "sub_index": 0,
-        "ability": "Natural Cure",
+        "ability": "Serene Grace",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -133700,7 +133704,7 @@ backup_data = {
           "Double Hit"
         ],
         "sub_index": 0,
-        "ability": "Inner Focus",
+        "ability": "Early Bird",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -133724,7 +133728,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Crunch",
@@ -133733,7 +133737,7 @@ backup_data = {
           "Double Hit"
         ],
         "sub_index": 1,
-        "ability": "Inner Focus",
+        "ability": "Early Bird",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -133893,7 +133897,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Astonish",
@@ -133926,7 +133930,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Shadow Ball",
@@ -133959,7 +133963,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Astonish",
@@ -134036,7 +134040,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 0,
-        "ability": "Sand Veil",
+        "ability": "Arena Trap",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -134071,7 +134075,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 1,
-        "ability": "Sand Veil",
+        "ability": "Arena Trap",
         "sprite": "./images/trainer_sprites/depot_agent.png",
         "form": 0,
         "evs": {
@@ -134137,7 +134141,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 1,
-        "ability": "Sand Veil",
+        "ability": "Arena Trap",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -134229,7 +134233,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Safeguard",
@@ -134273,7 +134277,7 @@ backup_data = {
           "Uproar"
         ],
         "sub_index": 0,
-        "ability": "Keen Eye",
+        "ability": "Tangled Feet",
         "sprite": "./images/trainer_sprites/musician.png",
         "form": 0,
         "evs": {
@@ -134433,7 +134437,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Bestow",
@@ -134613,7 +134617,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/policeman.png",
         "form": 0,
         "evs": {
@@ -134781,7 +134785,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 1,
-        "ability": "Cute Charm",
+        "ability": "Technician",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -134906,7 +134910,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Ultra Ball",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Weather Ball",
@@ -134939,7 +134943,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Rain Dance",
@@ -134972,7 +134976,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Hail",
@@ -135005,7 +135009,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Sunny Day",
@@ -135038,7 +135042,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Weather Ball",
@@ -135071,7 +135075,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Weather Ball",
@@ -135104,7 +135108,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Weather Ball",
@@ -135137,7 +135141,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Rain Dance",
@@ -135181,7 +135185,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 0,
-        "ability": "Rock Head",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -135214,7 +135218,7 @@ backup_data = {
           "Earthquake"
         ],
         "sub_index": 0,
-        "ability": "Rock Head",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -135350,7 +135354,7 @@ backup_data = {
           "Psychic"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Forewarn",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -135418,7 +135422,7 @@ backup_data = {
           "Psychic"
         ],
         "sub_index": 0,
-        "ability": "Soundproof",
+        "ability": "Filter",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -135444,7 +135448,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Dizzy Punch",
@@ -135477,7 +135481,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Dizzy Punch",
@@ -135486,7 +135490,7 @@ backup_data = {
           "Jump Kick"
         ],
         "sub_index": 0,
-        "ability": "Cute Charm",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/socialite.png",
         "form": 0,
         "evs": {
@@ -135510,7 +135514,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Return",
@@ -135545,7 +135549,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Inferno",
@@ -135554,7 +135558,7 @@ backup_data = {
           "Imprison"
         ],
         "sub_index": 1,
-        "ability": "Flash Fire",
+        "ability": "Flame Body",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -135578,7 +135582,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Shadow Ball",
@@ -135587,7 +135591,7 @@ backup_data = {
           "Confuse Ray"
         ],
         "sub_index": 0,
-        "ability": "Flash Fire",
+        "ability": "Flame Body",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -135646,7 +135650,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Magnet",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Volt Switch",
@@ -135723,7 +135727,7 @@ backup_data = {
           "Gear Grind"
         ],
         "sub_index": 0,
-        "ability": "Plus",
+        "ability": "Minus",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -135883,7 +135887,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Charm",
@@ -135984,7 +135988,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Protect",
@@ -135993,7 +135997,7 @@ backup_data = {
           "String Shot"
         ],
         "sub_index": 0,
-        "ability": "Leaf Guard",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/waitress.png",
         "form": 0,
         "evs": {
@@ -136026,7 +136030,7 @@ backup_data = {
           "String Shot"
         ],
         "sub_index": 0,
-        "ability": "Leaf Guard",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -136149,7 +136153,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Protect",
@@ -136184,7 +136188,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Discharge",
@@ -136217,7 +136221,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Volt Switch",
@@ -136250,7 +136254,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wide Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Thunder",
@@ -136316,7 +136320,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Encore",
@@ -136382,7 +136386,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Acrobatics",
@@ -136415,7 +136419,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Discharge",
@@ -136431,8 +136435,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 28 Leader Elesa2 - Nimbasa City": {
-        "level": 28,
+      "Lvl 1 Leader Elesa2 - Nimbasa City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 767,
@@ -136448,8 +136452,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
-        "nature": "Careful",
+        "gender": "Female",
+        "nature": "Lonely",
         "moves": [
           "Volt Switch",
           "Quick Attack",
@@ -136483,7 +136487,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Thunderbolt",
@@ -136551,7 +136555,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Flame Charge",
@@ -136753,7 +136757,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Life Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Leaf Storm",
@@ -136828,7 +136832,7 @@ backup_data = {
           "Leaf Blade"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -136852,7 +136856,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Helping Hand",
@@ -136861,7 +136865,7 @@ backup_data = {
           "Razor Leaf"
         ],
         "sub_index": 1,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -136885,7 +136889,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Leaf Storm",
@@ -136918,7 +136922,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Helping Hand",
@@ -136927,15 +136931,15 @@ backup_data = {
           "Razor Leaf"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/nurse.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 24 Leader Burgh2 - Castelia City": {
-        "level": 24,
+      "Lvl 1 Leader Burgh2 - Castelia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 766,
@@ -136952,7 +136956,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Hardy",
+        "nature": "Rash",
         "moves": [
           "Struggle Bug",
           "Razor Leaf",
@@ -136984,7 +136988,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Leaf Storm",
@@ -136993,7 +136997,7 @@ backup_data = {
           "X-Scissor"
         ],
         "sub_index": 1,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -137219,7 +137223,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Recover",
@@ -137252,7 +137256,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Recover",
@@ -137355,7 +137359,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Take Down",
@@ -137388,7 +137392,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Air Balloon",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Volt Switch",
@@ -137421,7 +137425,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Magnet",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Electro Ball",
@@ -137437,8 +137441,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 28 Leader Elesa2 - Nimbasa City": {
-        "level": 28,
+      "Lvl 1 Leader Elesa2 - Nimbasa City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 767,
@@ -137454,8 +137458,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
-        "nature": "Brave",
+        "gender": "Female",
+        "nature": "Bold",
         "moves": [
           "Volt Switch",
           "Take Down",
@@ -137487,7 +137491,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Take Down",
@@ -137592,7 +137596,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Bug Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Volt Switch",
@@ -137625,7 +137629,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Electro Ball",
@@ -137634,7 +137638,7 @@ backup_data = {
           "Bug Bite"
         ],
         "sub_index": 0,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -137667,15 +137671,15 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 2,
-        "ability": "Compound Eyes",
+        "ability": "Unnerve",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 28 Leader Elesa2 - Nimbasa City": {
-        "level": 28,
+      "Lvl 1 Leader Elesa2 - Nimbasa City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 767,
@@ -137691,8 +137695,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
-        "nature": "Quiet",
+        "gender": "Female",
+        "nature": "Rash",
         "moves": [
           "Volt Switch",
           "X-Scissor",
@@ -137768,7 +137772,7 @@ backup_data = {
           "Smack Down"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -137835,7 +137839,7 @@ backup_data = {
           "Sand Attack"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -137875,8 +137879,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 22 Leader Burgh2 - Castelia City": {
-        "level": 22,
+      "Lvl 1 Leader Burgh2 - Castelia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 766,
@@ -137893,7 +137897,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Brave",
+        "nature": "Sassy",
         "moves": [
           "Struggle Bug",
           "Rock Blast",
@@ -137960,7 +137964,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Yawn",
@@ -137993,7 +137997,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Yawn",
@@ -138002,7 +138006,7 @@ backup_data = {
           "Curse"
         ],
         "sub_index": 1,
-        "ability": "Hydration",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -138035,7 +138039,7 @@ backup_data = {
           "Yawn"
         ],
         "sub_index": 1,
-        "ability": "Hydration",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -138059,7 +138063,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Final Gambit",
@@ -138108,8 +138112,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 22 Leader Burgh2 - Castelia City": {
-        "level": 22,
+      "Lvl 1 Leader Burgh2 - Castelia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 766,
@@ -138126,7 +138130,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Adamant",
+        "nature": "Jolly",
         "moves": [
           "Struggle Bug",
           "Mega Drain",
@@ -138193,7 +138197,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "X-Scissor",
@@ -138308,8 +138312,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 22 Leader Burgh2 - Castelia City": {
-        "level": 22,
+      "Lvl 1 Leader Burgh2 - Castelia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 766,
@@ -138326,7 +138330,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Serious",
+        "nature": "Gentle",
         "moves": [
           "Struggle Bug",
           "Headbutt",
@@ -138360,7 +138364,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Eviolite",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Bulldoze",
@@ -138393,7 +138397,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Screech",
@@ -138459,7 +138463,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Persim Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Sky Uppercut",
@@ -138468,7 +138472,7 @@ backup_data = {
           "U-turn"
         ],
         "sub_index": 1,
-        "ability": "Hyper Cutter",
+        "ability": "Sand Veil",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -138536,7 +138540,7 @@ backup_data = {
           "Feint Attack"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -138560,7 +138564,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Jump Kick",
@@ -138602,7 +138606,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -138635,7 +138639,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 2,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -138668,7 +138672,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -138692,7 +138696,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Charm",
@@ -138701,7 +138705,7 @@ backup_data = {
           "Jump Kick"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -138725,7 +138729,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Jump Kick",
@@ -138734,7 +138738,7 @@ backup_data = {
           "Leech Seed"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -138826,7 +138830,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Silk Scarf",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Bite",
@@ -138859,7 +138863,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Bite",
@@ -138900,7 +138904,7 @@ backup_data = {
           "Leer"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Pickup",
         "sprite": "./images/trainer_sprites/janitor.png",
         "form": 0,
         "evs": {
@@ -138966,7 +138970,7 @@ backup_data = {
           "Odor Sleuth"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Pickup",
         "sprite": "./images/trainer_sprites/janitor.png",
         "form": 0,
         "evs": {
@@ -138999,7 +139003,7 @@ backup_data = {
           "Odor Sleuth"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Pickup",
         "sprite": "./images/trainer_sprites/gentleman.png",
         "form": 0,
         "evs": {
@@ -139032,15 +139036,15 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Vital Spirit",
+        "ability": "Pickup",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 13 Leader Cheren2 - Aspertia City": {
-        "level": 13,
+      "Lvl 1 Leader Cheren2 - Aspertia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 764,
@@ -139057,7 +139061,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Oran Berry",
         "gender": "Male",
-        "nature": "Lax",
+        "nature": "Relaxed",
         "moves": [
           "Work Up",
           "Bite",
@@ -139091,7 +139095,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Poison Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Venoshock",
@@ -139289,7 +139293,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Sludge",
@@ -139298,7 +139302,7 @@ backup_data = {
           "Harden"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -139331,15 +139335,15 @@ backup_data = {
           "Mud-Slap"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 16 Leader Roxie2 - Virbank City": {
-        "level": 16,
+      "Lvl 1 Leader Roxie2 - Virbank City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 765,
@@ -139355,8 +139359,8 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
-        "nature": "Careful",
+        "gender": "Female",
+        "nature": "Calm",
         "moves": [
           "Venoshock",
           "Mud-Slap",
@@ -139390,7 +139394,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Venoshock",
@@ -139423,7 +139427,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Nightmare",
@@ -139500,7 +139504,7 @@ backup_data = {
           "Chip Away"
         ],
         "sub_index": 2,
-        "ability": "Poison Point",
+        "ability": "Rivalry",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -139559,7 +139563,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Recover",
@@ -139874,8 +139878,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 46 Leader Drayden2 - Opelucid City": {
-        "level": 46,
+      "Lvl 1 Leader Drayden2 - Opelucid City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 770,
@@ -139892,7 +139896,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Modest",
+        "nature": "Quiet",
         "moves": [
           "Dragon Tail",
           "Crunch",
@@ -139959,7 +139963,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Dragon Breath",
@@ -139975,8 +139979,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 46 Leader Drayden2 - Opelucid City": {
-        "level": 46,
+      "Lvl 1 Leader Drayden2 - Opelucid City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 770,
@@ -139993,7 +139997,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Jolly",
+        "nature": "Mild",
         "moves": [
           "Dragon Pulse",
           "Cotton Guard",
@@ -140060,7 +140064,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Focus Sash",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Earthquake",
@@ -140093,7 +140097,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Focus Sash",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Earthquake",
@@ -140208,8 +140212,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 48 Leader Drayden2 - Opelucid City": {
-        "level": 48,
+      "Lvl 1 Leader Drayden2 - Opelucid City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 770,
@@ -140226,7 +140230,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Naughty",
+        "nature": "Calm",
         "moves": [
           "Dragon Tail",
           "Shadow Claw",
@@ -140258,7 +140262,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Focus Sash",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Earthquake",
@@ -140291,7 +140295,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Focus Sash",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Earthquake",
@@ -140359,7 +140363,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Dragon Pulse",
@@ -140509,8 +140513,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 49 Leader Marlon2 - Humilau City": {
-        "level": 49,
+      "Lvl 1 Leader Marlon2 - Humilau City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 771,
@@ -140527,7 +140531,7 @@ backup_data = {
         "reward_item": "None",
         "item": "Sitrus Berry",
         "gender": "Male",
-        "nature": "Calm",
+        "nature": "Serious",
         "moves": [
           "Scald",
           "Rock Slide",
@@ -140603,15 +140607,15 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 1,
-        "ability": "Swift Swim",
+        "ability": "Water Absorb",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
           "df": 0
         }
       },
-      "Lvl 49 Leader Marlon2 - Humilau City": {
-        "level": 49,
+      "Lvl 1 Leader Marlon2 - Humilau City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 771,
@@ -140628,7 +140632,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Sassy",
+        "nature": "Modest",
         "moves": [
           "Scald",
           "Air Slash",
@@ -140737,7 +140741,7 @@ backup_data = {
           "Drain Punch"
         ],
         "sub_index": 2,
-        "ability": "Swift Swim",
+        "ability": "Poison Touch",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -140961,7 +140965,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Growl",
@@ -140992,7 +140996,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Fake Out",
@@ -141000,7 +141004,7 @@ backup_data = {
           "Scratch"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -141024,7 +141028,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Pursuit",
@@ -141057,7 +141061,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Pursuit",
@@ -141066,7 +141070,7 @@ backup_data = {
           "Fake Out"
         ],
         "sub_index": 0,
-        "ability": "Limber",
+        "ability": "Unburden",
         "sprite": "./images/trainer_sprites/socialite.png",
         "form": 0,
         "evs": {
@@ -141090,7 +141094,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Pursuit",
@@ -141200,7 +141204,7 @@ backup_data = {
           "-----"
         ],
         "sub_index": 1,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -141225,7 +141229,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Roost",
@@ -141234,7 +141238,7 @@ backup_data = {
           "Leer"
         ],
         "sub_index": 1,
-        "ability": "Big Pecks",
+        "ability": "Super Luck",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -141439,8 +141443,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 11 Leader Cheren2 - Aspertia City": {
-        "level": 11,
+      "Lvl 1 Leader Cheren2 - Aspertia City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 764,
@@ -141457,7 +141461,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Mild",
+        "nature": "Naughty",
         "moves": [
           "Work Up",
           "Quick Attack",
@@ -141491,7 +141495,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Grass Whistle",
@@ -141524,7 +141528,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Grass Whistle",
@@ -141557,7 +141561,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Giga Drain",
@@ -141592,7 +141596,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Pursuit",
@@ -141601,7 +141605,7 @@ backup_data = {
           "Defense Curl"
         ],
         "sub_index": 0,
-        "ability": "Serene Grace",
+        "ability": "Run Away",
         "sprite": "./images/trainer_sprites/nursery_aide.png",
         "form": 0,
         "evs": {
@@ -141636,7 +141640,7 @@ backup_data = {
           "Bug Bite"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Hustle",
         "sprite": "./images/trainer_sprites/gentleman.png",
         "form": 0,
         "evs": {
@@ -141660,7 +141664,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Occa Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Hone Claws",
@@ -141761,7 +141765,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "King's Rock",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Poison Sting",
@@ -141827,7 +141831,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Protect",
@@ -141869,7 +141873,7 @@ backup_data = {
           "Poison Sting"
         ],
         "sub_index": 0,
-        "ability": "Poison Point",
+        "ability": "Swarm",
         "sprite": "./images/trainer_sprites/clerk_m.png",
         "form": 0,
         "evs": {
@@ -141895,7 +141899,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "String Shot",
@@ -141926,7 +141930,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Razor Leaf",
@@ -141935,7 +141939,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 1,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -141968,7 +141972,7 @@ backup_data = {
           "Tackle"
         ],
         "sub_index": 0,
-        "ability": "Swarm",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/doctor.png",
         "form": 0,
         "evs": {
@@ -142028,7 +142032,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Shell Bell",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Crunch",
@@ -142061,7 +142065,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Shell Bell",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Crunch",
@@ -142103,7 +142107,7 @@ backup_data = {
           "Hypnosis"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -142169,7 +142173,7 @@ backup_data = {
           "Confuse Ray"
         ],
         "sub_index": 1,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142202,7 +142206,7 @@ backup_data = {
           "Mean Look"
         ],
         "sub_index": 4,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -142268,7 +142272,7 @@ backup_data = {
           "Hyper Fang"
         ],
         "sub_index": 1,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142301,7 +142305,7 @@ backup_data = {
           "Hyper Fang"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142391,7 +142395,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Hyper Fang",
@@ -142433,7 +142437,7 @@ backup_data = {
           "Hyper Fang"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142490,7 +142494,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "After You",
@@ -142556,7 +142560,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Slam",
@@ -142565,7 +142569,7 @@ backup_data = {
           "Hyper Fang"
         ],
         "sub_index": 1,
-        "ability": "Illuminate",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142666,7 +142670,7 @@ backup_data = {
           "Curse"
         ],
         "sub_index": 0,
-        "ability": "Iron Fist",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -142767,7 +142771,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 1,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/infielder.png",
         "form": 0,
         "evs": {
@@ -142791,7 +142795,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Embargo",
@@ -142800,7 +142804,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 0,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142824,7 +142828,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Embargo",
@@ -142833,7 +142837,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 1,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142857,7 +142861,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Embargo",
@@ -142866,7 +142870,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 2,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142890,7 +142894,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Embargo",
@@ -142899,7 +142903,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 0,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142923,7 +142927,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Embargo",
@@ -142932,7 +142936,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 1,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -142956,7 +142960,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Embargo",
@@ -142965,7 +142969,7 @@ backup_data = {
           "Slash"
         ],
         "sub_index": 2,
-        "ability": "Defiant",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -143125,7 +143129,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Mystic Water",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Aqua Jet",
@@ -143191,7 +143195,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Double-Edge",
@@ -143200,7 +143204,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 0,
-        "ability": "Reckless",
+        "ability": "Adaptability",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -143233,7 +143237,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 0,
-        "ability": "Reckless",
+        "ability": "Adaptability",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -143299,7 +143303,7 @@ backup_data = {
           "Aqua Tail"
         ],
         "sub_index": 0,
-        "ability": "Reckless",
+        "ability": "Adaptability",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -143389,7 +143393,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Chip Away",
@@ -143398,7 +143402,7 @@ backup_data = {
           "Headbutt"
         ],
         "sub_index": 1,
-        "ability": "Adaptability",
+        "ability": "Reckless",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -143457,7 +143461,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Sitrus Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Flamethrower",
@@ -143490,7 +143494,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Inferno",
@@ -143499,7 +143503,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 0,
-        "ability": "Gluttony",
+        "ability": "Flash Fire",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -143556,7 +143560,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Flame Burst",
@@ -143591,7 +143595,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Black Sludge",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Poison Fang",
@@ -143624,7 +143628,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Night Slash",
@@ -143789,7 +143793,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Crunch",
@@ -144199,7 +144203,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Toxic Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Mach Punch",
@@ -144241,7 +144245,7 @@ backup_data = {
           "Sky Uppercut"
         ],
         "sub_index": 1,
-        "ability": "Effect Spore",
+        "ability": "Poison Heal",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -144469,7 +144473,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Night Slash",
@@ -145042,7 +145046,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Yache Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Outrage",
@@ -145075,7 +145079,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Draco Meteor",
@@ -145108,7 +145112,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Life Orb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Fire Blast",
@@ -145246,7 +145250,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Fire Blast",
@@ -145312,7 +145316,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Fire Blast",
@@ -145345,7 +145349,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Fire Blast",
@@ -145378,7 +145382,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wise Glasses",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Fire Blast",
@@ -146099,7 +146103,7 @@ backup_data = {
           "Quick Attack"
         ],
         "sub_index": 0,
-        "ability": "Steadfast",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -146165,7 +146169,7 @@ backup_data = {
           "Counter"
         ],
         "sub_index": 0,
-        "ability": "Steadfast",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/policeman.png",
         "form": 0,
         "evs": {
@@ -146232,7 +146236,7 @@ backup_data = {
           "Screech"
         ],
         "sub_index": 0,
-        "ability": "Steadfast",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -146364,7 +146368,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 0,
-        "ability": "Steadfast",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -146390,7 +146394,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Light Ball",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Shock Wave",
@@ -146423,7 +146427,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Thunder",
@@ -146458,7 +146462,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Silk Scarf",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Volt Switch",
@@ -146491,7 +146495,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Nasty Plot",
@@ -146526,7 +146530,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "King's Rock",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Volt Switch",
@@ -146559,7 +146563,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bold",
         "moves": [
           "Nasty Plot",
@@ -146603,7 +146607,7 @@ backup_data = {
           "Headbutt"
         ],
         "sub_index": 1,
-        "ability": "Rock Head",
+        "ability": "Reckless",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 1,
         "evs": {
@@ -146838,7 +146842,7 @@ backup_data = {
           "Helping Hand"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -146871,7 +146875,7 @@ backup_data = {
           "Work Up"
         ],
         "sub_index": 1,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/hoopster.png",
         "form": 0,
         "evs": {
@@ -146970,7 +146974,7 @@ backup_data = {
           "Work Up"
         ],
         "sub_index": 0,
-        "ability": "Intimidate",
+        "ability": "Sand Rush",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -147308,7 +147312,7 @@ backup_data = {
           "Stun Spore"
         ],
         "sub_index": 0,
-        "ability": "Prankster",
+        "ability": "Infiltrator",
         "sprite": "./images/trainer_sprites/hooligans.png",
         "form": 0,
         "evs": {
@@ -147333,7 +147337,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Razor Leaf",
@@ -147366,7 +147370,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Poison Powder",
@@ -147375,7 +147379,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 0,
-        "ability": "Prankster",
+        "ability": "Infiltrator",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -147410,7 +147414,7 @@ backup_data = {
           "Sleep Powder"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/hooligans.png",
         "form": 0,
         "evs": {
@@ -147444,7 +147448,7 @@ backup_data = {
           "Sleep Powder"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/twins.png",
         "form": 0,
         "evs": {
@@ -147504,7 +147508,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Air Cutter",
@@ -147513,7 +147517,7 @@ backup_data = {
           "Assurance"
         ],
         "sub_index": 0,
-        "ability": "Unaware",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -147571,7 +147575,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Assurance",
@@ -147580,7 +147584,7 @@ backup_data = {
           "Confusion"
         ],
         "sub_index": 0,
-        "ability": "Unaware",
+        "ability": "Klutz",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -147615,7 +147619,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/linebacker.png",
         "form": 0,
         "evs": {
@@ -147681,7 +147685,7 @@ backup_data = {
           "X-Scissor"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -148072,7 +148076,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Double-Edge",
@@ -148105,7 +148109,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lax",
         "moves": [
           "Helping Hand",
@@ -148114,7 +148118,7 @@ backup_data = {
           "Defense Curl"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Huge Power",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -148213,7 +148217,7 @@ backup_data = {
           "Defense Curl"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Huge Power",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -148239,7 +148243,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Super Potion",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Brine",
@@ -148248,7 +148252,7 @@ backup_data = {
           "Recover"
         ],
         "sub_index": 0,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/smasher.png",
         "form": 0,
         "evs": {
@@ -148281,7 +148285,7 @@ backup_data = {
           "Ominous Wind"
         ],
         "sub_index": 0,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -148314,7 +148318,7 @@ backup_data = {
           "Ominous Wind"
         ],
         "sub_index": 1,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -148338,7 +148342,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Hex",
@@ -148347,7 +148351,7 @@ backup_data = {
           "Ominous Wind"
         ],
         "sub_index": 2,
-        "ability": "Water Absorb",
+        "ability": "Cursed Body",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -148416,7 +148420,7 @@ backup_data = {
           "Headbutt"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/dancer.png",
         "form": 0,
         "evs": {
@@ -148449,7 +148453,7 @@ backup_data = {
           "Headbutt"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -148482,7 +148486,7 @@ backup_data = {
           "Headbutt"
         ],
         "sub_index": 1,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/backers.png",
         "form": 0,
         "evs": {
@@ -148539,7 +148543,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Rock Climb",
@@ -148548,7 +148552,7 @@ backup_data = {
           "Scary Face"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -148614,7 +148618,7 @@ backup_data = {
           "Payback"
         ],
         "sub_index": 1,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -148647,7 +148651,7 @@ backup_data = {
           "Payback"
         ],
         "sub_index": 2,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -148746,7 +148750,7 @@ backup_data = {
           "Brick Break"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/roughneck.png",
         "form": 0,
         "evs": {
@@ -148770,7 +148774,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Rock Climb",
@@ -148779,7 +148783,7 @@ backup_data = {
           "Scary Face"
         ],
         "sub_index": 0,
-        "ability": "Shed Skin",
+        "ability": "Moxie",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -148847,7 +148851,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 0,
-        "ability": "Water Absorb",
+        "ability": "Chlorophyll",
         "sprite": "./images/trainer_sprites/musician.png",
         "form": 0,
         "evs": {
@@ -148939,7 +148943,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Metal Claw",
@@ -149080,7 +149084,7 @@ backup_data = {
           "Dig"
         ],
         "sub_index": 0,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -149105,7 +149109,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Hone Claws",
@@ -149114,7 +149118,7 @@ backup_data = {
           "Fury Swipes"
         ],
         "sub_index": 0,
-        "ability": "Sand Rush",
+        "ability": "Sand Force",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -149206,7 +149210,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Toxic",
@@ -149316,7 +149320,7 @@ backup_data = {
           "Knock Off"
         ],
         "sub_index": 2,
-        "ability": "Chlorophyll",
+        "ability": "Leaf Guard",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -149340,7 +149344,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Power Whip",
@@ -149384,7 +149388,7 @@ backup_data = {
           "Minimize"
         ],
         "sub_index": 0,
-        "ability": "Illuminate",
+        "ability": "Natural Cure",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -149487,7 +149491,7 @@ backup_data = {
           "Screech"
         ],
         "sub_index": 0,
-        "ability": "Damp",
+        "ability": "Cloud Nine",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -149511,7 +149515,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Mystic Water",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Waterfall",
@@ -149544,7 +149548,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Persim Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Soak",
@@ -149553,7 +149557,7 @@ backup_data = {
           "Screech"
         ],
         "sub_index": 1,
-        "ability": "Damp",
+        "ability": "Cloud Nine",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -149579,7 +149583,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Toxic",
@@ -149612,7 +149616,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Toxic",
@@ -149645,7 +149649,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Cheri Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Giga Drain",
@@ -149678,7 +149682,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Ingrain",
@@ -149713,7 +149717,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Cheri Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Worry Seed",
@@ -149746,7 +149750,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Worry Seed",
@@ -149779,7 +149783,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Worry Seed",
@@ -149788,7 +149792,7 @@ backup_data = {
           "Water Sport"
         ],
         "sub_index": 0,
-        "ability": "Natural Cure",
+        "ability": "Poison Point",
         "sprite": "./images/trainer_sprites/clerk_f.png",
         "form": 0,
         "evs": {
@@ -149856,7 +149860,7 @@ backup_data = {
           "Power Gem"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Magnet Pull",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -149915,7 +149919,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Earth Power",
@@ -149981,7 +149985,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Persim Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Sandstorm",
@@ -150082,7 +150086,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Pecha Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Take Down",
@@ -150157,7 +150161,7 @@ backup_data = {
           "Stockpile"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -150181,7 +150185,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Gunk Shot",
@@ -150190,7 +150194,7 @@ backup_data = {
           "Clear Smog"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -150214,7 +150218,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Gunk Shot",
@@ -150223,7 +150227,7 @@ backup_data = {
           "Clear Smog"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -150289,7 +150293,7 @@ backup_data = {
           "Clear Smog"
         ],
         "sub_index": 0,
-        "ability": "Stench",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -150357,7 +150361,7 @@ backup_data = {
           "Flail"
         ],
         "sub_index": 1,
-        "ability": "Swift Swim",
+        "ability": "Hydration",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -150484,7 +150488,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Mirror Coat",
@@ -150587,7 +150591,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Hydro Pump",
@@ -150620,7 +150624,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Hydro Pump",
@@ -150664,7 +150668,7 @@ backup_data = {
           "Wring Out"
         ],
         "sub_index": 0,
-        "ability": "Suction Cups",
+        "ability": "Sniper",
         "sprite": "./images/trainer_sprites/swimmer_m.png",
         "form": 0,
         "evs": {
@@ -150690,7 +150694,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Spit Up",
@@ -150723,7 +150727,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Wacan Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Scald",
@@ -150758,7 +150762,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Snore",
@@ -150793,7 +150797,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Amnesia",
@@ -150802,7 +150806,7 @@ backup_data = {
           "Rest"
         ],
         "sub_index": 1,
-        "ability": "Water Veil",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/swimmer_f.png",
         "form": 0,
         "evs": {
@@ -150870,7 +150874,7 @@ backup_data = {
           "Bounce"
         ],
         "sub_index": 0,
-        "ability": "Static",
+        "ability": "Limber",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -150936,7 +150940,7 @@ backup_data = {
           "Muddy Water"
         ],
         "sub_index": 2,
-        "ability": "Static",
+        "ability": "Limber",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -151445,7 +151449,7 @@ backup_data = {
           "Curse"
         ],
         "sub_index": 0,
-        "ability": "Magma Armor",
+        "ability": "Solid Rock",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -151478,7 +151482,7 @@ backup_data = {
           "Earth Power"
         ],
         "sub_index": 1,
-        "ability": "Magma Armor",
+        "ability": "Solid Rock",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -151535,7 +151539,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Rawst Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Lava Plume",
@@ -151544,7 +151548,7 @@ backup_data = {
           "Will-O-Wisp"
         ],
         "sub_index": 1,
-        "ability": "Magma Armor",
+        "ability": "Solid Rock",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -151612,7 +151616,7 @@ backup_data = {
           "Rest"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokemon_breeder.png",
         "form": 0,
         "evs": {
@@ -151645,7 +151649,7 @@ backup_data = {
           "Zen Headbutt"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -151669,7 +151673,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Power Gem",
@@ -151678,7 +151682,7 @@ backup_data = {
           "Zen Headbutt"
         ],
         "sub_index": 0,
-        "ability": "Thick Fat",
+        "ability": "Own Tempo",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -151702,7 +151706,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Power Gem",
@@ -151878,7 +151882,7 @@ backup_data = {
           "Crunch"
         ],
         "sub_index": 0,
-        "ability": "Solid Rock",
+        "ability": "Sturdy",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -151937,7 +151941,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Earthquake",
@@ -151979,7 +151983,7 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -152036,7 +152040,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Earthquake",
@@ -152102,7 +152106,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Earthquake",
@@ -152135,7 +152139,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Muscle Band",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Earthquake",
@@ -152169,8 +152173,8 @@ backup_data = {
         },
         "battle_type": "Singles",
         "reward_item": "None",
-        "item": "Wide Lens",
-        "gender": "Male",
+        "item": "Zoom Lens",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Hydro Pump",
@@ -152203,7 +152207,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Blizzard",
@@ -152236,7 +152240,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Hydro Pump",
@@ -152269,7 +152273,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Wide Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Hydro Pump",
@@ -152302,7 +152306,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Zoom Lens",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Hydro Pump",
@@ -152750,7 +152754,7 @@ backup_data = {
           "Shift Gear"
         ],
         "sub_index": 5,
-        "ability": "Minus",
+        "ability": "Plus",
         "sprite": "./images/trainer_sprites/pokemon_trainer.png",
         "form": 0,
         "evs": {
@@ -153141,7 +153145,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Flatter",
@@ -153218,7 +153222,7 @@ backup_data = {
           "Bone Rush"
         ],
         "sub_index": 2,
-        "ability": "Rock Head",
+        "ability": "Lightning Rod",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -153789,7 +153793,7 @@ backup_data = {
           "Hidden Power"
         ],
         "sub_index": 0,
-        "ability": "Telepathy",
+        "ability": "Synchronize",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -154417,7 +154421,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Acrobatics",
@@ -154450,7 +154454,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Sassy",
         "moves": [
           "Air Cutter",
@@ -154483,7 +154487,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Flying Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Poison Fang",
@@ -154582,7 +154586,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Acrobatics",
@@ -155015,7 +155019,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Power Whip",
@@ -155081,7 +155085,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Flash Cannon",
@@ -155846,7 +155850,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "Haban Berry",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Dual Chop",
@@ -155912,7 +155916,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "Shell Bell",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Relaxed",
         "moves": [
           "Dragon Dance",
@@ -155945,7 +155949,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Dual Chop",
@@ -155987,7 +155991,7 @@ backup_data = {
           "Shadow Claw"
         ],
         "sub_index": 0,
-        "ability": "Rivalry",
+        "ability": "Mold Breaker",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -156046,7 +156050,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "Dragon Gem",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Dual Chop",
@@ -156112,7 +156116,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Modest",
         "moves": [
           "Dragon Dance",
@@ -156182,7 +156186,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Shadow Ball",
@@ -156226,7 +156230,7 @@ backup_data = {
           "Ominous Wind"
         ],
         "sub_index": 0,
-        "ability": "Synchronize",
+        "ability": "Early Bird",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -156261,7 +156265,7 @@ backup_data = {
           "Stored Power"
         ],
         "sub_index": 1,
-        "ability": "Synchronize",
+        "ability": "Early Bird",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -156287,7 +156291,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Memento",
@@ -156296,7 +156300,7 @@ backup_data = {
           "Worry Seed"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Leaf Guard",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -156322,7 +156326,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Calm",
         "moves": [
           "Giga Drain",
@@ -156355,7 +156359,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Solar Beam",
@@ -156390,7 +156394,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Brave",
         "moves": [
           "Leaf Storm",
@@ -156423,7 +156427,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Leaf Storm",
@@ -156528,7 +156532,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Dream Eater",
@@ -156537,7 +156541,7 @@ backup_data = {
           "Future Sight"
         ],
         "sub_index": 0,
-        "ability": "Synchronize",
+        "ability": "Trace",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -156628,7 +156632,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Dragon Rush",
@@ -156661,7 +156665,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Dragon Rush",
@@ -156694,7 +156698,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Dragon Rush",
@@ -156727,7 +156731,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Dragon Rush",
@@ -156771,7 +156775,7 @@ backup_data = {
           "Horn Drill"
         ],
         "sub_index": 1,
-        "ability": "Swift Swim",
+        "ability": "Water Veil",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -157026,7 +157030,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Hurricane",
@@ -157061,7 +157065,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Final Gambit",
@@ -157096,7 +157100,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Fire Blast",
@@ -157140,7 +157144,7 @@ backup_data = {
           "Mega Drain"
         ],
         "sub_index": 0,
-        "ability": "Swift Swim",
+        "ability": "Battle Armor",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -157479,7 +157483,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Quiver Dance",
@@ -157619,7 +157623,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Petal Dance",
@@ -157765,7 +157769,7 @@ backup_data = {
           "Slam"
         ],
         "sub_index": 0,
-        "ability": "Hyper Cutter",
+        "ability": "Shell Armor",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -157966,7 +157970,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Hydro Pump",
@@ -157975,7 +157979,7 @@ backup_data = {
           "Iron Defense"
         ],
         "sub_index": 1,
-        "ability": "Shell Armor",
+        "ability": "Skill Link",
         "sprite": "./images/trainer_sprites/swimmer_f.png",
         "form": 0,
         "evs": {
@@ -158001,7 +158005,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Charge",
@@ -158102,7 +158106,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Fissure",
@@ -158205,7 +158209,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Earthquake",
@@ -158249,7 +158253,7 @@ backup_data = {
           "Quick Guard"
         ],
         "sub_index": 2,
-        "ability": "Intimidate",
+        "ability": "Technician",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -158308,7 +158312,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Circle Throw",
@@ -158341,7 +158345,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hasty",
         "moves": [
           "Circle Throw",
@@ -158451,7 +158455,7 @@ backup_data = {
           "Sludge Bomb"
         ],
         "sub_index": 1,
-        "ability": "Stench",
+        "ability": "Weak Armor",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -158475,7 +158479,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Poison Barb",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Toxic",
@@ -158508,7 +158512,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Explosion",
@@ -158517,7 +158521,7 @@ backup_data = {
           "Toxic"
         ],
         "sub_index": 1,
-        "ability": "Stench",
+        "ability": "Weak Armor",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -158550,7 +158554,7 @@ backup_data = {
           "Body Slam"
         ],
         "sub_index": 1,
-        "ability": "Stench",
+        "ability": "Weak Armor",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -158574,7 +158578,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Careful",
         "moves": [
           "Amnesia",
@@ -158583,7 +158587,7 @@ backup_data = {
           "Sludge Bomb"
         ],
         "sub_index": 1,
-        "ability": "Stench",
+        "ability": "Weak Armor",
         "sprite": "./images/trainer_sprites/team_plasma.png",
         "form": 0,
         "evs": {
@@ -158743,7 +158747,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Flame Burst",
@@ -158984,7 +158988,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Gentle",
         "moves": [
           "Blizzard",
@@ -159017,7 +159021,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Ice Beam",
@@ -159085,7 +159089,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "X-Scissor",
@@ -159334,8 +159338,8 @@ backup_data = {
           "df": 0
         }
       },
-      "Lvl 31 Leader Clay2 - Driftveil City": {
-        "level": 31,
+      "Lvl 1 Leader Clay2 - Driftveil City": {
+        "level": 1,
         "ai": 7,
         "noCh": false,
         "tr_id": 768,
@@ -159352,7 +159356,7 @@ backup_data = {
         "reward_item": "None",
         "item": "None",
         "gender": "Male",
-        "nature": "Quiet",
+        "nature": "Naughty",
         "moves": [
           "Bulldoze",
           "Rock Slide",
@@ -159395,7 +159399,7 @@ backup_data = {
           "Protect"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -159430,7 +159434,7 @@ backup_data = {
           "Fury Attack"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Snow Cloak",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159465,7 +159469,7 @@ backup_data = {
           "Earth Power"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Magnet Pull",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159498,7 +159502,7 @@ backup_data = {
           "Earth Power"
         ],
         "sub_index": 1,
-        "ability": "Sturdy",
+        "ability": "Magnet Pull",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159700,7 +159704,7 @@ backup_data = {
           "Autotomize"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159733,7 +159737,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159768,7 +159772,7 @@ backup_data = {
           "Wake-Up Slap"
         ],
         "sub_index": 1,
-        "ability": "Guts",
+        "ability": "No Guard",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -159937,7 +159941,7 @@ backup_data = {
           "Take Down"
         ],
         "sub_index": 1,
-        "ability": "Lightning Rod",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/hiker.png",
         "form": 0,
         "evs": {
@@ -159996,7 +160000,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Expert Belt",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Shadow Ball",
@@ -160165,7 +160169,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Lum Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Impish",
         "moves": [
           "Final Gambit",
@@ -160371,7 +160375,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "Air Balloon",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Lonely",
         "moves": [
           "Overheat",
@@ -160608,7 +160612,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naughty",
         "moves": [
           "Bulk Up",
@@ -160641,7 +160645,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Timid",
         "moves": [
           "Icicle Crash",
@@ -160685,7 +160689,7 @@ backup_data = {
           "Wake-Up Slap"
         ],
         "sub_index": 0,
-        "ability": "Guts",
+        "ability": "No Guard",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -160788,7 +160792,7 @@ backup_data = {
           "Role Play"
         ],
         "sub_index": 1,
-        "ability": "Synchronize",
+        "ability": "Inner Focus",
         "sprite": "./images/trainer_sprites/worker.png",
         "form": 0,
         "evs": {
@@ -160814,7 +160818,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Earthquake",
@@ -161018,7 +161022,7 @@ backup_data = {
         "battle_type": "Rotation",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Mirror Shot",
@@ -161154,7 +161158,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Slash",
@@ -161224,7 +161228,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quirky",
         "moves": [
           "Guard Split",
@@ -161257,7 +161261,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Curse",
@@ -161361,7 +161365,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Mirror Move",
@@ -161394,7 +161398,7 @@ backup_data = {
         "battle_type": "Doubles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Mirror Move",
@@ -161438,7 +161442,7 @@ backup_data = {
           "Nasty Plot"
         ],
         "sub_index": 1,
-        "ability": "Anticipation",
+        "ability": "Dry Skin",
         "sprite": "./images/trainer_sprites/youngster.png",
         "form": 0,
         "evs": {
@@ -161497,7 +161501,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Adamant",
         "moves": [
           "Earth Power",
@@ -161506,7 +161510,7 @@ backup_data = {
           "Rock Slide"
         ],
         "sub_index": 1,
-        "ability": "Magma Armor",
+        "ability": "Flame Body",
         "sprite": "./images/trainer_sprites/lass.png",
         "form": 0,
         "evs": {
@@ -161532,7 +161536,7 @@ backup_data = {
         "battle_type": "Triples",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Jolly",
         "moves": [
           "Hydro Pump",
@@ -161574,7 +161578,7 @@ backup_data = {
           "Fake Out"
         ],
         "sub_index": 0,
-        "ability": "Swift Swim",
+        "ability": "Rain Dish",
         "sprite": "./images/trainer_sprites/veteran.png",
         "form": 0,
         "evs": {
@@ -161609,7 +161613,7 @@ backup_data = {
           "Aqua Tail"
         ],
         "sub_index": 0,
-        "ability": "Oblivious",
+        "ability": "Anticipation",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -161747,7 +161751,7 @@ backup_data = {
           "Belly Drum"
         ],
         "sub_index": 0,
-        "ability": "Water Absorb",
+        "ability": "Damp",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -161782,7 +161786,7 @@ backup_data = {
           "Perish Song"
         ],
         "sub_index": 2,
-        "ability": "Water Absorb",
+        "ability": "Damp",
         "sprite": "./images/trainer_sprites/fisherman.png",
         "form": 0,
         "evs": {
@@ -161916,7 +161920,7 @@ backup_data = {
           "Sky Drop"
         ],
         "sub_index": 1,
-        "ability": "Keen Eye",
+        "ability": "Sheer Force",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -161975,7 +161979,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Gyro Ball",
@@ -161984,7 +161988,7 @@ backup_data = {
           "Screech"
         ],
         "sub_index": 1,
-        "ability": "Own Tempo",
+        "ability": "Oblivious",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -162148,7 +162152,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Naive",
         "moves": [
           "Power Whip",
@@ -162157,7 +162161,7 @@ backup_data = {
           "Rock Tomb"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Leaf Guard",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -162190,7 +162194,7 @@ backup_data = {
           "Tickle"
         ],
         "sub_index": 1,
-        "ability": "Chlorophyll",
+        "ability": "Leaf Guard",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
@@ -162249,7 +162253,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Double-Edge",
@@ -162258,7 +162262,7 @@ backup_data = {
           "Charm"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Sap Sipper",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -162282,7 +162286,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Serious",
         "moves": [
           "Horn Leech",
@@ -162385,7 +162389,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Quiet",
         "moves": [
           "Petal Dance",
@@ -162429,7 +162433,7 @@ backup_data = {
           "Amnesia"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Keen Eye",
         "sprite": "./images/trainer_sprites/ace_trainer.png",
         "form": 0,
         "evs": {
@@ -162532,7 +162536,7 @@ backup_data = {
           "Endure"
         ],
         "sub_index": 1,
-        "ability": "Thick Fat",
+        "ability": "Guts",
         "sprite": "./images/trainer_sprites/black_belt.png",
         "form": 0,
         "evs": {
@@ -162775,7 +162779,7 @@ backup_data = {
           "Scary Face"
         ],
         "sub_index": 2,
-        "ability": "Guts",
+        "ability": "Quick Feet",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -162801,7 +162805,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Rash",
         "moves": [
           "Hammer Arm",
@@ -162810,7 +162814,7 @@ backup_data = {
           "Sucker Punch"
         ],
         "sub_index": 0,
-        "ability": "Sturdy",
+        "ability": "Rock Head",
         "sprite": "./images/trainer_sprites/pokemon_ranger.png",
         "form": 0,
         "evs": {
@@ -162836,7 +162840,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "Sitrus Berry",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Petal Dance",
@@ -163055,7 +163059,7 @@ backup_data = {
           "Giga Drain"
         ],
         "sub_index": 1,
-        "ability": "Effect Spore",
+        "ability": "Dry Skin",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -163090,7 +163094,7 @@ backup_data = {
           "Night Slash"
         ],
         "sub_index": 2,
-        "ability": "Swarm",
+        "ability": "Technician",
         "sprite": "./images/trainer_sprites/preschooler.png",
         "form": 0,
         "evs": {
@@ -163116,7 +163120,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Outrage",
@@ -163151,7 +163155,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Double-Edge",
@@ -163186,7 +163190,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Docile",
         "moves": [
           "Gunk Shot",
@@ -163195,7 +163199,7 @@ backup_data = {
           "Sludge Bomb"
         ],
         "sub_index": 0,
-        "ability": "Liquid Ooze",
+        "ability": "Sticky Hold",
         "sprite": "./images/trainer_sprites/scientist.png",
         "form": 0,
         "evs": {
@@ -163230,7 +163234,7 @@ backup_data = {
           "Nature Power"
         ],
         "sub_index": 0,
-        "ability": "Chlorophyll",
+        "ability": "Early Bird",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -163291,7 +163295,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Bashful",
         "moves": [
           "Crunch",
@@ -163300,7 +163304,7 @@ backup_data = {
           "Embargo"
         ],
         "sub_index": 0,
-        "ability": "Run Away",
+        "ability": "Quick Feet",
         "sprite": "./images/trainer_sprites/backpacker.png",
         "form": 0,
         "evs": {
@@ -163327,7 +163331,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Mild",
         "moves": [
           "Zen Headbutt",
@@ -163336,7 +163340,7 @@ backup_data = {
           "Imprison"
         ],
         "sub_index": 0,
-        "ability": "Forewarn",
+        "ability": "Synchronize",
         "sprite": "./images/trainer_sprites/psychic.png",
         "form": 0,
         "evs": {
@@ -163362,7 +163366,7 @@ backup_data = {
         "battle_type": "Singles",
         "reward_item": "None",
         "item": "None",
-        "gender": "Male",
+        "gender": "Female",
         "nature": "Hardy",
         "moves": [
           "Close Combat",
@@ -163509,7 +163513,7 @@ backup_data = {
           "Growth"
         ],
         "sub_index": 0,
-        "ability": "Effect Spore",
+        "ability": "Poison Heal",
         "sprite": "./images/trainer_sprites/school_kid.png",
         "form": 0,
         "evs": {
