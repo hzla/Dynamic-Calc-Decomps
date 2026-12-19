@@ -1659,7 +1659,7 @@ function shouldInferHiddenPowerFromIVs(moveName) {
 
 function shouldUseTypedHiddenPowerMoveData(moveName) {
 	return typeof TITLE === "string" &&
-		(TITLE === "Emerald Kaizo" || isPlatinumKaizoTitle(TITLE)) &&
+		(TITLE === "Emerald Kaizo" || TITLE === EMERALD_BLITZ_TITLE || isPlatinumKaizoTitle(TITLE)) &&
 		TYPED_HIDDEN_POWER_REGEX.test(moveName || "");
 }
 
