@@ -760,13 +760,16 @@ function pokeInfoHasType(poke) {
 	return false;
 }
 
-function isWeatherSuppressedByActivePokemon() {
-	return pokeInfoHasAbility($("#p1"), "Air Lock", "Cloud Nine") ||
-		pokeInfoHasAbility($("#p2"), "Air Lock", "Cloud Nine") ||
-		(getPokeInfoAbility($("#p1")) === "Teraform Zero" && $("#p1 .abilityToggle").is(":checked")) ||
+function isTeraformZeroActive() {
+	return (getPokeInfoAbility($("#p1")) === "Teraform Zero" && $("#p1 .abilityToggle").is(":checked")) ||
 		(getPokeInfoAbility($("#p2")) === "Teraform Zero" && $("#p2 .abilityToggle").is(":checked"));
 }
 
+function isWeatherSuppressedByActivePokemon() {
+	return pokeInfoHasAbility($("#p1"), "Air Lock", "Cloud Nine") ||
+		pokeInfoHasAbility($("#p2"), "Air Lock", "Cloud Nine") ||
+		isTeraformZeroActive();
+}
 function createChipDamageEntry(kind, label, damage) {
 	if (!Number.isFinite(damage) || damage < 1) {
 		return null;
@@ -946,6 +949,12 @@ function getHealingChipDamage(poke, maxHp) {
 	if ((status === "Poisoned" || status === "Badly Poisoned") && pokeInfoHasAbility(poke, "Poison Heal")) {
 		healing += Math.floor(maxHp / 8);
 		sources.push("Poison Heal");
+	}
+
+	var grassyHealing = Math.floor(maxHp / 16);
+	if (grassyHealing && $("#grassy").prop("checked") && !isTeraformZeroActive() && isPokeInfoGrounded($(poke))) {
+		healing += grassyHealing;
+		sources.push("Grassy Terrain");
 	}
 
 	return createChipHealingEntry(healing, sources);
@@ -4619,14 +4628,17 @@ var stickyMoves = (function () {
 })();
 
 function isPokeInfoGrounded(pokeInfo) {
-	const ability = pokeInfo.find(".ability").val();
-	const item = pokeInfo.find(".item").val();
-	return $("#gravity").prop("checked") || (ability === "Eelevate" && calc.hasLevitateEffect(ability) && item === "Iron Ball") || (
-		pokeInfo.find(".type1").val() !== "Flying" &&
-        pokeInfo.find(".type2").val() !== "Flying" &&
-        !calc.hasLevitateEffect(ability) &&
-        item !== "Air Balloon"
-	);
+	const opponent = pokeInfo.attr("id") === "p1" ? $("#p2") : $("#p1");
+	const pokemon = {
+		ability: gameGen >= 7 && pokeInfoHasAbility(opponent, "Neutralizing Gas") ? "" : getPokeInfoAbility(pokeInfo),
+		item: getPokeInfoItem(pokeInfo),
+		gen: {num: getChipDamageGenNum()},
+		hasAbility(ability) { return this.ability === ability; },
+		hasItem(item) { return this.item === item; },
+		hasType(type) { return pokeInfoHasType(pokeInfo, type); }
+	};
+	calc.checkItem(pokemon, $("#magicroom").prop("checked"));
+	return calc.isGrounded(pokemon, {isGravity: $("#gravity").prop("checked")});
 }
 
 function getTerrainEffects() {
