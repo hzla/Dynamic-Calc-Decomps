@@ -2257,14 +2257,36 @@ mons = {
 "Delphox-Mega",
 "Greninja-Mega",
 "Pyroar-Mega",
-"Floette-Eternal-Mega",
+"Floette-Mega",
 "Malamar-Mega",
 "Barbaracle-Mega",
 "Dragalge-Mega",
 "Hawlucha-Mega",
-"Zygarde-Complete-Mega",
+"Zygarde-Mega",
 "Drampa-Mega",
-"Falinks-Mega"
+"Falinks-Mega",
+"Raichu-Mega-X",
+"Raichu-Mega-Y",
+"Chimecho-Mega",
+"Absol-Mega-Z",
+"Staraptor-Mega",
+"Garchomp-Mega-Z",
+"Lucario-Mega-Z",
+"Heatran-Mega",
+"Darkrai-Mega",
+"Golurk-Mega",
+"Meowstic-Mega",
+"Crabominable-Mega",
+"Golisopod-Mega",
+"Magearna-Mega",
+"Magearna-Original-Mega",
+"Zeraora-Mega",
+"Scovillain-Mega",
+"Glimmora-Mega",
+"Tatsugiri-Mega",
+"Tatsugiri-Droopy-Mega",
+"Tatsugiri-Stretchy-Mega",
+"Baxcalibur-Mega"
 }
 
 item = {"Poke Ball",
@@ -3627,6 +3649,8 @@ local function loadPokemonNullMapSymbols()
 		gBattlerPartyIndexes = true,
 		gBattlerPositions = true,
 		gBattleMons = true,
+		gBattlerAttacker = true,
+		gBattlerTarget = true,
 		gTrainerBattleOpponent_A = true,
 		gTrainerBattleOpponent_B = true,
 		gSaveBlock2Ptr = true,
@@ -4280,6 +4304,8 @@ end
 -- Null game battle logger (pinned runtime offsets).
 local NULL_BATTLE = {
 	addresses = {
+		gBattlerAttacker = (getPokemonNullMapSymbol and getPokemonNullMapSymbol("gBattlerAttacker")) or 0x02004F00,
+		gBattlerTarget = (getPokemonNullMapSymbol and getPokemonNullMapSymbol("gBattlerTarget")) or 0x02004F01,
 		gBattlersCount = (getPokemonNullMapSymbol and getPokemonNullMapSymbol("gBattlersCount")) or 0x02004D40,
 		gBattlerPositions = (getPokemonNullMapSymbol and getPokemonNullMapSymbol("gBattlerPositions")) or 0x02004D4A,
 		gBattlerPartyIndexes = (getPokemonNullMapSymbol and getPokemonNullMapSymbol("gBattlerPartyIndexes")) or 0x02004D42,
@@ -8174,48 +8200,45 @@ local function startBoundary(reason)
 end
 
 local function pickKoAttribution(koSnap, runtime)
-	local oppSide = koSnap.side ~ 1
-	local bestSnap = nil
-	for b = 0, runtime.battlersCount - 1 do
-		local snap = runtime.snapshots[b]
-		if snap and snap.side == oppSide and snap.hp > 0 then
-			if not bestSnap then
-				bestSnap = snap
-			else
-				if snap.battler < bestSnap.battler then
-					bestSnap = snap
-				end
-			end
+	-- Battler IDs are not party slots. Match the target before trusting the
+	-- current attacker, since it can be stale during residual damage.
+	if runtime.battlersCount == 4 then
+		local attacker = runtime.snapshots[emu:read8(NULL_BATTLE.addresses.gBattlerAttacker)]
+		local target = runtime.snapshots[emu:read8(NULL_BATTLE.addresses.gBattlerTarget)]
+		if target and target.side == koSnap.side and target.partyIndex == koSnap.partyIndex
+			and (koSnap.battler == nil or target.battler == koSnap.battler)
+			and attacker and attacker.side ~= koSnap.side and attacker.partyIndex < NULL_BATTLE.partySize then
+			return attacker
 		end
 	end
-	return bestSnap
-end
 
-local function makeEnemyKoKey(slotIndex, speciesId)
-	return string.format("%s:%d:%d", tostring(nullBattleState.sessionSignature), tonumber(slotIndex) or -1, tonumber(speciesId) or 0)
-end
-
-local function hasRecordedEnemyKo(slotIndex, speciesId)
-	return nullBattleState.recordedEnemyKos[makeEnemyKoKey(slotIndex, speciesId)] == true
-end
-
-local function recordEnemyKo(slotIndex, speciesId)
-	nullBattleState.recordedEnemyKos[makeEnemyKoKey(slotIndex, speciesId)] = true
+	-- Preserve singles attribution, but never break a doubles tie by slot order.
+	local onlyOpponent
+	for b = 0, runtime.battlersCount - 1 do
+		local snap = runtime.snapshots[b]
+		if snap and snap.side ~= koSnap.side and snap.hp > 0 and snap.partyIndex < NULL_BATTLE.partySize then
+			if onlyOpponent then return nil end
+			onlyOpponent = snap
+		end
+	end
+	return onlyOpponent
 end
 
 local function emitFallbackEnemyKoEvent(enemyMon, runtime)
 	if not enemyMon or enemyMon.species == nil then
 		return
 	end
-	if hasRecordedEnemyKo(enemyMon.slot, enemyMon.species) then
+	-- The battle and party views can disagree on species after a Mega faints.
+	if nullBattleState.recordedEnemyKos[enemyMon.slot] then
 		return
 	end
 
 	nullBattleState.actionIndex = nullBattleState.actionIndex + 1
-	recordEnemyKo(enemyMon.slot, enemyMon.species)
+	nullBattleState.recordedEnemyKos[enemyMon.slot] = true
 
 	local nonKoSnap = pickKoAttribution({
 		side = 1,
+		partyIndex = enemyMon.slot,
 	}, runtime)
 	nullBattleState.koHistory[#nullBattleState.koHistory + 1] = enemyMon.species
 
@@ -8263,6 +8286,8 @@ local function emitMissingEnemyPartyKoEvents(runtime, enemyParty)
 		local currMon = enemyParty[slot]
 		if prevMon and currMon and prevMon.hp and currMon.hp and prevMon.hp > 0 and currMon.hp == 0 then
 			emitFallbackEnemyKoEvent(currMon, runtime)
+		elseif prevMon and currMon and prevMon.hp == 0 and currMon.hp > 0 then
+			nullBattleState.recordedEnemyKos[slot] = nil
 		end
 	end
 end
@@ -8270,10 +8295,13 @@ end
 local function emitHpAndKoEvent(currSnap, prevSnap, runtime)
 	local hpBefore = prevSnap.hp
 	local hpAfter = currSnap.hp
-	if hpBefore == hpAfter then
+	if prevSnap.partyIndex ~= currSnap.partyIndex or hpBefore == hpAfter then
 		return
 	end
 	if hpBefore > 0 and hpAfter == 0 then
+		if currSnap.side == 1 and nullBattleState.recordedEnemyKos[currSnap.partyIndex] then
+			return
+		end
 		nullBattleState.actionIndex = nullBattleState.actionIndex + 1
 		local nonKoSnap = pickKoAttribution(currSnap, runtime)
 		nullBattleState.koHistory[#nullBattleState.koHistory + 1] = currSnap.species
@@ -8307,7 +8335,7 @@ local function emitHpAndKoEvent(currSnap, prevSnap, runtime)
 
 		local killerSpecies = nonKoSnap and nonKoSnap.species or nil
 		if currSnap.side == 1 then
-			recordEnemyKo(currSnap.partyIndex, currSnap.species)
+			nullBattleState.recordedEnemyKos[currSnap.partyIndex] = true
 			appendBattleLogEvent({
 				type = "pKo",
 				turn = nullBattleState.actionIndex,

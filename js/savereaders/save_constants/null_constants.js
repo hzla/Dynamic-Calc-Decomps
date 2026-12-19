@@ -2370,14 +2370,36 @@ nullMons = [
 "Delphox-Mega",
 "Greninja-Mega",
 "Pyroar-Mega",
-"Floette-Eternal-Mega",
+"Floette-Mega",
 "Malamar-Mega",
 "Barbaracle-Mega",
 "Dragalge-Mega",
 "Hawlucha-Mega",
-"Zygarde-Complete-Mega",
+"Zygarde-Mega",
 "Drampa-Mega",
-"Falinks-Mega"
+"Falinks-Mega",
+"Raichu-Mega-X",
+"Raichu-Mega-Y",
+"Chimecho-Mega",
+"Absol-Mega-Z",
+"Staraptor-Mega",
+"Garchomp-Mega-Z",
+"Lucario-Mega-Z",
+"Heatran-Mega",
+"Darkrai-Mega",
+"Golurk-Mega",
+"Meowstic-Mega",
+"Crabominable-Mega",
+"Golisopod-Mega",
+"Magearna-Mega",
+"Magearna-Original-Mega",
+"Zeraora-Mega",
+"Scovillain-Mega",
+"Glimmora-Mega",
+"Tatsugiri-Mega",
+"Tatsugiri-Droopy-Mega",
+"Tatsugiri-Stretchy-Mega",
+"Baxcalibur-Mega"
 ]
 
 nullItems = ["Poke Ball",
@@ -9956,6 +9978,9 @@ nullAbilities = {
         "H": "Filter"
     }
 }
+
+nullAbilities.meowsticmega = nullAbilities.meowsticmmega
+nullAbilities.tatsugirimega = nullAbilities.tatsugiricurlymega
 
 nullNatures = ["Hardy","Lonely","Brave","Adamant","Naughty",
 			"Bold","Docile","Relaxed","Impish","Lax",

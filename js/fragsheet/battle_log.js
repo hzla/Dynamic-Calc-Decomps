@@ -67,6 +67,9 @@
 
     function spritePath(species) {
         const slug = toBattleSpriteSlug(species) || safeCleanString(species);
+        if (/^tatsugiri-(droopy|stretchy)-mega$/.test(slug) && getActiveBattleLogRomAdapter()?.id === "null") {
+            return "./img/pokesprite/tatsugiri-mega.png";
+        }
         return `./img/pokesprite/${slug}.png`;
     }
 
@@ -854,7 +857,7 @@
     const BATTLE_LOG_ROM_ADAPTERS = [
         {
             id: "null",
-            matchesTitle: (title) => title === "Pokemon Null 1.2" || title === "Pokemon Null 1.2.5",
+            matchesTitle: (title) => ["Pokemon Null 1.2", "Pokemon Null 1.2.5", "Pokemon Null 1.2.6"].includes(title),
             enabled: true,
             getEnumList: getNullEnumList,
             getNatureList: () => Array.isArray(window.nullNatures) ? window.nullNatures : [],
