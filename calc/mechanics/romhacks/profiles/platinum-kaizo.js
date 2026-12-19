@@ -17,8 +17,10 @@ var platinumKaizoProfile = (0, helpers_1.makeProfile)({
                 var move = ctx.move;
                 var desc = ctx.desc;
                 var hitCount = ctx.state.hitCount || 0;
-                if (ctx.title === "Platinum Kaizo" && move.named("Natural Gift") && ctx.attacker.hasItem("RageCandyBar")) {
-                    return 0;
+                // Both Kaizo versions give Trump Card just one PP.
+                if (move.named("Trump Card") && !isCalcingForSwitchIns()) {
+                    desc.moveBP = 200;
+                    return 200;
                 }
                 if (move.named("Eruption")) {
                     basePower = ctx.state.originalBasePower || basePower;
@@ -38,13 +40,10 @@ var platinumKaizoProfile = (0, helpers_1.makeProfile)({
                     desc.moveBP = basePower;
                     return basePower;
                 }
-                if (move.named("Fury Cutter")) {
-                    desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 30;
-                    return (hitCount + 1) * 20;
-                }
-                if (move.named("Triple Kick", "Rock Wrecker")) {
-                    desc.moveBP = move.hits === 2 ? 90 : move.hits === 3 ? 180 : 30;
-                    return (hitCount + 1) * 30;
+                if (move.named("Fury Cutter", "Triple Kick", "Rock Wrecker", "Triple Axel")) {
+                    // Triple Kick and Rock Wrecker start at 20 in Pumpkin and 30 in Nightmare.
+                    desc.moveBP = move.bp * move.hits * (move.hits + 1) / 2;
+                    return (hitCount + 1) * move.bp;
                 }
             }
         ],

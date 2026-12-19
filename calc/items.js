@@ -371,7 +371,7 @@ var FLING_10 = new Set([
 ]);
 const GEN4_FLING_POWER = {
     'Bright Powder': 10, 'Big Root': 10, 'Shell Bell': 30, Metronome: 30,
-    'Sticky Barb': 80, 'Grip Claw': 90
+    'Sticky Barb': 80, 'Grip Claw': 90, 'Lava Cookie': 30, 'Lucky Egg': 30
 };
 const GEN5_FLING_POWER = {
     'Binding Band': 30, 'Float Stone': 30, 'Big Nugget': 30, 'Pretty Feather': 20,
@@ -380,8 +380,9 @@ const GEN5_FLING_POWER = {
 function getFlingPower(item, gameGen, species) {
     if (!item)
         return 0;
-    if (item === 'Big Nugget' && typeof TITLE === 'string' && (0, util_1.isPlatinumKaizoTitle)(TITLE)) {
-        return 250;
+    if (typeof TITLE === 'string' && (0, util_1.isPlatinumKaizoTitle)(TITLE)) {
+        if (item === 'Big Nugget') return 250;
+        if (item === 'Berserk Gene' || item === 'RageCandyBar') return 30;
     }
     if (gameGen === 4 || gameGen === 5) {
         if (gameGen === 5) {
@@ -434,13 +435,13 @@ function getFlingPower(item, gameGen, species) {
 }
 
 exports.getFlingPower = getFlingPower;
-function getNaturalGift(gen, item) {
+function getNaturalGift(gen, item, fallbackPower = 1) {
     var _a;
     if (TITLE.includes("Cascade")) {
         gen.items.gen = 7;
     }
     var gift = (_a = gen.items.get((0, util_1.toID)(item))) === null || _a === void 0 ? void 0 : _a.naturalGift;
-    return gift ? { t: gift.type, p: gift.basePower } : { t: 'Normal', p: 1 };
+    return gift ? { t: gift.type, p: gift.basePower } : { t: 'Normal', p: fallbackPower };
 }
 exports.getNaturalGift = getNaturalGift;
 function getTechnoBlast(item) {

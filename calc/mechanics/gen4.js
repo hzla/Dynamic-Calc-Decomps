@@ -84,6 +84,9 @@ function calculateDPP(gen, attacker, defender, move, field) {
     var result = new result_1.Result(gen, attacker, defender, move, field, 0, desc);
     var isDelayedAttack = !isSwitchPreview && move.named('Future Sight', 'Doom Desire');
     var switchingOut = field.defenderSide.isSwitching === true || field.defenderSide.isSwitching === 'out';
+    var isPlatinumKaizo = profile.id === 'platinum-kaizo';
+    var interceptsSwitch = !isSwitchPreview && switchingOut &&
+        (move.named('Pursuit') || (isPlatinumKaizo && move.named('Rage')));
     if (move.category === 'Status' && !move.named('Nature Power', 'Pain Split')) {
         return result;
     }
@@ -162,13 +165,20 @@ function calculateDPP(gen, attacker, defender, move, field) {
     else if (move.named('Judgment') && attacker.item && attacker.item.includes('Plate')) {
         move.type = (0, items_1.getItemBoostType)(attacker.item);
     }
-    else if (move.named('Natural Gift') && attacker.item && attacker.item.includes('Berry')) {
-        var gift = (0, items_1.getNaturalGift)(gen, attacker.item);
-        move.type = gift.t;
-        move.bp = gift.p;
-        desc.attackerItem = attacker.item;
-        desc.moveBP = move.bp;
-        desc.moveType = move.type;
+    else if (move.named('Natural Gift')) {
+        var gift = (0, items_1.getNaturalGift)(gen, attacker.item, 0);
+        // Nightmare repurposes RageCandyBar for Natural Gift; don't treat it as a vanilla item.
+        var isNightmareCandy = title === 'Platinum Kaizo Nightmare' && attacker.hasItem('RageCandyBar');
+        if (!gift.p && !isNightmareCandy && (!isSwitchPreview || title === 'Platinum Kaizo')) {
+            return result;
+        }
+        if (gift.p) {
+            move.type = gift.t;
+            move.bp = gift.p;
+            desc.attackerItem = attacker.item;
+            desc.moveBP = move.bp;
+            desc.moveType = move.type;
+        }
     }
     if (scoresFutureSightAsSwitchMove) {
         move.type = move.named('Doom Desire') ? 'Steel' : 'Psychic';
@@ -223,7 +233,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
         : typeEffectiveness;
     var ignoresWonderGuard = move.hasType('???') || move.named('Fire Fang') || (!scoresFutureSightAsSwitchMove && (move.named('Doom Desire') || move.named('Future Sight')));
     // Kaizo's post-KO scorer doesn't run the on-hit Dry Skin healing script.
-    var ignoresDrySkin = isSwitchPreview && profile.id === 'platinum-kaizo';
+    var ignoresDrySkin = isSwitchPreview && isPlatinumKaizo;
     
 
     if ((!ignoresWonderGuard && defender.hasAbility('Wonder Guard') && typeFlagEffectiveness <= 1) ||
@@ -310,7 +320,9 @@ function calculateDPP(gen, attacker, defender, move, field) {
                 desc.moveBP = basePower;
                 break;
             case 'Payback':
-                if (!isSwitchPreview && (turnOrder !== 'first' || field.defenderSide.isSwitching === 'in')) {
+            case 'Revenge':
+                if (!isSwitchPreview && (move.named('Payback') || isPlatinumKaizo) &&
+                    (turnOrder !== 'first' || field.defenderSide.isSwitching === 'in')) {
                     basePower *= 2;
                     desc.moveBP = basePower;
                 }
@@ -376,8 +388,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
             basePower = Math.floor(basePower * 1.5);
             desc.isHelpingHand = true;
         }
-        if (attacker.hasAbility('Technician') && basePower <= 60 && !move.named('Struggle') &&
-            !(!isSwitchPreview && move.named('Pursuit') && switchingOut)) {
+        if (attacker.hasAbility('Technician') && basePower <= 60 && !move.named('Struggle') && !interceptsSwitch) {
             basePower = Math.floor(basePower * 1.5);
             desc.attackerAbility = attacker.ability;
         }
@@ -496,7 +507,8 @@ function calculateDPP(gen, attacker, defender, move, field) {
             attack = Math.floor(attack * (choiceMods[0] || 1.5));
             desc.attackerItem = attacker.item;
         }
-        else if (isPhysical && attacker.hasItem('Berserk Gene')) {
+        // Kaizo's Berserk Gene uses the pinch Attack effect, not a passive multiplier.
+        else if (!isPlatinumKaizo && isPhysical && attacker.hasItem('Berserk Gene')) {
             attack = Math.floor(attack * 1.5);
             desc.attackerItem = attacker.item;
         }
@@ -592,7 +604,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
             baseDamage = Math.floor(baseDamage * 0.5);
             desc.isBurned = true;
         }
-        if (!isCritical) {
+        if (!isCritical && !move.named('Brick Break')) {
             var screenMultiplier = field.gameType !== 'Singles' ? 2 / 3 : 1 / 2;
             if (isPhysical && field.defenderSide.isReflect) {
                 baseDamage = Math.floor(baseDamage * screenMultiplier);
@@ -650,7 +662,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
             baseDamage = Math.floor(baseDamage * (10 + metronomeTurns) / 10);
             desc.attackerItem = attacker.item;
         }
-        if (!isSwitchPreview && move.named('Pursuit') && switchingOut) {
+        if (interceptsSwitch) {
             baseDamage = Math.floor(baseDamage * 2);
             desc.isSwitching = 'out';
         }
