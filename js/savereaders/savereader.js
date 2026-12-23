@@ -6,6 +6,8 @@ const GEN5_BOX_SLOT_COUNT = GEN5_BOXES_TO_IMPORT * DS_SAVE_SLOTS_PER_BOX
 const GEN5_TOTAL_BOXES = 24
 const GEN5_TOTAL_BOX_SLOT_COUNT = GEN5_TOTAL_BOXES * DS_SAVE_SLOTS_PER_BOX
 const GEN4_SAVE_BANK_SIZE = 0x40000
+const HGE_EXP_HIGH_MASK = 0x001F
+const HGE_ABILITY_BIT = 0x8000
 
 var invalidSavSpeciesDebugCount = 0
 var gen5SaveBattleLogMons = []
@@ -99,6 +101,34 @@ function resolveDsSavGrowthRateBySpeciesId(speciesId) {
 
     var growthRate = sav_pok_growths[speciesId]
     return Number.isFinite(growthRate) ? growthRate : null
+}
+
+// HG Engine packs 21 EXP bits and the ninth ability bit into the same field.
+function readDsSaveExperience(words, expIndex) {
+    const high = words[expIndex + 1] & (isHgeSaveReaderMode() ? HGE_EXP_HIGH_MASK : 0xFFFF)
+    return ((high << 16) | words[expIndex]) >>> 0
+}
+
+function writeDsSaveExperience(words, expIndex, exp) {
+    words[expIndex] = exp & 0xFFFF
+    const high = (exp >>> 16) & 0xFFFF
+    words[expIndex + 1] = isHgeSaveReaderMode()
+        ? (words[expIndex + 1] & ~HGE_EXP_HIGH_MASK) | (high & HGE_EXP_HIGH_MASK)
+        : high
+}
+
+function readDsSaveAbilityId(words, expIndex) {
+    const low = (words[expIndex + 2] >>> 8) & 0xFF
+    const high = isHgeSaveReaderMode() && (words[expIndex + 1] & HGE_ABILITY_BIT) ? 0x100 : 0
+    return high | low
+}
+
+function writeDsSaveAbilityId(words, expIndex, abilityId) {
+    words[expIndex + 2] = (words[expIndex + 2] & 0xFF) | ((abilityId & 0xFF) << 8)
+    if (isHgeSaveReaderMode()) {
+        const high = (abilityId & 0x100) ? HGE_ABILITY_BIT : 0
+        words[expIndex + 1] = (words[expIndex + 1] & ~HGE_ABILITY_BIT) | high
+    }
 }
 
 function chooseDsPairedBlockOffset(preferredSaveCount, block1SaveCount, block2SaveCount, forceBlock2=false) {
@@ -1033,11 +1063,7 @@ function editPokemon(loc, fn) {
 
     setItem: (itemId) => { pkm.decryptedData[pkm.idx.item] = itemId & 0xFFFF; },
 
-    // ability is stored in high byte of mon_data_offset+6 in your code :contentReference[oaicite:14]{index=14}
-    setAbilityIndex: (abilityIndex) => {
-      const i = pkm.idx.abilityFriendship;
-      pkm.decryptedData[i] = (pkm.decryptedData[i] & 0x00FF) | ((abilityIndex & 0xFF) << 8);
-    },
+    setAbilityIndex: (abilityIndex) => writeDsSaveAbilityId(pkm.decryptedData, pkm.idx.expLo, abilityIndex),
 
     // raw word editing
     setWord: (wordIndex, value) => { pkm.decryptedData[wordIndex] = value & 0xFFFF; },
@@ -1419,7 +1445,8 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
         var nature = natures[natureIndex]
     }
 
-    var exp = (decryptedData[mon_data_offset + 5] << 16) | (decryptedData[mon_data_offset + 4]  & 0xFFFF)
+    var exp = readDsSaveExperience(decryptedData, mon_data_offset + 4)
+    var ability = getDsSaveEntry(sav_abilities, readDsSaveAbilityId(decryptedData, mon_data_offset + 4), unmapped?.abilities)
     var isEgg = isDsSaveEggPokemon(mon_name, iv_value)
     var abilitySlotId = null
     if (gameGen == 4) {
@@ -1490,8 +1517,8 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
     var level;
     if (partyLevel >= 1 && partyLevel <= 100) {
         level = partyLevel;
-    } else if (exp_table && typeof TITLE === "string" && TITLE === "Absolute SoulSilver: The End") {
-        // HGSS uses the stored species ID for EXP, even when the display name is a form.
+    } else if (exp_table && (isHgeSaveReaderMode() || (typeof TITLE === "string" && TITLE === "Absolute SoulSilver: The End"))) {
+        // These readers use the stored species ID even when the display name is a form.
         level = get_level(exp_table, exp);
     } else {
         level = resolveSavLevelFromExperience(mon_name, exp);
@@ -1499,7 +1526,6 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
             level = get_level(exp_table, exp);
         }
     }
-    var ability = getDsSaveEntry(sav_abilities, decryptedData[mon_data_offset + 6] >> 8 & 0xFF, unmapped?.abilities)
     var parsedMoveNames = []
     for (let i = 0; i < 4; i++) {
         parsedMoveNames.push(getDsSaveEntry(sav_move_names, decryptedData[move_data_offset + i], unmapped?.moves))
@@ -1744,8 +1770,7 @@ function updatePKMNLevel(decryptedData, expIndex, expTable, level, edge=false, s
             throw new Error("Cannot update Pokemon level: target EXP is unavailable.");
         }
         
-        decryptedData[expIndex] = desiredExp & 0xFFFF
-        decryptedData[expIndex + 1] = (desiredExp >>> 16) & 0xFFFF  
+        writeDsSaveExperience(decryptedData, expIndex, desiredExp)
         
         var selected = speciesName || getSaveSyncSpeciesName()
         changelog += `<p>${selected} edged to level ${level + 1}</p>`    
@@ -1754,12 +1779,11 @@ function updatePKMNLevel(decryptedData, expIndex, expTable, level, edge=false, s
         if (!Number.isFinite(desiredExp)) {
             throw new Error("Cannot update Pokemon level: target EXP is unavailable.");
         }
-        var storedExp = ((decryptedData[expIndex + 1] << 16) | decryptedData[expIndex]) >>> 0
+        var storedExp = readDsSaveExperience(decryptedData, expIndex)
         var nextLevelExp = expTable[level]
         if (storedExp < desiredExp || (Number.isFinite(nextLevelExp) && storedExp >= nextLevelExp)) {
             console.log("updating level to " + level)
-            decryptedData[expIndex] = desiredExp & 0xFFFF
-            decryptedData[expIndex + 1] = (desiredExp >>> 16) & 0xFFFF  
+            writeDsSaveExperience(decryptedData, expIndex, desiredExp)
         }
 
     }
@@ -1826,8 +1850,7 @@ function updatePKMNProps(decryptedData, expIndex, movesIndex) {
     // write ability
     var ab_index = sav_abilities.indexOf($('#abilityL1').val())
     if (ab_index > -1) {
-        // decryptedData[expIndex + 2] = ( decryptedData[expIndex + 2] & 0xFF) | ab_index
-        decryptedData[expIndex + 2] = (decryptedData[expIndex + 2] & 0xFF) | (ab_index << 8);
+        writeDsSaveAbilityId(decryptedData, expIndex, ab_index)
     }
 
 
@@ -1983,8 +2006,7 @@ function edgeSelected(maxIVs=false) {
         }
 
         var decryptedData = boxPokData["decryptedData"]
-        decryptedData[boxPokData["exp_index"]] = desiredExp & 0xFFFF
-        decryptedData[boxPokData["exp_index"] + 1] = (desiredExp >>> 16) & 0xFFFF
+        writeDsSaveExperience(decryptedData, boxPokData["exp_index"], desiredExp)
 
         setPKMNCheckSum(decryptedData, boxPokData["offset"])
         changelog += `<p>${selected[i]} edged to level ${desiredLevel - 1}</p>`
