@@ -37,8 +37,8 @@ function calculateDPP(gen, attacker, defender, move, field) {
     var title = typeof TITLE === "string" ? TITLE : "";
     var isSwitchPreview = typeof calcingForSwitchIns !== "undefined" && calcingForSwitchIns;
     var profile = (0, romhacks_1.getMechanicsProfile)(title, gen.num);
-    if (isSwitchPreview && profile.id === "vanilla") {
-        return (0, gen4_switch_1.calculateDPPPostKO)(gen, attacker, defender, move, field);
+    if (isSwitchPreview && (0, gen4_switch_1.usesDPPPostKO)(profile)) {
+        return (0, gen4_switch_1.calculateDPPPostKO)(gen, attacker, defender, move, field, profile);
     }
     (0, util_1.applyBeatUpTitleOverride)(move, title);
     var ctx = {
@@ -232,14 +232,10 @@ function calculateDPP(gen, attacker, defender, move, field) {
         ? (type1Effectiveness === 1.3 ? 1 : type1Effectiveness) * (type2Effectiveness === 1.3 ? 1 : type2Effectiveness)
         : typeEffectiveness;
     var ignoresWonderGuard = move.hasType('???') || move.named('Fire Fang') || (!scoresFutureSightAsSwitchMove && (move.named('Doom Desire') || move.named('Future Sight')));
-    // Kaizo's post-KO scorer doesn't run the on-hit Dry Skin healing script.
-    var ignoresDrySkin = isSwitchPreview && isPlatinumKaizo;
-    
 
     if ((!ignoresWonderGuard && defender.hasAbility('Wonder Guard') && typeFlagEffectiveness <= 1) ||
         (move.hasType('Fire') && defender.hasAbility('Flash Fire')) ||
-        (move.hasType('Water') && (defender.hasAbility('Water Absorb') ||
-            (!ignoresDrySkin && defender.hasAbility('Dry Skin')))) ||
+        (move.hasType('Water') && defender.hasAbility('Water Absorb', 'Dry Skin')) ||
         (move.hasType('Electric') && defender.hasAbility('Motor Drive', 'Volt Absorb')) ||
         (move.hasType('Ground') && !field.isGravity &&
             !defender.hasItem('Iron Ball') && defender.hasAbility('Levitate')) ||

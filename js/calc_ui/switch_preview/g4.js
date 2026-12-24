@@ -2,7 +2,13 @@ function getGen4Phase2MoveTableName(moveName) {
     if (!moveName) {
         return moveName
     }
-    if (/^HP\s+\w+$/.test(moveName) || /^Hidden Power\s+\w+$/.test(moveName)) {
+    if (/^(HP|Hidden Power)\s+\w+$/.test(moveName)) {
+        // Only the short names are separate ROM moves in Kaizo. Long names
+        // are generated Hidden Power aliases, not evidence of a fixed BP.
+        if (moveName.startsWith("HP ") && typeof TITLE === "string" && isPlatinumKaizoTitle(TITLE) &&
+            getGen4Phase2MoveSources(false).some(source => source[moveName]?.e_id === 0)) {
+            return moveName
+        }
         return "Hidden Power"
     }
     if (moveName == "HP") {
@@ -51,7 +57,7 @@ function getGen4Phase2MovePower(moveName, includeCalcMoves = true) {
     if (!move) {
         return NaN
     }
-    for (const power of [move.bp, move.basePower, move.power]) {
+    for (const power of [move.romPower, move.bp, move.basePower, move.power]) {
         if (typeof power === "number" || (typeof power === "string" && power.trim())) {
             const value = Number(power)
             if (Number.isFinite(value)) return value
@@ -97,6 +103,7 @@ var GEN4_PHASE2_SOURCE_POWER_ONE_MOVES = [
 ]
 
 function isGen4Phase2IgnoredMove(moveName) {
+    if (!moveName || moveName === "-" || moveName === "(No Move)") return true
     // Cartridge eligibility uses the ROM's table, not UI overrides such as Return's power.
     const tablePower = getGen4Phase2MovePower(moveName, false)
     return Number.isFinite(tablePower)
@@ -104,28 +111,70 @@ function isGen4Phase2IgnoredMove(moveName) {
         : GEN4_PHASE2_SOURCE_POWER_ONE_MOVES.includes(getGen4Phase2MoveTableName(moveName))
 }
 
-function getGen4Phase1FlagOrderExceptions(gameTitle) {
-    var exceptions = {
-        Ground: ["Aerodactyl", "Skarmory"],
-        Electric: ["Gligar", "Gliscor"]
-    }
-
-    if (gameTitle == "Renegade Platinum") {
-        // Renegade Platinum's expanded Fairy type chart is ordered by defending
-        // type ID. Ground immunity therefore clears Electric's earlier Flying
-        // weakness, while Water weakness is processed after Ground immunity.
-        exceptions.Ground = exceptions.Ground.concat([
-            "Zapdos", "Zubat", "Golbat", "Crobat", "Moltres"
-        ])
-        exceptions.Electric = [
-            "Gastrodon", "Marshtomp", "Swampert", "Barboach",
-            "Whishcash", "Wooper", "Quagsire"
-        ]
-    }
-
-    return exceptions
+function getGen4PlateType(item) {
+    return item && item.endsWith(" Plate") ? calc.getItemBoostType(item) || "Normal" : "Normal"
 }
 
+function getGen4ReserveMoveType(name, reserve, defender, field) {
+    if (!name || name === "-" || name === "(No Move)" || name === "Struggle") return null
+    if (reserve.ability === "Normalize") return "Normal"
+    if (name === "Judgment") return getGen4PlateType(reserve.item)
+    if (name === "Weather Ball") {
+        if (defender.hasAbility("Air Lock", "Cloud Nine")) return "Normal"
+        const types = { Sun: "Fire", Hail: "Ice", Rain: "Water", Sand: "Rock" }
+        return types[field.weather] || "Normal"
+    }
+    if (name === "Natural Gift") {
+        if (TITLE === "Platinum Kaizo Nightmare" && reserve.item === "RageCandyBar") return "Normal"
+        return calc.getNaturalGift(calc.Generations.get(4), reserve.item || "").t
+    }
+    if (name === "Hidden Power" || name === "HP") {
+        const ivs = reserve.ivs || {}
+        return calc.Stats.getHiddenPower({num: 4}, {
+            hp: ivs.hp ?? 31, atk: ivs.at ?? ivs.atk ?? 31, def: ivs.df ?? ivs.def ?? 31,
+            spe: ivs.sp ?? ivs.spe ?? 31, spa: ivs.sa ?? ivs.spa ?? 31, spd: ivs.sd ?? ivs.spd ?? 31
+        }).type
+    }
+    const typed = name.match(/^(?:HP|Hidden Power) (\w+)$/)
+    return typed ? typed[1] : (moves[name] || getGen4Phase2MoveData(name))?.type
+}
+
+function getGen4Matchups(type, defenderTypes, field) {
+    const pairs = defenderTypes.map(t => ({ type: t, eff: getTypeChartEffectiveness(type, t, field) }))
+    return calc.sortG4TypeMatchups(TITLE, type, pairs)
+}
+
+function getGen4MatchupScore(type, defenderTypes, field) {
+    return getGen4Matchups(type, defenderTypes, field).reduce((score, pair) => Math.floor(score * pair.eff), 40)
+}
+
+function gen4HasSuperEffectiveFlag(type, matchups, scrappy, grounded) {
+    // CalcEffectiveness checks the flag, not the final multiplier. An immunity
+    // clears earlier flags, but a later weakness can set the flag again.
+    let flag = 0
+    for (const {type: defense, eff} of matchups) {
+        if (eff === 0) {
+            if (grounded && type === "Ground" && defense === "Flying") continue
+            if (scrappy && defense === "Ghost" && (type === "Normal" || type === "Fighting")) continue
+            flag = 0
+        } else if (eff === 2) {
+            flag++
+        } else if (eff === 0.5) {
+            flag--
+        }
+    }
+    return flag > 0
+}
+
+function isGen4SuperEffectiveMove(name, reserve, defender, types, field) {
+    const type = getGen4ReserveMoveType(name, reserve, defender, field)
+    if (!type) return false
+    const grounded = field.isGravity || (defender.hasItem("Iron Ball") && !defender.hasAbility("Klutz")) ||
+        name === "Thousand Arrows"
+    if (type === "Ground" && !grounded && calc.hasLevitateEffect(defender.ability) &&
+        !["Mold Breaker", "Teravolt", "Turboblaze"].includes(reserve.ability)) return false
+    return gen4HasSuperEffectiveFlag(type, getGen4Matchups(type, types, field), reserve.ability === "Scrappy", grounded)
+}
 function getGen4TrainerPreviewDataId(setId) {
     if (typeof getTrainerPreviewDataId === "function") {
         return getTrainerPreviewDataId(setId)
@@ -134,6 +183,8 @@ function getGen4TrainerPreviewDataId(setId) {
 }
 
 function getGen4CurrentOpposingDataId() {
+    var selected = $('#p2 input.set-selector').val()
+    if (selected) return getGen4TrainerPreviewDataId(selected)
     if (typeof getOpposingFaintDataId === "function") {
         return getOpposingFaintDataId()
     }
@@ -259,395 +310,129 @@ function getGen4Phase2DamageScore(result) {
     return gen4AiU8(result.damage[result.damage.length - 1])
 }
 
-function get_next_in_g4() {
-    if (typeof CURRENT_TRAINER_POKS === "undefined") {
-        return
+function prepareGen4PostKOMove(move, name, reserveItem) {
+    const table = getGen4Phase2MoveData(name)
+    const power = getGen4Phase2MovePower(name)
+    const overrides = {...move.overrides}
+    if (Number.isFinite(power)) move.bp = overrides.basePower = power
+    for (const key of ["type", "category", "target"]) {
+        if (typeof table?.[key] === "string") overrides[key] = table[key]
     }
+    // The replacement for Skull Bash shares Solar Beam's normalized ID,
+    // but only the original Solar Beam is weakened by adverse weather.
+    if (name === "Solar-Beam" && isPlatinumKaizoTitle(TITLE)) overrides.name = name
+    if (name === "Judgment") overrides.g4Phase2ReserveItem = reserveItem || ""
+    move.overrides = overrides
+}
 
-    var ranked_trainer_poks = []
-    var trainer_poks = CURRENT_TRAINER_POKS
-    var trainer_poks_source_order = getGen4TrainerPoksInPartyOrder(trainer_poks)
-    var trainer_poks_copy = JSON.parse(JSON.stringify(trainer_poks))
-    var current_opposing_data_id = getGen4CurrentOpposingDataId()
-    var player_type1 = $('.type1').first().val()
-    var player_type2 = $('.type2').first().val()
-    var player_pok = $('.set-selector.player')[1].value.substring(0, $('.set-selector.player')[1].value.indexOf(" ("))
-
-    var playerTypes = [player_type1]
-    if (player_type2 && player_type2 !== player_type1) {
-        playerTypes.push(player_type2)
-    }
-    var phase1FlagOrderExceptions = getGen4Phase1FlagOrderExceptions(TITLE)
-
-    // get mons with SE moves and sort by type matchup and trainer order
-    var se_mons = []
-    var se_mon_ids = []
-
-    var phase1_records = []
-
-    var p1info = $("#p1");
-    var p2info = $("#p2");
-    var p1 = createPokemon(p1info);
-    var p2 = createPokemon(p2info);
-    p1Name = p1.name
-    var p1field = createField();
-    var p2field = p1field.clone().swap();
-
-    for (var i = 0; i < trainer_poks_source_order.length; i++) {
-        var trainer_pok = trainer_poks_source_order[i]
-        var pok_name = trainer_pok.split(" (")[0]
-        var tr_name = trainer_pok.split(" (")[1].replace(")", "").split("[")[0]
-        if (!pokedex[pok_name]) {
-            continue
-        }
-
-
-        
-
-        
-
-        var type1 = pokedex[pok_name]["types"][0]
-        var type2 = pokedex[pok_name]["types"][1] || type1
-
-        var pok_data = SETDEX_BW[pok_name][tr_name]
-        var sub_index = getGen4TrainerPreviewPartyIndex(trainer_pok, i)
-        var trainer_preview_data_id = getGen4TrainerPreviewDataId(trainer_pok)
-        var is_fainted = isGen4TrainerPreviewFainted(trainer_pok, trainer_preview_data_id)
-        var is_current_mon = trainer_preview_data_id && trainer_preview_data_id == current_opposing_data_id
-
-        var expYield = Math.floor(Math.floor(expYields[cleanString(pok_name)] * pok_data.level / 7) * 1.5);
-
-
-
-        var plate_type = null
-        if (pok_data["ability"] == "Multitype") {
-            var plates = {}
-            plates["Blank"] = "Normal"
-            plates["Draco"] = "Dragon"
-            plates["Dread"] = "Dark"
-            plates["Earth"] = "Ground"
-            plates["Fist"] = "Fighting"
-            plates["Flame"] = "Fire"
-            plates["Icicle"] = "Ice"
-            plates["Insect"] = "Bug"
-            plates["Iron"] = "Steel"
-            plates["Meadow"] = "Grass"
-            plates["Mind"] = "Psychic"
-            plates["Pixie"] = "Fairy"
-            plates["Sky"] = "Flying"
-            plates["Splash"] = "Water"
-            plates["Spooky"] = "Ghost"
-            plates["Stone"] = "Rock"
-            plates["Toxic"] = "Poison"
-            plates["Zap"] = "Electric"
-            plate_type = plates[pok_data["item"].split(" Plate")[0]]
-            type1 = plate_type
-            type2 = plate_type
-        }
-
-        var effectiveness = getCombinedTypeChartEffectiveness(type1, playerTypes) +
-            getCombinedTypeChartEffectiveness(type2, playerTypes)
-        // The game starts each attacking type at 40 before applying multipliers.
-        var exact_phase1_score_40 = effectiveness * 40
-        if (effectiveness == 8) {
-            effectiveness = 1.75
-        }
-
-
-        var full_immune = (effectiveness == 0)
-
-
-
-        // check moves for SE
-        var isSE = false
-        var added_to_se_bucket = false
-        var seMoves = []
-
-        for (var j = 0; j < pok_data["moves"].length; j++) {
-            var mov_name = pok_data["moves"][j]
-            var mov_data = moves[mov_name]
-
-            if (pok_data["moves"][j] == "Judgment") {
-                mov_data["type"] = plate_type
-            }
-
-            if (pok_data["moves"][j] == "Weather Ball") {
-                var weather = p1field.weather
-                var weatherBallTypes = {"Sun": "Fire", "Hail": "Ice", "Rain": "Water", "Sand": "Rock"}
-                mov_data["type"] = weatherBallTypes[weather] || "Normal"
-            }
-
-
-
-            // Curse can't be supereffective against anything
-            if (!mov_data || mov_name == "Curse") {
-                continue
-            }
-
-
-
-            if (mov_data) {
-                var scrappyWeak = ["Sableye", "Spiritomb"]
-
-                if (pok_data.ability == "Normalize") {
-                    mov_data["type"] = "Normal"
-                }
-
-                if (mov_data["type"] == "Ground" && phase1FlagOrderExceptions.Ground.includes(player_pok)) {
-                    isSE = true
-                }
-
-                if (mov_data["type"] == "Electric" && phase1FlagOrderExceptions.Electric.includes(player_pok)) {
-                    isSE = true
-                }
-
-                if (player_pok == "Altaria" && mov_data["type"] == "Dragon") {
-                    isSE = true
-                }
-
-                if (player_pok == "Altaria" && mov_data["type"] == "Dragon") {
-                    isSE = true
-                }
-
-                if (mov_data["type"] == "Fighting" && scrappyWeak.includes(player_pok) && pok_data.ability == "Scrappy") {
-                    isSE = true
-                }
-
-                if (player_type1 == "Steel" && player_type2 == "Fairy" && mov_data["type"] == "Poison") {
-                    isSE = true
-                }
-
-                if (player_pok == "Girafarig" && mov_data["type"] == "Ghost") {
-                    isSE = true
-                }
-
-                if (getCombinedTypeChartEffectiveness(mov_data["type"], playerTypes) >= 2) {
-                    isSE = true
-                }
-            }
-
-            if (p1.ability == 'Levitate' && mov_data["type"] == "Ground") {
-                isSE = false
-            }
-            if (mov_data.type === 'Ground' && p1.ability === 'Eelevate' && calc.hasLevitateEffect(p1.ability) &&
-                !p1field.isGravity && !p1.hasItem('Iron Ball') && mov_name !== 'Thousand Arrows' &&
-                !['Mold Breaker', 'Teravolt', 'Turboblaze'].includes(pok_data.ability)) {
-                isSE = false
-            }
-
-            if (isSE && !full_immune) {
-                se_mons.push([trainer_pok, 0, mov_name, sub_index, pok_data["moves"], effectiveness, '', '', expYield, exact_phase1_score_40])
-                se_mon_ids.push(trainer_pok)
-                added_to_se_bucket = true
-                break
-            }
-        }
-
-        phase1_records.push({
-            partyIndex: sub_index,
-            eligible: !is_fainted && !is_current_mon,
-            hasSuperEffectiveMove: isSE,
-            score: exact_phase1_score_40
+function getGen4ReserveScore(reserve, carry, player, field, dedicated) {
+    // Score the reserve's moves with the fainted battler's stats, ability and item.
+    const attacker = createPokemon($("#p2"), reserve.moves, true)
+    attacker.originalCurHP = 1
+    let results
+    if (dedicated) {
+        const defender = getDefensiveMoveTypeOverridePokemon(player, $("#p1"))
+        const swapped = field.clone().swap()
+        results = attacker.moves.map((move, index) => {
+            const name = reserve.moves[index]
+            if (isGen4Phase2IgnoredMove(name)) return null
+            prepareGen4PostKOMove(move, name, reserve.item)
+            return calc.calculate(settings.damageGen, attacker, defender, move, swapped)
         })
-        console.log(phase1_records)
-    }
-
-    function get_g4_phase1_stale_score_40() {
-        var battlersDisregarded = 0
-        var lastScore = null
-
-        while (battlersDisregarded != 0x3F) {
-            var maxScore = 0
-            var pickedRecord = null
-
-            for (var i = 0; i < phase1_records.length; i++) {
-                var record = phase1_records[i]
-
-                if (
-                    record.eligible &&
-                    (battlersDisregarded & (1 << record.partyIndex)) == false
-                ) {
-                    lastScore = record.score
-
-                    if (maxScore < record.score) {
-                        maxScore = record.score
-                        pickedRecord = record
-                    }
-                } else {
-                    battlersDisregarded |= (1 << record.partyIndex)
-                }
-            }
-
-            if (!pickedRecord) {
-                battlersDisregarded = 0x3F
-            } else if (pickedRecord.hasSuperEffectiveMove) {
-                return null
-            } else {
-                battlersDisregarded |= (1 << pickedRecord.partyIndex)
-            }
-        }
-
-        return lastScore
-    }
-
-    var phase1_stale_score_40 = get_g4_phase1_stale_score_40()
-
-    // Phase 2: sort rest of mons by using other mons moves with current mon stats
-    var other_mons = []
-
-    var currentHp = parseInt($('.max-hp').first().text())
-
-    // The bug only affects the first Phase 2 mon checked.
-    var checked_first_phase2_mon = false
-
-    for (var i = 0; i < trainer_poks_source_order.length; i++) {
-        var trainer_pok = trainer_poks_source_order[i]
-        var pok_name = trainer_pok.split(" (")[0]
-        var tr_name = trainer_pok.split(" (")[1].replace(")", "").split("[")[0]
-        var type1 = pokedex[pok_name]["types"][0]
-        var type2 = pokedex[pok_name]["types"][1] || type1
-        var pok_data = SETDEX_BW[pok_name][tr_name]
-        var sub_index = getGen4TrainerPreviewPartyIndex(trainer_pok, i)
-
-        expYield = Math.floor(Math.floor(expYields[cleanString(pok_name)] * pok_data.level / 7) * 1.5);
-
-
-
-        if (se_mon_ids.includes(trainer_pok)) {
-            continue
-        }
-
-        var trainer_preview_data_id = getGen4TrainerPreviewDataId(trainer_pok)
-        var is_fainted = isGen4TrainerPreviewFainted(trainer_pok, trainer_preview_data_id)
-        var is_current_mon = trainer_preview_data_id && trainer_preview_data_id == current_opposing_data_id
-        var can_consume_first_phase2_check = !is_fainted && !is_current_mon
-
-        var is_first_phase2_mon = can_consume_first_phase2_check && !checked_first_phase2_mon
-        
-        if (can_consume_first_phase2_check) {
-            checked_first_phase2_mon = true
-        }
-        
-
-        // p1 = createPokemon($("#p1"))
-        // create mon with ignoteStatMods = true
-        p2 = createPokemon(p2info, pok_data["moves"], true)
-        p2.originalCurHP = 1
-        var usesVanillaGen4PostKO = settings.damageGen == 4 && typeof getMechanicsProfile === "function" &&
-            getMechanicsProfile(TITLE, 4).id == "vanilla"
-        for (var moveIndex = 0; moveIndex < p2.moves.length; moveIndex++) {
-            if (usesVanillaGen4PostKO) {
-                var tableMove = getGen4Phase2MoveData(pok_data.moves[moveIndex])
-                var tablePower = getGen4Phase2MovePower(pok_data.moves[moveIndex])
-                if (tableMove && Number.isFinite(tablePower)) {
-                    p2.moves[moveIndex].bp = tablePower
-                    p2.moves[moveIndex].overrides = Object.assign({}, p2.moves[moveIndex].overrides, { basePower: tablePower })
-                    if (typeof tableMove.type == "string") p2.moves[moveIndex].overrides.type = tableMove.type
-                    if (typeof tableMove.category == "string") p2.moves[moveIndex].overrides.category = tableMove.category
-                }
-            }
-            if (p2.moves[moveIndex].named("Judgment")) {
-                p2.moves[moveIndex].overrides = Object.assign({}, p2.moves[moveIndex].overrides, {
-                    g4Phase2ReserveItem: pok_data.item || ""
-                })
-            }
-        }
-
-        if (!usesVanillaGen4PostKO && p2.ability == "Reckless") {
-            p2.ability = "Minus"
-        }
-
-        if (!usesVanillaGen4PostKO && p2.item == "Life Orb") {
-            p2.item = "Leftovers"
-        }
-
-        // because the game only counts multihits moves as 1
-        var results = []
-        try {
-            calcingForSwitchIns = true
-            results = calculateAllMoves(settings.damageGen, p1, p1field, p2, p2field, false)[1]
-        } finally {
-            calcingForSwitchIns = false
-        }
-
-        var firstMoveName = pok_data["moves"][0]
-        var firstMoveIgnored = isGen4Phase2IgnoredMove(firstMoveName)
-        var useBuggedFirstMoveDamage = is_first_phase2_mon &&
-            firstMoveIgnored &&
-            phase1_stale_score_40 !== null
-
-        var highestDamage = useBuggedFirstMoveDamage ? phase1_stale_score_40 : 0
-        var highestDamageName = useBuggedFirstMoveDamage ? firstMoveName : ""
-
-        for (n in results) {
-            var dmg = 0
-            var moveName = results[n].move.name
-            var rawMoveName = pok_data["moves"][parseInt(n)] || moveName
-            var isIgnoredPhase2Move = isGen4Phase2IgnoredMove(rawMoveName)
-            var useBuggedPhase2Damage = false
-
-            if (useBuggedFirstMoveDamage && parseInt(n) === 0) {
-                continue
-            }
-
-            if (
-                is_first_phase2_mon &&
-                parseInt(n) === 0 &&
-                isIgnoredPhase2Move &&
-                phase1_stale_score_40 !== null
-            ) {
-                dmg = phase1_stale_score_40
-                useBuggedPhase2Damage = true
-            } else {
-                if (isIgnoredPhase2Move) {
-                    continue
-                }
-
-                dmg = getGen4Phase2DamageScore(results[n])
-
-                // The Gen 4 engine already uses table power for phase 2. Keep
-                // this legacy correction only for other damage-engine results.
-                if (!hasGen4Phase2BaseDamage(results[n]) && ["Avalanche", "Payback", "Assurance"].includes(moveName) && results[n].attacker.rawStats.spe < results[n].defender.rawStats.spe) {
-                    dmg = dmg / 2
-                }
-
-                if (!hasGen4Phase2BaseDamage(results[n]) && moves[moveName] && moves[moveName]['multihit']) {
-                    dmg = Math.floor(dmg / 3)
-                }
-            }
-
-            if (dmg > highestDamage) {
-                highestDamage = dmg
-                if (useBuggedPhase2Damage) {
-                    highestDamageName = moveName
-                } else {
-                    highestDamageName = moveName
-                }
-            }
-        }
-        other_mons.push([trainer_pok, 0, "", sub_index, pok_data["moves"], highestDamage, highestDamageName, '', expYield, null])
-    }
-
-    orderedMons = []
-
-    if (settings.noSwitch) {
-        orderedMons = se_mons.concat(other_mons).sort(sort_trpoks_g4)
     } else {
-        orderedMons = se_mons.sort(sort_trpoks_g4).concat(other_mons.sort(sort_trpoks_g4))
+        // Other damage profiles still use the regular battle engine.
+        if (attacker.ability === "Reckless") attacker.ability = "Minus"
+        if (attacker.item === "Life Orb") attacker.item = "Leftovers"
+        for (const move of attacker.moves) {
+            if (move.named("Judgment")) {
+                move.overrides = {...move.overrides, g4Phase2ReserveItem: reserve.item || ""}
+            }
+        }
+        results = calculateAllMoves(settings.damageGen, player, field, attacker, field.clone().swap(), false)[1]
     }
 
-    return (orderedMons)
+    const first = reserve.moves[0]
+    let highest = isGen4Phase2IgnoredMove(first) ? carry : 0
+    let best = highest ? first : ""
+    results.forEach((result, index) => {
+        const name = reserve.moves[index]
+        if (!result || isGen4Phase2IgnoredMove(name)) return
+        let score = getGen4Phase2DamageScore(result)
+        if (!dedicated && !hasGen4Phase2BaseDamage(result)) {
+            const moveName = result.move.name
+            if (["Avalanche", "Payback", "Assurance"].includes(moveName) &&
+                result.attacker.rawStats.spe < result.defender.rawStats.spe) score /= 2
+            if (moves[moveName]?.multihit) score = Math.floor(score / 3)
+        }
+        if (score > highest) {
+            highest = score
+            best = name
+        }
+    })
+    return [highest, best]
+}
+
+function get_next_in_g4() {
+    if (typeof CURRENT_TRAINER_POKS === "undefined") return
+    const player = createPokemon($("#p1"))
+    const field = createField()
+    const types = [...new Set(player.types.filter(Boolean))]
+    const current = getGen4CurrentOpposingDataId()
+    const dedicated = settings.damageGen == 4 && calc.usesDPPPostKO(getMechanicsProfile(TITLE, 4))
+    const phase1 = []
+    const phase2 = []
+    const teams = new Map()
+
+    const party = getGen4TrainerPoksInPartyOrder(CURRENT_TRAINER_POKS)
+    party.forEach((id, index) => {
+        const dataId = getGen4TrainerPreviewDataId(id)
+        const species = dataId.split(" (")[0]
+        const setName = dataId.slice(species.length + 2, -1)
+        const reserve = SETDEX_BW[species]?.[setName]
+        if (!pokedex[species] || !reserve?.moves) return
+        const slot = getGen4TrainerPreviewPartyIndex(id, index)
+        const exp = Math.floor(Math.floor(expYields[cleanString(species)] * reserve.level / 7) * 1.5)
+        const eligible = dataId !== current && !isGen4TrainerPreviewFainted(id, dataId)
+        const teamId = typeof opposingPreviewState !== "undefined" && opposingPreviewState.mode === "partner"
+            ? getOpposingPreviewTeamIndex(id) : reserve.tr_id
+        if (!teams.has(teamId)) teams.set(teamId, {carry: Infinity, first: null})
+        const team = teams.get(teamId)
+
+        const [type1, type2 = type1] = reserve.ability === "Multitype"
+            ? [getGen4PlateType(reserve.item)] : pokedex[species].types
+        const score = gen4AiU8(getGen4MatchupScore(type1, types, field) + getGen4MatchupScore(type2 || type1, types, field))
+        const se = score && reserve.moves.find(name => isGen4SuperEffectiveMove(name, reserve, player, types, field))
+        if (se) {
+            phase1.push([id, 0, se, slot, reserve.moves, score / 40, "", "", exp, score])
+            if (eligible) team.carry = 0
+        } else {
+            if (eligible) {
+                // Phase 1 eliminates the highest score each pass. If it runs out
+                // of candidates, the last u8 score is the minimum, including zero.
+                team.carry = Math.min(team.carry, score)
+                if (!team.first) team.first = id
+            }
+            phase2.push({id, slot, reserve, team, exp})
+        }
+    })
+
+    const previous = calcingForSwitchIns
+    let other
+    try {
+        calcingForSwitchIns = true
+        other = phase2.map(({id, slot, reserve, team, exp}) => {
+            // A skipped first move leaves the previous score in the ROM's register.
+            const carry = team.first === id ? team.carry : 0
+            const [score, best] = getGen4ReserveScore(reserve, carry, player, field, dedicated)
+            return [id, 0, "", slot, reserve.moves, score, best, "", exp, null]
+        })
+    } finally {
+        calcingForSwitchIns = previous
+    }
+    if (settings.noSwitch) return phase1.concat(other).sort(sort_trpoks_g4)
+    return phase1.sort(sort_trpoks_g4).concat(other.sort(sort_trpoks_g4))
 }
 
 function sort_trpoks_g4(a, b) {
-    if (settings.noSwitch) {
-        return (b[3] > a[3]) ? -1 : 1;
-    }
-
-    if (a[5] === b[5]) {
-        return (b[3] > a[3]) ? -1 : 1;
-    }
-    else {
-        return (b[5] < a[5]) ? -1 : 1;
-    }
+    return (!settings.noSwitch && b[5] - a[5]) || a[3] - b[3]
 }

@@ -67,17 +67,22 @@ function applyG4TypeEffectiveness(damage, effectiveness) {
     return Math.max(1, Math.floor(scaled));
 }
 
+function usesDPPPostKO(profile) {
+    return profile.id === "vanilla" || profile.id === "platinum-kaizo";
+}
+
 // The post-KO AI uses two u8 score assignments and skips normal battle scripts.
-function calculateDPPPostKO(gen, attacker, defender, move, field) {
-    return calculateDPPAiCore(gen, attacker, defender, move, field, null);
+function calculateDPPPostKO(gen, attacker, defender, move, field, profile) {
+    return calculateDPPAiCore(gen, attacker, defender, move, field, null, profile);
 }
 function calculateDPPMoveChoice(gen, attacker, defender, move, field, state) {
     return calculateDPPAiCore(gen, attacker, defender, move, field, state || {});
 }
-function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
+function calculateDPPAiCore(gen, attacker, defender, move, field, aiState, postKOProfile) {
     // The move-choice AI shares these C routines, but uses a living attacker
     // and keeps full-width damage. Post-KO behavior remains the default.
     var trainerAI = !!aiState;
+    var kaizo = postKOProfile && postKOProfile.id === "platinum-kaizo";
     // Optional partner/volatile state supplements the two visible combatants.
     // Doubles defaults assume both partner slots are alive unless specified.
     var state = aiState || field.g4Phase2State || {};
@@ -136,7 +141,7 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
     var boostedType = switchItems.getItemBoostType(aItem);
     // Shared item helpers also contain items absent from Platinum's item table.
     if (["Steel Feather", "Fairy Feather", "Pixie Plate", "Pink Bow", "Polkadot Bow"].includes(aItem)) boostedType = undefined;
-    if (damageType === boostedType) power = statMod(power, 120, 100);
+    if (damageType === boostedType) power = statMod(power, kaizo && aItem.endsWith(" Plate") ? 150 : 120, 100);
     if (aItem === "Choice Band") atk = statMod(atk, 150, 100);
     if (aItem === "Choice Specs") spa = statMod(spa, 150, 100);
     if (aItem === "Soul Dew" && attacker.named("Latios", "Latias") && !state.frontier) spa = statMod(spa, 150, 100);
@@ -177,7 +182,8 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
     if (aAbility === "Rivalry" && attacker.gender !== "N" && defender.gender !== "N") {
         power = statMod(power, attacker.gender === defender.gender ? 125 : 75, 100);
     }
-    if (aAbility === "Iron Fist" && G4_PUNCHES.includes(move.name)) power = statMod(power, 120, 100);
+    // Kaizo replaced Comet Punch (ID 4) without changing the Iron Fist ID list.
+    if (aAbility === "Iron Fist" && (G4_PUNCHES.includes(move.name) || (kaizo && move.named("Water Ball")))) power = statMod(power, 120, 100);
     if (weather === "Sun" && aAbility === "Solar Power") spa = statMod(spa, 15, 10);
     if (weather === "Sand" && defender.hasType("Rock")) spd = statMod(spd, 15, 10);
     // The fainted attacker's own Flower Gift is not counted as a living ally.
@@ -273,6 +279,7 @@ function calculateDPPAiCore(gen, attacker, defender, move, field, aiState) {
     result.damage = desc.g4Phase2Score;
     return result;
 }
+exports.usesDPPPostKO = usesDPPPostKO;
 exports.calculateDPPPostKO = calculateDPPPostKO;
 exports.calculateDPPMoveChoice = calculateDPPMoveChoice;
 exports.sortG4TypeMatchups = sortG4TypeMatchups;
