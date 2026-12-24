@@ -14,7 +14,7 @@ function getGen4Phase2MoveTableName(moveName) {
     return moveName
 }
 
-function getGen4Phase2MoveSources() {
+function getGen4Phase2MoveSources(includeCalcMoves = true) {
     var sources = []
     if (typeof jsonMoves !== "undefined" && jsonMoves) {
         sources.push(jsonMoves)
@@ -22,16 +22,16 @@ function getGen4Phase2MoveSources() {
     if (typeof backup_moves !== "undefined" && backup_moves) {
         sources.push(backup_moves)
     }
-    if (typeof moves !== "undefined" && moves) {
+    if (includeCalcMoves && typeof moves !== "undefined" && moves) {
         sources.push(moves)
     }
 
     return sources
 }
 
-function getGen4Phase2MoveData(moveName) {
+function getGen4Phase2MoveData(moveName, includeCalcMoves = true) {
     var tableName = getGen4Phase2MoveTableName(moveName)
-    var sources = getGen4Phase2MoveSources()
+    var sources = getGen4Phase2MoveSources(includeCalcMoves)
 
     for (var i = 0; i < sources.length; i++) {
         var source = sources[i]
@@ -46,19 +46,16 @@ function getGen4Phase2MoveData(moveName) {
     return null
 }
 
-function getGen4Phase2MovePower(moveName) {
-    var move = getGen4Phase2MoveData(moveName)
+function getGen4Phase2MovePower(moveName, includeCalcMoves = true) {
+    var move = getGen4Phase2MoveData(moveName, includeCalcMoves)
     if (!move) {
         return NaN
     }
-    if (typeof move.bp !== "undefined") {
-        return Number(move.bp)
-    }
-    if (typeof move.basePower !== "undefined") {
-        return Number(move.basePower)
-    }
-    if (typeof move.power !== "undefined") {
-        return Number(move.power)
+    for (const power of [move.bp, move.basePower, move.power]) {
+        if (typeof power === "number" || (typeof power === "string" && power.trim())) {
+            const value = Number(power)
+            if (Number.isFinite(value)) return value
+        }
     }
     return NaN
 }
@@ -100,9 +97,11 @@ var GEN4_PHASE2_SOURCE_POWER_ONE_MOVES = [
 ]
 
 function isGen4Phase2IgnoredMove(moveName) {
-    var tableName = getGen4Phase2MoveTableName(moveName)
-    return getGen4Phase2MovePower(moveName) == 1 ||
-        GEN4_PHASE2_SOURCE_POWER_ONE_MOVES.includes(tableName)
+    // Cartridge eligibility uses the ROM's table, not UI overrides such as Return's power.
+    const tablePower = getGen4Phase2MovePower(moveName, false)
+    return Number.isFinite(tablePower)
+        ? tablePower === 1
+        : GEN4_PHASE2_SOURCE_POWER_ONE_MOVES.includes(getGen4Phase2MoveTableName(moveName))
 }
 
 function getGen4Phase1FlagOrderExceptions(gameTitle) {
