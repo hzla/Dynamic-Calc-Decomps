@@ -1400,6 +1400,7 @@ function createRowData() {
 
 function refreshTables() {
     refreshFragsheetSplitConfig()
+    if (!window.gridApi) return
     createRowData()
     setColumnDefs()
     gridApi.setGridOption('columnDefs', columnDefs);
@@ -1489,15 +1490,32 @@ function ensureFragsheetGridInitialized() {
     }
 
     const gridDiv = document.querySelector('#myGrid');
-    if (!gridDiv || typeof agGrid === "undefined") {
+    if (!gridDiv || typeof TITLE !== "string") {
         return null;
     }
 
-    if (typeof TITLE !== "string") {
+    if (typeof agGrid === "undefined") {
+        const theme = document.getElementById("fragsheet-theme");
+        if (!theme || gridDiv.dataset.loading) return null;
+        theme.href = theme.dataset.href;
+        gridDiv.dataset.loading = "true";
+        gridDiv.textContent = "Loading Fragsheet...";
+        loadCalcScript("https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/ag-grid-community.min.js")
+            .then(() => {
+                // The calculator defines exports before this UMD bundle loads.
+                window.agGrid ||= window.exports?.agGrid;
+                if (!window.agGrid) throw new Error("Missing AG Grid export");
+                gridDiv.textContent = "";
+                ensureFragsheetGridInitialized();
+            }).catch(error => {
+                console.error(error);
+                delete gridDiv.dataset.loading;
+                gridDiv.textContent = "Could not load Fragsheet. Reopen this tab to retry.";
+            });
         return null;
     }
 
-    initializeSplits()
+    refreshFragsheetSplitConfig()
     setColumnDefs()
     createRowData()
 
@@ -1544,4 +1562,8 @@ function ensureFragsheetGridInitialized() {
 
 window.ensureFragsheetGridInitialized = ensureFragsheetGridInitialized;
 
-document.addEventListener('DOMContentLoaded', ensureFragsheetGridInitialized);
+document.addEventListener('DOMContentLoaded', function() {
+    // The calculator also uses encounters and split data without a visible grid.
+    if (typeof TITLE === "string") initializeSplits();
+    if (!document.getElementById("main-view-tabs")) ensureFragsheetGridInitialized();
+});

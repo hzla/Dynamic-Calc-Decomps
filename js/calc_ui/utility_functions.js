@@ -198,6 +198,28 @@ function unpack12BitInts(bytes, count) {
 }
 
 
+// Shared by optional panels and ordered groups of classic scripts. Retry a
+// failed request on the next use instead of caching the failure.
+const calcScriptRequests = new Map()
+function loadCalcScript(src, ordered = false) {
+    if (!calcScriptRequests.has(src)) {
+        const pending = new Promise((resolve, reject) => {
+            const script = document.createElement("script")
+            script.async = !ordered
+            script.src = src
+            script.onload = resolve
+            script.onerror = () => {
+                calcScriptRequests.delete(src)
+                script.remove()
+                reject(new Error("Could not load " + src))
+            }
+            document.head.appendChild(script)
+        })
+        calcScriptRequests.set(src, pending)
+    }
+    return calcScriptRequests.get(src)
+}
+
 function checkAndLoadScript(src, options = {}) {
     const {
         onLoad = null,

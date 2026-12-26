@@ -3603,6 +3603,16 @@
     function renderBattleLogView(force) {
         const container = document.getElementById("battle-log-container");
         if (!container) return;
+        // Imported logs also update encounters while the log tab is hidden.
+        // The tab always requests a full render when it becomes visible.
+        if (document.getElementById("main-view-tabs") && !document.body.classList.contains("battle-log-mode")) {
+            const source = resolveBattleLogSource();
+            if (source.data) {
+                const sessions = buildBattleLogSessionsFromPayload(source.data);
+                rebuildEncounterFragsFromBattleLog(sessions, getBattleLogSessionsForCounts(sessions));
+            }
+            return;
+        }
         const uiState = snapshotBattleLogUiState();
         renderBattleLogSourceTabs();
         updateBattleLogToolbarState();
@@ -4035,7 +4045,6 @@
         updateBattleLogToolbarState();
         syncImportantTrainerToggleUi();
         if (document.getElementById("main-view-tabs")) {
-            setViewMode("fragsheet");
             return;
         }
         if (isBattleLogEnabledForTitle()) {
@@ -4068,5 +4077,9 @@
         toggle.checked = !!battleLogImportantTrainersOnly;
     }
 
-    document.addEventListener("DOMContentLoaded", initializeBattleLogUi);
+    document.addEventListener("DOMContentLoaded", function () {
+        if (!document.getElementById("main-view-tabs")) return initializeBattleLogUi();
+        bindUi();
+        applyBattleLogTabVisibility();
+    });
 })();

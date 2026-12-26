@@ -810,7 +810,7 @@ $(".mode").change(function () {
 });
 
 $(".notation").change(function () {
-	performCalculations();
+	if (!restoringCalcSets) performCalculations();
 });
 
 $(document).ready(function () {
@@ -832,7 +832,7 @@ $(document).ready(function () {
 		}
 	}
 	$(".calc-trigger").on("change keyup", function () {
-		setTimeout(performCalculations, 0);
+		if (!restoringCalcSets) setTimeout(performCalculations, 0);
 		if (settings.switchIn == 10) {
 			if (typeof queueRefreshNextIn === "function") {
 				queueRefreshNextIn();
@@ -841,5 +841,4 @@ $(document).ready(function () {
 			}
 		}
 	});
-	performCalculations();
 });

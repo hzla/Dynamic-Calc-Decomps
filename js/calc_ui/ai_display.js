@@ -25,21 +25,17 @@ function escapeAiHtml(text) {
         .replace(/'/g, "&#39;")
 }
 
-function getVisibleGen4AiSections() {
-    let visibleSections = []
+function isGen4AiFlagEnabled(id) {
+    if (window.configuredTrainerAiMask == null) return $('#' + id).is(':visible')
+    return !!(window.configuredTrainerAiMask & (1 << (Number(id.slice(2)) - 1)))
+}
 
-    $('#ai-tags .ai-tag:visible').each(function() {
-        let sectionConfig = GEN4_AI_FLAG_RENDER_ORDER[this.id]
-        if (sectionConfig) {
-            visibleSections.push(sectionConfig)
-        }
-    })
-
-    return visibleSections
+function getConfiguredGen4AiSections() {
+    return Object.keys(GEN4_AI_FLAG_RENDER_ORDER).filter(isGen4AiFlagEnabled).map(id => GEN4_AI_FLAG_RENDER_ORDER[id])
 }
 
 function shouldRenderGen4DoublesAi() {
-    return $('#doubles-format').is(':checked') || $('#ai8:visible').length > 0
+    return $('#doubles-format').is(':checked') || isGen4AiFlagEnabled("ai8")
 }
 
 function renderAiBlocks(blocks) {
@@ -147,7 +143,7 @@ if (typeof window !== "undefined") {
     window.getPlatinumKaizoMoveAiUrl = getPlatinumKaizoMoveAiUrl
 }
 
-// One configured mask drives both the badges and Gen V reference. CSS visibility
+// One configured mask drives both the badges and AI references. CSS visibility
 // is not state: the responsive calculator deliberately hides these badges.
 window.configuredTrainerAiMask = null
 const COMPACT_TRAINER_AI_BADGES = { strong: "Eval", setup: "Setup", baton: "Baton", double: "Dbl", hp: "HP" }
@@ -297,7 +293,7 @@ $(document).on('change', '.result-move, #p2 .move-selector, #p2 .set-selector, #
     if (gameGen == 5) $('#ai-container').hide().empty()
 })
 
-$(document).on('click', '#show-ai', function(event) {
+$(document).on('click', '#show-ai', async function(event) {
         
         let selectedMoveBtn = $(".results-right .visually-hidden:checked + .btn")
         if (selectedMoveBtn.length === 0 && gameGen != 5) {
@@ -313,6 +309,34 @@ $(document).on('click', '#show-ai', function(event) {
             return
         }
 
+        const platinum = gameGen == 4 && (window.baseGame === "Pt" || TITLE.includes("Platinum"))
+        const references = []
+        if (platinum && !window.PlatinumAiReference) {
+            if (!window.PlatinumAiScript) references.push("./js/calc_ui/move_ai_preview/platinum_ai_script.js?3d81529f")
+            references.push("./js/calc_ui/move_ai_preview/platinum_ai_reference.js?startup1")
+        } else if (!platinum && gameGen == 4 && typeof getAiTextByEffectId !== "function") {
+            references.push("./js/vendor/ai.min.js?status-type1")
+        } else if (gameGen == 5 && !window.Gen5AiData) {
+            references.push("./js/calc_ui/gen5_ai_data.js?c22df519")
+        }
+        if (references.length) {
+            const panel = $("#ai-container")
+            if (panel.is(":visible")) {
+                panel.hide()
+                return
+            }
+            const loading = $("<div>").text("Loading AI reference...")
+            panel.empty().append(loading).show()
+            try {
+                await Promise.all(references.map(src => loadCalcScript(src, true)))
+            } catch (error) {
+                loading.text("Could not load the AI reference.")
+                console.error(error)
+                return
+            }
+            if (!loading.is(":visible")) return
+            panel.hide().empty()
+        }
         if (gameGen == 4) {
             $("#ai-container").toggle()
             if ($('#ai-container:visible').length === 0) {
@@ -329,11 +353,12 @@ $(document).on('click', '#show-ai', function(event) {
                 return
             }
 
-            let visibleSections = getVisibleGen4AiSections()
+            let visibleSections = getConfiguredGen4AiSections()
             let sectionsToRender = visibleSections.slice()
             let aiQueryOptions = {
                 moveName: move,
-                moveType: moveData.type
+                moveType: moveData.type,
+                moveCategory: moveData.category
             }
 
             if (shouldRenderGen4DoublesAi()) {
@@ -347,7 +372,10 @@ $(document).on('click', '#show-ai', function(event) {
                 aiQueryOptions[visibleSections[i].option] = true
             }
 
-            let aiInfo = getAiTextByEffectId(moveData.e_id, aiQueryOptions)
+            const aiInfo = platinum
+                ? PlatinumAiReference.describeMove(move, moveData, sectionsToRender.map(section => section.option),
+                    window.backup_data?.move_replacements)
+                : getAiTextByEffectId(moveData.e_id, aiQueryOptions)
             let aiHtml = ""
 
             aiHtml += `<div class="ai-header"><h2>${escapeAiHtml(move)} AI: Effect ${escapeAiHtml(aiInfo.effectId)}</h2>${getAiHeaderLinkHtml()}</div>`

@@ -337,7 +337,7 @@ function buildPokewebOpeningInputs() {
 				$("<select>").append([0, 1, 2].map(n => $("<option>", {value: n, text: n}))) :
 				$("<input>", {type: "checkbox"});
 			control.attr("id", controlId).addClass("calc-trigger").on("change", function () {
-				setTimeout(performCalculations, 0);
+				if (!restoringCalcSets) setTimeout(performCalculations, 0);
 			});
 			$(container).append($("<label>").attr("for", controlId).append(control, " " + label + " "));
 		}
@@ -4283,9 +4283,11 @@ var RANDDEX = [
 	{},
 ];
 var gen, genWasChanged, notation, pokedex, setdex, randdex, typeChart, moves, abilities, items, calcHP, calcStat, GENERATION;
-$(".gen").change(function () {
+// Load base tables before applying a ROM's overrides, without building the
+// selectors for a generation that has no trainer data yet.
+function initializeGenerationTables(generation) {
 	/*eslint-disable */
-	gen = ~~$(this).val() || 8;
+	gen = Number(generation) || 8;
 	GENERATION = calc.Generations.get(gen);
 	genWasChanged = true;
 	/* eslint-enable */
@@ -4311,7 +4313,10 @@ $(".gen").change(function () {
 			moves = calc.MOVES[9];
 		DEFAULTS_LOADED = true
 	}
+}
 
+$(".gen").change(function () {
+	initializeGenerationTables($(this).val());
 	clearField();
 	$("#importedSets").prop("checked", false);
 	var displayGen = gameGen === 9 ? 8 : gameGen;
@@ -4764,8 +4769,6 @@ function refreshCalcControls() {
 	performCalculations();
 }
 
-$(document).ready(async function () {
-	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
+$(document).ready(function () {
 	$(".terrain-trigger").bind("change keyup", getTerrainEffects);
-	refreshCalcControls();
 });

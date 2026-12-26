@@ -3630,8 +3630,7 @@ $("#importedSets").click(function () {
 	}
 });
 
-$(document).ready(async function () {
-	if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
+$(document).ready(function () {
 	// customSets;
 	placeBsBtn();
 	if (localStorage.customsets) {
@@ -3639,7 +3638,5 @@ $(document).ready(async function () {
 
 		// updateDex(customSets);
 		$(allPokemon("#importedSetsOptions")).css("display", "inline");
-	} else {
-		loadDefaultLists();
 	}
 });

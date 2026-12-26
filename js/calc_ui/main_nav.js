@@ -205,15 +205,6 @@
         }
     }
 
-    function ensureFragsheetShellInitialized() {
-        if (typeof window.ensureFragsheetControlsInitialized === "function") {
-            window.ensureFragsheetControlsInitialized();
-        }
-        if (typeof window.ensureBattleLogUiInitialized === "function") {
-            window.ensureBattleLogUiInitialized();
-        }
-    }
-
     function ensureFragsheetGridReady() {
         if (typeof window.ensureFragsheetGridInitialized !== "function") {
             return null;
@@ -311,7 +302,6 @@
 
         const settings = options && typeof options === "object" ? options : {};
         const nextView = normalizeRequestedView(viewName);
-        ensureFragsheetShellInitialized();
 
         if (nextView === "fragsheet") {
             ensureFragsheetGridReady();

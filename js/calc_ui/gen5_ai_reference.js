@@ -151,6 +151,8 @@
     }
 
     function describeMove(input) {
+        // Badges only need FLAGS. The rule graph loads on the first AI request.
+        if (!data) data = globalThis.Gen5AiData;
         input = input || {};
         const move = input.moveData || {};
         const effect = move.e_id === null || move.e_id === undefined || move.e_id === "" ? undefined : Number(move.e_id);

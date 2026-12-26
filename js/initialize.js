@@ -573,6 +573,7 @@ let movePPs = {};
 let calcingForSwitchIns = false;
 let p1Name              = "";
 let changingSets        = false;
+let restoringCalcSets  = false;
 // Blank dev starts loading defaults and the stored dataset before initCalc runs.
 var initializing        = isBlankDevMode;
 let terminalStarted     = false;
@@ -1131,26 +1132,6 @@ function getCurrentBackupFileName() {
     return null;
 }
 
-const backupFileCacheKeys = {
-    emeraldblitz: "20261219",
-    hardlove: "beta-d743973b",
-    wishywashywhite2redux: "20261219",
-    vw: "original-20261101",
-    vwplus: "deoxys-defense",
-    bw: "deoxys-defense",
-    bw2: "deoxys-defense",
-    pt: "trainer-forms",
-    frd: "hard-1.2.2-r2",
-    frdnormal: "20261028",
-    null12: "forms-20261026",
-    null125: "nulldex-20261201",
-    badem: "1.0.9.1",
-    pkv5h: "pk-post-ko",
-    pknightmare: "pk-post-ko",
-    ek: "cf296d42",
-    ek2: "508955ac"
-};
-
 const trainerOrderFileCacheKeys = {
     hardlove: "beta-d743973b",
     frd: "20261028",
@@ -1158,11 +1139,6 @@ const trainerOrderFileCacheKeys = {
     pkv5h: "pk-pumpkin-clamberclaw",
     ek2: "ff68841b"
 };
-
-function getBackupScriptSrc(backupFileName) {
-    const cacheKey = backupFileCacheKeys[backupFileName];
-    return `./backups/${backupFileName}.js${cacheKey ? `?${cacheKey}` : ""}`;
-}
 
 function getTrainerOrderScriptSrc(backupFileName) {
     const cacheKey = trainerOrderFileCacheKeys[backupFileName];
@@ -1268,9 +1244,17 @@ async function tryLoadStoredDevOverride() {
 $(document).ready(async function() {
   $('.genSelection').hide()
   console.log(TITLE)
+  try {
+    if (settings.useVanillaDataTables) await window.blankDevDefaults.load()
+    initializeGenerationTables(settings.gen)
+    await calcAssetsReady
+  } catch (error) {
+    console.error("Could not initialize calculator:", error)
+    $("#mainResult").text("Could not initialize calculator: " + error.message)
+    return
+  }
   if (isSharedCalc) {
     try {
-      if (settings.useVanillaDataTables) await window.blankDevDefaults.load();
       const { loadSharedCalc } = await import("./calc_ui/shared_calc.mjs");
       const data = await loadSharedCalc(params.get("share"));
       prepareDynamicCalcData(data);
@@ -1280,9 +1264,6 @@ $(document).ready(async function() {
       $("#mainResult").text("Could not load shared calc: " + error.message);
     }
     return;
-  }
-  if (settings.useVanillaDataTables) {
-    await window.blankDevDefaults.load()
   }
   if (await tryLoadStoredDevOverride()) {
     return
@@ -2454,6 +2435,17 @@ function removeBlankSpeciesKeys(speciesMap) {
 }
 
 function loadDataSource(data) {
+    // Both selectors fire change events while restoring. refreshCalcControls
+    // performs the single calculation after both sides and the field are set.
+    restoringCalcSets = true
+    try {
+        applyCalcDataSource(data)
+    } finally {
+        restoringCalcSets = false
+    }
+}
+
+function applyCalcDataSource(data) {
     const pokewebRules = data?.pokewebBattleRules;
     if (pokewebRules?.version === 1) {
         gameGen = settings.damageGen = settings.critGen = 5;

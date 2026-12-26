@@ -442,14 +442,6 @@ function openDexSpeciesLink(path) {
 	openDexFullPage(path);
 }
 
-function silentLoadDex(url) {
-	if (!getDexGameQuery()) {
-		return;
-	}
-	openDexFullPage(url || '', { activateTab: false });
-	console.log('Dex initialized');
-}
-
 function shouldAllowOpponentDexSprite($sprite) {
 	if ($sprite.parent().attr('id') !== 'p2') {
 		return true;
@@ -485,10 +477,6 @@ $(document).ready(function() {
 	window.addEventListener('message', handleDexBridgeMessage);
 
 	syncDexFrameLayout();
-
-	if (showDex) {
-		silentLoadDex();
-	}
 
 	$('#main-nav-dex').click(function(e) {
 		e.preventDefault();
