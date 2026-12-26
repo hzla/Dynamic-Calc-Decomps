@@ -2647,7 +2647,7 @@ input {
     font-style: italic;
 }
 
-#ai-container.gen5-ai-panel {
+#ai-container:is(.gen5-ai-panel, .platinum-ai-panel) {
     box-sizing: border-box;
     width: min(780px, calc(100vw - 32px));
     right: max(16px, calc((100vw - 780px) / 2));
@@ -2658,7 +2658,7 @@ input {
     line-height: 1.5;
 }
 
-.gen5-ai-panel .ai-close {
+#ai-container .ai-close {
     flex: none;
     color: inherit;
     background: transparent;
@@ -2671,9 +2671,9 @@ input {
     cursor: pointer;
 }
 
-.gen5-ai-panel .ai-header { margin-bottom: 16px; }
+#ai-container .ai-header { margin-bottom: 16px; }
 
-.gen5-ai-panel .ai-move-title {
+#ai-container .ai-move-title {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -2700,24 +2700,71 @@ input {
 #gen5-ai-move option { font-size: 16px; }
 
 .gen5-ai-panel summary { cursor: pointer; }
-.gen5-ai-panel p { margin: 8px 0; }
-.gen5-ai-panel .ai-section-title { margin: 0 0 12px; font-size: 17px; }
-.gen5-ai-panel .ai-rule { margin: 12px 0; }
-.gen5-ai-panel .ai-branch { margin: 6px 0 10px 12px; padding-left: 12px; border-left: 2px solid #555; }
-.gen5-ai-panel .ai-conditions { margin: 4px 0; padding-left: 22px; }
-.gen5-ai-panel .ai-outcome { margin: 6px 0; }
-.gen5-ai-panel .ai-score { font-weight: 600; }
-.gen5-ai-panel .ai-score-up { color: #8cdea0; }
-.gen5-ai-panel .ai-score-down { color: #ffb0a8; }
-.gen5-ai-panel .ai-end, .gen5-ai-panel .ai-shared-roll { color: #bbb; font-size: 14px; }
-.gen5-ai-panel .ai-reading-notes { font-size: 14px; color: #ccc; }
-.gen5-ai-panel .ai-name-list { margin: 4px 0; }
-.gen5-ai-panel .ai-otherwise { margin-top: 8px; }
+#ai-container:is(.gen5-ai-panel, .platinum-ai-panel) p { margin: 8px 0; }
+#ai-container .ai-section-title { margin: 0 0 12px; font-size: 17px; }
+#ai-container .ai-rule { margin: 8px 0; overflow-wrap: anywhere; }
+#ai-container .ai-branch { margin: 6px 0 8px 6px; padding-left: 10px; border-left: 2px solid #555; }
+#ai-container .ai-conditions { margin: 4px 0; padding-left: 22px; }
+#ai-container .ai-outcome { margin: 6px 0; }
+#ai-container .ai-score { font-weight: 600; }
+#ai-container .ai-score-up { color: #8cdea0; }
+#ai-container .ai-score-down { color: #ffb0a8; }
+#ai-container .ai-shared-roll { color: #bbb; font-size: 14px; }
+#ai-container .ai-reading-notes { font-size: 14px; color: #ccc; }
+#ai-container .ai-name-list { margin: 4px 0; }
+#ai-container .ai-otherwise { margin-top: 6px; color: #c7c7ce; }
+#ai-container .ai-flow-guide { font-size: 14px; color: #ddd; }
+#ai-container .ai-step,
+#ai-container .ai-continue,
+#ai-container .ai-stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #88e8f1;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+#ai-container .ai-step {
+    margin-right: 4px;
+    background: #15383e;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+#ai-container .ai-step:focus {
+    color: #151515;
+    background: #88e8f1;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+#ai-container .ai-continue {
+    cursor: pointer;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    padding: 2px 4px;
+    margin: 0;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+#ai-container .ai-continue::before { content: "\2193"; }
+#ai-container .ai-continue:is(:hover, :focus-visible) { color: #fff; background: #23535a; }
+#ai-container .ai-stop { color: #f5cb84; margin: 0 3px; vertical-align: middle; }
+#ai-container .ai-stop::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+}
 
 @media (max-width: 600px) {
-    #ai-container.gen5-ai-panel { padding: 16px; border-radius: 12px; font-size: 14px; }
-    .gen5-ai-panel .ai-move-title { font-size: 20px; }
-    .gen5-ai-panel .ai-branch { margin-left: 4px; padding-left: 8px; }
+    #ai-container:is(.gen5-ai-panel, .platinum-ai-panel) { padding: 16px; border-radius: 12px; font-size: 14px; }
+    #ai-container .ai-move-title { font-size: 20px; }
+    #ai-container .ai-branch { margin-left: 1px; padding-left: 6px; }
 }
 
 .move-ai-preview {

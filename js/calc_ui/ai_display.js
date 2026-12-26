@@ -164,7 +164,7 @@ function syncTrainerAiTagAvailability() {
 function syncConfiguredTrainerAi(ai, generation) {
     let valid = ai !== null && ai !== undefined && ai !== "" && Number.isInteger(Number(ai)) && Number(ai) >= 0
     window.configuredTrainerAiMask = valid && (generation == 4 || generation == 5) ? Number(ai) : null
-    $('#ai-container').hide().empty().removeClass('gen5-ai-panel').removeAttr('role aria-labelledby')
+    $('#ai-container').hide().empty().removeClass('gen5-ai-panel platinum-ai-panel').removeAttr('role aria-labelledby')
     if (generation != 4 && generation != 5) {
         $('#ai5').text('Risky').removeAttr('title')
         $('#ai6').text('Dmg Prio').attr('title', 'Prioritize Damage AI')
@@ -229,23 +229,57 @@ function gen5AiScoreHtml(delta, sentenceStart) {
     return '<span class="ai-score ' + (delta > 0 ? 'ai-score-up' : 'ai-score-down') + '">' + verb + ' ' + Math.abs(delta) + (Math.abs(delta) === 1 ? ' point' : ' points') + '</span>'
 }
 
-function renderGen5AiRules(rules) {
-    return rules.map(function(rule) {
-        if (rule.type === 'end') return '<p class="ai-end">No further changes from this flag.</p>'
-        if (rule.type === 'score') return '<p class="ai-outcome">' + gen5AiScoreHtml(rule.delta, true) + '.</p>'
-        let heading
-        if (rule.type === 'chance') {
-            let chance = Gen5AiReference.chancePercent(rule.numerator, rule.denominator)
-            let shared = rule.shared ? ' <span class="ai-shared-roll" title="This check reuses the shared roll. Chances shown here account for earlier checks in this flag.">shared roll</span>' : ''
-            if (rule.yes.length === 1 && rule.yes[0].type === 'score' && rule.no.length === 0) {
-                return '<p class="ai-outcome">' + chance + ' chance to ' + gen5AiScoreHtml(rule.yes[0].delta) + '.' + shared + '</p>'
+function renderAiRuleFlow(rules) {
+    // Number only the places where paths rejoin or a score leads to another check.
+    let lastStep = 1
+    function numberSteps(list) {
+        return list.map(function(rule, index) {
+            const step = index && rule.type !== 'end' ? ++lastStep : null
+            return { rule, step, yes: rule.yes && numberSteps(rule.yes), no: rule.no && numberSteps(rule.no) }
+        })
+    }
+    const steps = numberSteps(rules)
+    if (lastStep > 1) steps[0].step = 1
+
+    function destination(step) {
+        if (!step) return '<span class="ai-stop" role="img" aria-label="End of this flag"></span>'
+        return '<button type="button" class="ai-continue" data-ai-next="' + step + '">Continue to step ' + step + '</button>'
+    }
+
+    function render(list, resumeAt) {
+        return list.map(function(entry, index) {
+            const { rule, step, yes, no } = entry
+            // An explicit end overrides the enclosing branch's continuation.
+            const next = list[index + 1] ? list[index + 1].step : resumeAt
+            const label = step ? '<span class="ai-step" tabindex="-1" data-ai-step="' + step + '">Step ' + step + '</span> ' : ''
+            if (rule.type === 'end') return index ? '' : '<p class="ai-outcome">' + destination(null) + '</p>'
+            if (rule.type === 'score') return '<p class="ai-outcome">' + label + gen5AiScoreHtml(rule.delta, true) + '. ' + destination(next) + '</p>'
+            let heading
+            if (rule.type === 'chance') {
+                const chance = Gen5AiReference.chancePercent(rule.numerator, rule.denominator)
+                const shared = rule.shared ? ' <span class="ai-shared-roll" title="This check reuses the shared roll. Chances shown here account for earlier checks in this flag.">shared roll</span>' : ''
+                if (rule.yes.length === 1 && rule.yes[0].type === 'score' && !no.length) {
+                    return '<p class="ai-outcome">' + label + chance + ' chance to ' + gen5AiScoreHtml(rule.yes[0].delta) + '.' + shared +
+                        (next ? ' Either way: ' : ' ') + destination(next) + '</p>'
+                }
+                heading = chance + ' chance:' + shared
+            } else if (rule.heading) {
+                heading = escapeAiHtml(rule.heading)
+            } else {
+                heading = 'If ' + renderGen5AiCondition(rule.condition) + (rule.condition.any || rule.condition.all || rule.condition.items && rule.condition.items.length > 3 ? '' : ':')
             }
-            heading = chance + ' chance:' + shared
-        } else heading = 'If ' + renderGen5AiCondition(rule.condition) + (rule.condition.any || rule.condition.all || rule.condition.items && rule.condition.items.length > 3 ? '' : ':')
-        let html = '<div class="ai-rule"><div class="ai-condition">' + heading + '</div><div class="ai-branch">' + renderGen5AiRules(rule.yes) + '</div>'
-        if (rule.no.length) html += '<div class="ai-otherwise">Otherwise:</div><div class="ai-branch">' + renderGen5AiRules(rule.no) + '</div>'
-        return html + '</div>'
-    }).join('')
+            let html = '<div class="ai-rule"><div class="ai-condition">' + label + heading + '</div>'
+            html += '<div class="ai-branch">' + render(yes, next) + '</div>'
+            html += '<div class="ai-otherwise">Otherwise:' + (no.length ? '' : ' ' + destination(next)) + '</div>'
+            if (no.length) html += '<div class="ai-branch">' + render(no, next) + '</div>'
+            return html + '</div>'
+        }).join('')
+    }
+    return render(steps, null)
+}
+
+function aiFlowGuide() {
+    return `<p class="ai-flow-guide">Follow the logic until you hit the yellow square <span class="ai-stop" aria-hidden="true"></span> which means you've reached the end of logic for this flag. Scores from all flags add up.</p>`
 }
 
 function renderGen5AiReference(moveName, focusMove) {
@@ -265,11 +299,11 @@ function renderGen5AiReference(moveName, focusMove) {
     }).join('')
     let html = '<div class="ai-header"><h2 id="gen5-ai-title" class="visually-hidden">' + escapeAiHtml(moveName || 'Move') + ' AI</h2><div class="ai-move-title"><select id="gen5-ai-move" aria-label="Move for AI explanation">' + options + '</select></div><button type="button" class="ai-close" aria-label="Close AI reference">×</button></div>'
     html += '<p class="ai-meta">' + (info.flags.length ? 'Enabled: ' + info.flags.map(flag => escapeAiHtml(flag.badge)).join(', ') : 'No scoring flags') + '</p>'
-    if (moveName) html += '<details class="ai-reading-notes"><summary>How to read these checks</summary><p>The user is the trainer’s Pokémon; the target is its opponent. Read each flag from top to bottom. Score changes add together, and a score cannot fall below zero. “No further changes” ends that flag’s checks; the other enabled flags still apply.</p><p>A chance applies once its preceding conditions are met. Checks marked “shared roll” reuse one random number, across moves and flags in the same decision, so their outcomes are linked. Other chance checks use fresh rolls.</p><p>These are possible conditions, not a reading of the current battle. An opponent’s moves count only after being revealed. For an unrevealed ability, the AI can pick from the species’ nonempty ability slots with equal chances per slot; repeated abilities therefore have more weight. The AI recognizes Shadow Tag, Magnet Pull and Arena Trap even before they are revealed.</p><p>HP percentages are rounded down. Speed checks include stat stages, field effects and Trick Room, but do not include move priority. Damage checks use the game’s AI estimate, which may differ from the calculator’s displayed damage.</p></details>'
+    if (moveName) html += aiFlowGuide() + '<details class="ai-reading-notes"><summary>How to read these checks</summary><p>The user is the trainer’s Pokémon; the target is its opponent. Read each flag from top to bottom. Score changes add together, and a score cannot fall below zero. “Continue” takes you to the next check for that branch.</p><p>A chance applies once its preceding conditions are met. Checks marked “shared roll” reuse one random number, across moves and flags in the same decision, so their outcomes are linked. Other chance checks use fresh rolls.</p><p>These are possible conditions, not a reading of the current battle. An opponent’s moves count only after being revealed. For an unrevealed ability, the AI can pick from the species’ nonempty ability slots with equal chances per slot; repeated abilities therefore have more weight. The AI recognizes Shadow Tag, Magnet Pull and Arena Trap even before they are revealed.</p><p>HP percentages are rounded down. Speed checks include stat stages, field effects and Trick Room, but do not include move priority. Damage checks use the game’s AI estimate, which may differ from the calculator’s displayed damage.</p></details>'
     info.notices.forEach(notice => { html += '<p class="ai-empty">' + escapeAiHtml(notice) + '</p>' })
     info.sections.forEach(function(section) {
         html += '<section class="ai-section" data-ai-flag="' + escapeAiHtml(section.key) + '"><h3 class="ai-section-title">' + escapeAiHtml(section.title) + '</h3>'
-        html += section.rules.length ? renderGen5AiRules(section.rules) : '<p class="ai-empty">' + escapeAiHtml(section.empty) + '</p>'
+        html += section.rules.length ? renderAiRuleFlow(section.rules) : '<p class="ai-empty">' + escapeAiHtml(section.empty) + '</p>'
         html += '</section>'
     })
     $('#ai-container').addClass('gen5-ai-panel').attr({ role: 'dialog', 'aria-labelledby': 'gen5-ai-title' }).html(html).show().scrollTop(0)
@@ -278,6 +312,12 @@ function renderGen5AiReference(moveName, focusMove) {
 
 $(document).on('change', '#gen5-ai-move', function() {
     renderGen5AiReference($(this).val(), true)
+})
+$(document).on('click', '#ai-container .ai-continue', function() {
+    const panel = document.getElementById('ai-container')
+    const target = this.closest('.ai-section').querySelector('[data-ai-step="' + this.dataset.aiNext + '"]')
+    target.focus({ preventScroll: true })
+    panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 24
 })
 $(document).on('click', '#ai-container .ai-close', function() {
     $('#ai-container').hide()
@@ -313,7 +353,7 @@ $(document).on('click', '#show-ai', async function(event) {
         const references = []
         if (platinum && !window.PlatinumAiReference) {
             if (!window.PlatinumAiScript) references.push("./js/calc_ui/move_ai_preview/platinum_ai_script.js?3d81529f")
-            references.push("./js/calc_ui/move_ai_preview/platinum_ai_reference.js?startup1")
+            references.push("./js/calc_ui/move_ai_preview/platinum_ai_reference.js?flow1")
         } else if (!platinum && gameGen == 4 && typeof getAiTextByEffectId !== "function") {
             references.push("./js/vendor/ai.min.js?status-type1")
         } else if (gameGen == 5 && !window.Gen5AiData) {
@@ -378,7 +418,9 @@ $(document).on('click', '#show-ai', async function(event) {
                 : getAiTextByEffectId(moveData.e_id, aiQueryOptions)
             let aiHtml = ""
 
-            aiHtml += `<div class="ai-header"><h2>${escapeAiHtml(move)} AI: Effect ${escapeAiHtml(aiInfo.effectId)}</h2>${getAiHeaderLinkHtml()}</div>`
+            const close = platinum ? '<button type="button" class="ai-close" aria-label="Close AI reference">×</button>' : ''
+            aiHtml += `<div class="ai-header"><h2 id="gen4-ai-title">${escapeAiHtml(move)} AI: Effect ${escapeAiHtml(aiInfo.effectId)}</h2>${getAiHeaderLinkHtml()}${close}</div>`
+            if (platinum) aiHtml += aiFlowGuide()
 
             let sectionsRendered = 0
             for (let i = 0; i < sectionsToRender.length; i++) {
@@ -390,7 +432,8 @@ $(document).on('click', '#show-ai', async function(event) {
 
                 aiHtml += `<div class="ai-section">`
                 aiHtml += `<div class="ai-section-title">${escapeAiHtml(sectionConfig.title)}</div>`
-                aiHtml += `<div class="ai-lines">${renderAiBlocks(section.blocks)}</div>`
+                if (section.rules?.length) aiHtml += renderAiRuleFlow(section.rules)
+                else aiHtml += `<div class="ai-lines">${renderAiBlocks(section.blocks)}</div>`
                 aiHtml += `</div>`
                 sectionsRendered += 1
             }
@@ -399,7 +442,11 @@ $(document).on('click', '#show-ai', async function(event) {
                 aiHtml += `<div class="ai-empty">No AI logic found for the flags visible on this trainer set.</div>`
             }
 
-            $("#ai-container").html(aiHtml)
+            const panel = $("#ai-container").html(aiHtml).scrollTop(0)
+            if (platinum) {
+                panel.addClass('platinum-ai-panel').attr({ role: 'dialog', 'aria-labelledby': 'gen4-ai-title' })
+                panel.find('.ai-close').trigger('focus')
+            }
             return
         }    
         if (gameGen != 5) return

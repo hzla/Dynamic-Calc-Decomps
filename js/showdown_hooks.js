@@ -428,7 +428,7 @@ $(document).ready(function() {
    })
 
    $('body').on('click', function(event) {
-        if (gameGen == 5 && $(event.target).closest('#ai-container, #show-ai').length) return
+        if ((gameGen == 5 || $('#ai-container').hasClass('platinum-ai-panel')) && $(event.target).closest('#ai-container, #show-ai').length) return
         $("#ai-container").hide()
    })
 

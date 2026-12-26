@@ -251,37 +251,43 @@
         return visit(labels[script.flags[flag]], null)
     }
 
-    function blocksFor(tree) {
+    function sectionFor(tree) {
         const blocks = []
         const line = (indent, text) => blocks.push({ type: "line", indent, text })
         function render(node, until, depth) {
+            const rules = []
             while (node && node !== until) {
                 const { score, condition, yes, no, after } = node
                 if (score !== undefined) {
                     line(depth, "Score " + (score > 0 ? "+" : "") + score)
+                    rules.push({ type: "score", delta: score })
                 } else {
                     const invert = yes === after
                     const chance = condition.chance
+                    let heading
                     if (chance !== undefined) {
                         const count = invert ? 256 - chance : chance
-                        line(depth, (count * 100 / 256).toFixed(1) + "% chance (" + count + "/256):")
+                        heading = (count * 100 / 256).toFixed(1) + "% chance (" + count + "/256):"
                     } else {
                         const flipped = invert && !condition.includes(" and ") && condition.split(" or ").map(opposite)
-                        line(depth, flipped && flipped.every(Boolean) ? "If " + flipped.join(" and ") + ":" :
-                            (invert ? "Unless " : "If ") + condition + ":")
+                        heading = flipped && flipped.every(Boolean) ? "If " + flipped.join(" and ") + ":" :
+                            (invert ? "Unless " : "If ") + condition + ":"
                     }
-                    render(invert ? no : yes, after, depth + 1)
+                    line(depth, heading)
+                    const rule = { type: "if", heading, yes: render(invert ? no : yes, after, depth + 1), no: [] }
                     if (!invert && no !== after) {
                         line(depth, "Otherwise:")
-                        render(no, after, depth + 1)
+                        rule.no = render(no, after, depth + 1)
                     }
+                    rules.push(rule)
                 }
                 node = after
             }
+            return rules
         }
-        render(tree, null, 0)
+        const rules = render(tree, null, 0)
         if (!blocks.length) line(0, "No score change.")
-        return blocks
+        return { blocks, rules }
     }
 
     function describeMove(name, data, sections, replacements) {
@@ -290,7 +296,7 @@
         for (const key of sections) {
             const partner = key === "doubleAlly"
             const index = flags.indexOf(partner ? "doubleEnemy" : key)
-            ai[key] = { blocks: blocksFor(compile(move, index, partner)) }
+            ai[key] = sectionFor(compile(move, index, partner))
         }
         return { effectId: move.effect, ai }
     }
