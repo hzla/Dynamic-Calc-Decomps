@@ -1169,6 +1169,12 @@ async function loadTrainerOrderFallbackForCurrentTitle() {
                 backup_data.order = trainerOrders
                 npoint_data = backup_data
                 console.log("loaded harcoded trainer orders")
+                // A saved opponent can be restored before the order script arrives.
+                const opponent = $('#p2 input.set-selector').val()
+                if (opponent) {
+                    const set = getSetDataFromSetId(opponent)
+                    if (set) updateTrainerNavigation(set, trainerOrders)
+                }
                 // Cached logs may have rendered before this async fallback.
                 // Rebuild their splits now that the authoritative order is ready.
                 if (((typeof window.isSaveFileBattleLogActive === "function" && window.isSaveFileBattleLogActive())

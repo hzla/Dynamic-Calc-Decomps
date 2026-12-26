@@ -2436,6 +2436,19 @@ function getTrainerPreviewDataId(setId) {
 	return setId.split("[")[0]
 }
 
+function updateTrainerNavigation(set, order) {
+	const trainer = order[set.tr_id]
+	if (trainer) maybeRenderTeamVariations(set.tr_id)
+
+	const entry = order[set.synthId] || trainer
+	for (const direction of ['prev', 'next']) {
+		const button = $('.nav-tag.' + direction)
+		const id = entry?.[direction]
+		if (id != null) button.attr('data-next', id).show()
+		else button.hide().removeAttr('data-next')
+	}
+}
+
 function getTrainerPreviewTrainerIdFromSet(setId) {
 	if (!setId) {
 		return false
@@ -3109,36 +3122,7 @@ $(".set-selector").change(function () {
 				}
 
 				if (npoint_data.order) {
-					let next = null
-					let prev = null
-
-					if (npoint_data.order[setdex[pokemonName][setName]["tr_id"]]) {
-
-						let tr_id = setdex[pokemonName][setName]["tr_id"]
-						next = npoint_data.order[tr_id].next
-						prev = npoint_data.order[tr_id].prev
-
-						maybeRenderTeamVariations(tr_id)
-					}
-
-					if (npoint_data.order[setdex[pokemonName][setName]["synthId"]]) {
-						next = npoint_data.order[setdex[pokemonName][setName]["synthId"]].next
-						prev = npoint_data.order[setdex[pokemonName][setName]["synthId"]].prev
-					}
-
-
-
-					if (next !== null && typeof next !== "undefined") {
-						$(".nav-tag.next").attr('data-next', next).show()
-					} else {
-						$(".nav-tag.next").hide().removeAttr('data-next')
-					}
-
-					if (prev !== null && typeof prev !== "undefined") {
-						$(".nav-tag.prev").attr('data-next', prev).show()
-					} else {
-						$(".nav-tag.prev").hide().removeAttr('data-next')
-					}
+					updateTrainerNavigation(setdex[pokemonName][setName], npoint_data.order)
 				}
 
 				if (setdex[pokemonName][setName]["partner"]) {
