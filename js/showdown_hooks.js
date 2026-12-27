@@ -1001,6 +1001,7 @@ $(document).ready(function() {
         if ($('.opposing .forme:visible').length < 1) {
             return
         }
+        if (isPlatinumKaizoTitle(TITLE) && /^(Castform|Cherrim)\b/.test($('.forme').last().val())) return
    
         if (weather == "Rain" && $('.forme').last().val().includes("Castform")) {
             $('.forme').last().val("Castform-Rainy").change()

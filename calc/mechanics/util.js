@@ -310,30 +310,33 @@ function checkTeraformZero(pokemon, field) {
     }
 }
 exports.checkTeraformZero = checkTeraformZero;
-function checkForecast(pokemon, weather) {
-    if (!pokemon.hasAbility('Forecast') || !pokemon.named('Castform')) return;
-    var forme, defaultType;
+function forecastForm(weather) {
     switch (weather) {
         case 'Sun':
         case 'Harsh Sunshine':
-            forme = 'castformsunny';
-            defaultType = 'Fire';
-            break;
+            return 'Castform-Sunny';
         case 'Rain':
         case 'Heavy Rain':
-            forme = 'castformrainy';
-            defaultType = 'Water';
-            break;
+            return 'Castform-Rainy';
         case 'Hail':
         case 'Snow':
-            forme = 'castformsnowy';
-            defaultType = 'Ice';
-            break;
+            return 'Castform-Snowy';
         default:
-            return;
+            return 'Castform';
     }
-    var formeTypes = pokemon.gen.species.get(forme)?.types;
-    pokemon.types = formeTypes?.length ? formeTypes.slice() : [defaultType];
+}
+exports.forecastForm = forecastForm;
+function checkForecast(pokemon, weather) {
+    if (!pokemon.hasAbility('Forecast')) return;
+    var pkForm = typeof TITLE === 'string' && (0, util_1.isPlatinumKaizoTitle)(TITLE) &&
+        pokemon.named('Castform-Sunny', 'Castform-Rainy', 'Castform-Snowy');
+    if (!pokemon.named('Castform') && !pkForm) return;
+    var forme = forecastForm(weather);
+    if (forme === 'Castform' && !pkForm) return;
+    var id = (0, util_1.toID)(forme);
+    var formeTypes = pokemon.gen.species.get(id)?.types;
+    var defaults = {castformsunny: 'Fire', castformrainy: 'Water', castformsnowy: 'Ice', castform: 'Normal'};
+    pokemon.types = formeTypes?.length ? formeTypes.slice() : [defaults[id]];
 }
 exports.checkForecast = checkForecast;
 function checkItem(pokemon, magicRoomActive) {

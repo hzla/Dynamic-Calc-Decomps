@@ -2009,6 +2009,34 @@ function registerImportedAbilityOptions(speciesData) {
     });
 }
 
+// These forms share one Platinum personal record. Preserve distinct records
+// (Rotom appliances, Wormadam cloaks, etc.) and Forecast's weather typing.
+function loadPlatinumKaizoSharedForms() {
+    const species = SPECIES_BY_ID[gen]
+    const forms = {
+        Castform: ["Sunny", "Rainy", "Snowy"],
+        Cherrim: ["Sunshine"],
+        Gastrodon: ["East"],
+        Shellos: ["East"],
+        Unown: ["G", "Z"]
+    }
+    for (const [base, suffixes] of Object.entries(forms)) {
+        const original = pokedex[base]
+        const record = species[cleanString(base)]
+        if (!original || !record || !poksData[base]) continue
+        for (const suffix of suffixes) {
+            const name = base + "-" + suffix
+            const id = cleanString(name)
+            if (poksData[name] || poksData[id]) continue
+            const types = base === "Castform" ? pokedex[name].types : original.types
+            const abilities = { 0: poksData[base].abs[0] }
+            const shared = { baseSpecies: base, types, abilities, baseStats: { ...record.baseStats }, weightkg: original.weightkg }
+            pokedex[name] = { ...original, ...shared, bs: { ...original.bs }, otherFormes: undefined }
+            species[id] = { ...record, ...shared, id, name, otherFormes: undefined }
+        }
+    }
+}
+
 // Allows both explicit pokemon names "Rotom-Heat" or smogon ID style "rotomheat"
 function loadPoksData() {
     console.log("patching changed mons...")
@@ -2036,7 +2064,7 @@ function loadPoksData() {
         }
         else if (poksData[pokName] || poksData[pokId]) {
             jsonPok = poksData[pokId] || poksData[pokName] 
-        } else {           
+        } else {
            continue //skip weird smogon pokemon and arceus forms
         }
         
@@ -2092,6 +2120,7 @@ function loadPoksData() {
         }
     }
 
+    if (isPlatinumKaizoTitle(TITLE)) loadPlatinumKaizoSharedForms()
 }
 
 var PLATINUM_KAIZO_RECOIL_BY_ID = {

@@ -3654,9 +3654,36 @@ table td {
     background: rgba(255,85,85,0.16);
 }
 
-.trainer-pok-list.opposing {
-    /*margin-top:  70px;*/
-/*    flex-wrap:  nowrap;*/
+/* Share unused slots in the single-row trainer preview, including a hidden lead. */
+@media (width > 1540px) {
+    html:not(.gen5ui) #p2 .trainer-pok-list.opposing:not(.ai-show, .dual-trainer-preview, .b2b-trainer-preview) > .trainer-pok-container {
+        flex: 1 1 16%;
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 128px;
+        margin-left: 0;
+        padding-inline: 2px;
+        container: trainer-slot / inline-size;
+    }
+
+    @container trainer-slot (width < 105px) {
+        html:not(.gen5ui) #p2 .bp-infos {
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        html:not(.gen5ui) #p2 .bp-info.switch-ai-info {
+            margin-top: auto;
+        }
+
+        html:not(.gen5ui) #p2 .bp-info {
+            font-size: 12px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+    }
 }
 
 .trainer-pok-list.opposing.ai-show {

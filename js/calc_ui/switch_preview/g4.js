@@ -391,7 +391,10 @@ function get_next_in_g4() {
         const reserve = SETDEX_BW[species]?.[setName]
         if (!pokedex[species] || !reserve?.moves) return
         const slot = getGen4TrainerPreviewPartyIndex(id, index)
-        const exp = Math.floor(Math.floor(expYields[cleanString(species)] * reserve.level / 7) * 1.5)
+        const base = pokedex[species].baseSpecies
+        const yieldPerLevel = expYields[cleanString(species)] ??
+            (isPlatinumKaizoTitle(TITLE) && base ? expYields[cleanString(base)] : undefined)
+        const exp = Math.floor(Math.floor(yieldPerLevel * reserve.level / 7) * 1.5)
         const eligible = dataId !== current && !isGen4TrainerPreviewFainted(id, dataId)
         const teamId = typeof opposingPreviewState !== "undefined" && opposingPreviewState.mode === "partner"
             ? getOpposingPreviewTeamIndex(id) : reserve.tr_id

@@ -70,12 +70,39 @@ function isAirborne(mon) {
 	return (mon.hasItem("Air Balloon") || mon.hasAbility("Levitate") || mon.hasType("Flying")) ? true : false;
 }
 
+function syncPlatinumKaizoWeatherForm(panel, otherPanel) {
+    var selector = panel.find("input.set-selector");
+    var setId = selector.val();
+    if (!setId || !/^(Castform|Cherrim)\b/.test(setId)) return;
+    var name = getPlatinumKaizoWeatherForm(setId, panel.find(".ability").val(), otherPanel);
+    if (!name) return;
+    var form = panel.find(".forme");
+    // Changing the whole set here would reset HP and other edits on every weather change.
+    if (form.val() !== name) {
+        form.val(name);
+        panel.find(".type1").val(pokedex[name].types[0]);
+        panel.find(".type2").val("");
+    }
+    var sprite = panel.find(".poke-sprite");
+    var src = sprite.attr("src") || "";
+    var next = src.replace(/(?:castform|cherrim)(?:-[a-z]+)?(?=\.)/i, name.toLowerCase());
+    if (next !== src) sprite.attr("src", next);
+    // Keep the original trainer/box ID for navigation, saves and imports.
+    var label = getSetSelectorLabel(setId).replace(/^[^(]+ \(/, name + " (");
+    var chosen = selector.prev(".select2-container").find(".select2-chosen");
+    if (chosen.text() !== label) chosen.text(label);
+}
+
 function performCalculations() {
     if (!DEFAULTS_LOADED) return;
     if (typeof syncFogAccuracyCells === 'function') syncFogAccuracyCells()
     if (typeof queuePokemonNullWanderingSpiritRefresh === 'function') queuePokemonNullWanderingSpiritRefresh()
 	var p1info = $("#p1");
 	var p2info = $("#p2");
+	if (isPlatinumKaizoTitle(TITLE)) {
+		syncPlatinumKaizoWeatherForm(p1info, p2info);
+		syncPlatinumKaizoWeatherForm(p2info, p1info);
+	}
 
 	if (!getCalcSpeciesFromSetId(p1info.find("input.set-selector").val()) ||
 		!getCalcSpeciesFromSetId(p2info.find("input.set-selector").val())) {

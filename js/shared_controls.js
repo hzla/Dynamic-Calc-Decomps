@@ -2495,6 +2495,24 @@ function isTrainerPreviewLead(setData, inactiveTeam = false) {
 		(slot === 2 && battleType === "Triples")
 }
 
+function getPlatinumKaizoWeatherForm(species, ability, otherPanel) {
+	var forecast = species.startsWith("Castform") && ability === "Forecast"
+	var flowerGift = species.startsWith("Cherrim") && ability === "Flower Gift"
+	if (!forecast && !flowerGift) return null
+	var suppressed = ["Cloud Nine", "Air Lock"].includes(otherPanel.find(".ability").val())
+	var weather = suppressed ? undefined : $("input[name=weather]:checked").val()
+	if (flowerGift) return weather === "Sun" ? "Cherrim-Sunshine" : "Cherrim"
+	return calc.forecastForm(weather)
+}
+
+function getTrainerSpriteSpecies(species, set) {
+	if (isPlatinumKaizoTitle(TITLE) && set?.form === 1) {
+		if (species === "Shellos") return "Shellos-East"
+		if (species === "Burmy") return "Burmy-Sandy"
+	}
+	return getSpriteSpeciesName(species)
+}
+
 function renderTrainerPreviewPok(next_pok, inactiveTeam = false) {
 	if (!Array.isArray(next_pok) || typeof next_pok[0] !== "string" || !next_pok[0]) {
 		return ""
@@ -2512,7 +2530,6 @@ function renderTrainerPreviewPok(next_pok, inactiveTeam = false) {
 		next_pok[5] = String(next_pok[5])
 	}
 
-	var pok_name = getSpriteSpeciesName(next_pok[0].split(" (")[0]).toLowerCase().replace(" ","-").replace(".","").replace("’","").replace(":","-")
 	for (let n = 0; n < 4; n++) {
 		if (!next_pok[4][n]) {
 			next_pok[4][n] = ""
@@ -2526,6 +2543,8 @@ function renderTrainerPreviewPok(next_pok, inactiveTeam = false) {
 		return ""
 	}
 	var setData = setdex[species][set_name]
+	var weatherForm = isPlatinumKaizoTitle(TITLE) && getPlatinumKaizoWeatherForm(species, setData.ability, $("#p1"))
+	var pok_name = (weatherForm || getTrainerSpriteSpecies(species, setData)).toLowerCase().replace(" ","-").replace(".","").replace("’","").replace(":","-")
 
 	var isFainted = ""
 	if (fainted.includes(dataID)) {
@@ -3178,7 +3197,7 @@ $(".set-selector").change(function () {
 		} else {
 			$('#trainer-sprite').hide()
 		}
-		var pokesprite = getSpriteSpeciesName(pokemonName).toLowerCase().replace(" ", "").replace(".","").replace("’","").replace(":","-").replace(/-s$/, "")
+		var pokesprite = getTrainerSpriteSpecies(pokemonName, selectedSet).toLowerCase().replace(" ", "").replace(".","").replace("’","").replace(":","-").replace(/-s$/, "")
 
 		if (pokesprite.includes("galarian-")) {
 			pokesprite = pokesprite.split("galarian-")[1] +  "-galar"
