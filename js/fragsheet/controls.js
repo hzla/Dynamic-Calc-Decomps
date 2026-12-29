@@ -123,7 +123,8 @@ function mergeBattleLogPartySetsIntoReloadBoxSets(currentBoxSets) {
 }
 
 function rebuildFragsheetFromCurrentBox() {
-    const currentBoxSets = mergeBattleLogPartySetsIntoReloadBoxSets(getCurrentBoxSetsForReload())
+    const liveBoxSets = getCurrentBoxSetsForReload()
+    const currentBoxSets = mergeBattleLogPartySetsIntoReloadBoxSets(liveBoxSets)
     const deadMons = (() => {
         try {
             const parsed = JSON.parse(localStorage.deadMons || "[]")
@@ -139,7 +140,7 @@ function rebuildFragsheetFromCurrentBox() {
         if (typeof encounters !== "undefined") {
             encounters = {}
         }
-        return window.syncImportedEncounterState(currentBoxSets, deadMons)
+        return window.syncImportedEncounterState(currentBoxSets, deadMons, liveBoxSets)
     }
 
     const rebuiltEncounters = {}

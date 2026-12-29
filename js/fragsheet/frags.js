@@ -55,12 +55,11 @@ function buildMinimalDeadEncounterSet(deadMon) {
 	}
 }
 
-function syncImportedEncounterState(customsetsInput, deadMonsInput) {
+function syncImportedEncounterState(customsetsInput, deadMonsInput, liveBoxSets = customsetsInput) {
 	const currentEncounters = getEncounters()
 	const nextEncounters = {}
 	const customsetsMap = (customsetsInput && typeof customsetsInput === "object") ? customsetsInput : {}
 	const deadMons = Array.isArray(deadMonsInput) ? deadMonsInput : getStoredDeadMons()
-	const deadSpeciesLookup = {}
 	const touchedSpecies = {}
 
 	for (const [speciesName, encounter] of Object.entries(currentEncounters)) {
@@ -76,14 +75,6 @@ function syncImportedEncounterState(customsetsInput, deadMonsInput) {
 		}
 	}
 
-	for (const deadMon of deadMons) {
-		const speciesName = String(deadMon && deadMon.speciesName || "").trim()
-		if (!speciesName) {
-			continue
-		}
-		deadSpeciesLookup[speciesName] = true
-	}
-
 	for (const [speciesName, setData] of Object.entries(customsetsMap)) {
 		if (!setData || !setData["My Box"]) {
 			continue
@@ -97,7 +88,7 @@ function syncImportedEncounterState(customsetsInput, deadMonsInput) {
 			fragSplitIndexes: cloneEncounterFragSplitIndexes(previousEncounter),
 			manualFrags: Array.isArray(previousEncounter.manualFrags) ? [...previousEncounter.manualFrags] : [],
 			prevoFragCount: typeof previousEncounter.prevoFragCount === "number" ? previousEncounter.prevoFragCount : 0,
-			alive: !deadSpeciesLookup[speciesName],
+			alive: true,
 			hide: Boolean(previousEncounter.hide)
 		}
 
@@ -107,7 +98,9 @@ function syncImportedEncounterState(customsetsInput, deadMonsInput) {
 
 	for (const deadMon of deadMons) {
 		const speciesName = String(deadMon && deadMon.speciesName || "").trim()
-		if (!speciesName) {
+		// One encounter per species: a dead duplicate must not replace a living
+		// copy. Sets reconstructed only from old battles are not proof of life.
+		if (!speciesName || liveBoxSets?.[speciesName]?.["My Box"]) {
 			continue
 		}
 

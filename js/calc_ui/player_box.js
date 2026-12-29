@@ -1852,6 +1852,55 @@ function applyHighlights() {
 
 }
 
+// Only index player-facing values, never other saved sets, field flags or KO history.
+function buildBoxSearchText(speciesName, setData) {
+    const set = setData || {}
+    const dex = typeof pokedex !== 'undefined' && pokedex?.[speciesName]
+    const data = typeof backup_data !== 'undefined' && backup_data
+    const rom = data?.poks?.[speciesName]
+    const fields = [speciesName, getBoxSetNickname(set), set.ability, set.item,
+        set.nature, set.met, set.status, set.gender]
+
+    function addMove(move) {
+        const name = Array.isArray(move) ? move[1] : move
+        if (typeof name !== 'string') return
+        fields.push(name)
+        if (name.includes(' ')) fields.push(name.replace(/ /g, ''))
+    }
+
+    function addLearnset(info) {
+        if (!info) return
+        if (Array.isArray(info)) return info.forEach(addMove)
+        for (const key of ['learnset', 'ls', 'tms', 'hms', 'tutors', 'egg', 'eggMoves']) {
+            if (Array.isArray(info[key])) info[key].forEach(addMove)
+        }
+    }
+
+    if (Array.isArray(set.moves)) set.moves.forEach(addMove)
+    for (const entry of new Set([dex, rom])) {
+        if (!entry) continue
+        if (Array.isArray(entry.types)) fields.push(...entry.types)
+        for (const abilities of [entry.abilities, entry.abs, entry.ab]) {
+            if (typeof abilities === 'string') fields.push(abilities)
+            else if (abilities) fields.push(...Object.values(abilities))
+        }
+        addLearnset(entry.learnset_info)
+    }
+
+    const base = speciesName.replace(/-Mega(?:-[XYDO])?$/i, '')
+    const key = base.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()
+    if (base !== speciesName && !dex?.learnset_info && !rom?.learnset_info) {
+        addLearnset(data?.poks?.[base]?.learnset_info || (typeof pokedex !== 'undefined' && pokedex?.[base]?.learnset_info))
+    }
+    addLearnset(data?.learnsets?.[speciesName] || data?.learnsets?.[base] || data?.learnsets?.[key])
+    // The global table is loaded on every page, but belongs to Imperium.
+    if (typeof TITLE === 'string' && TITLE.includes('Imperium')) {
+        if (typeof learnsets !== 'undefined') addLearnset(learnsets?.[key])
+        if (typeof em_imp_primary_mons !== 'undefined') addLearnset(em_imp_primary_mons?.[base]?.learnset_info)
+    }
+    return fields.filter(value => typeof value === 'string').join('\n').toLowerCase()
+}
+
 function filter_box() {
     let search_string = $('#search-box').val().trim().toLowerCase()
     let containers = $('.trainer-pok-list.player-poks, .trainer-pok-list.player-megas')
@@ -1859,7 +1908,7 @@ function filter_box() {
     // Hide pre-evolutions when the preview suppression setting is enabled.
     if (shouldHidePrevosDead() && typeof customSets != 'undefined') {
         containers.find('.box-sort-card').show()
-        for (set in customSets) {
+        for (const set in customSets) {
             let set_id = `${set} (My Box)`
             if (typeof window.shouldHideImportedPrevo === "function" && window.shouldHideImportedPrevo(set, customSets)) {
                findBoxSortCardsBySetId(containers, set_id).hide()
@@ -1886,47 +1935,10 @@ function filter_box() {
     }
 
     containers.find('.trainer-pok.left-side').removeClass('active')
-    for (set in customSets) {
-
-        // remove megas
-        let baseSet = set
-        if (set.includes("-Mega")) {
-            baseSet = set.replace("-Mega-X", "").replace("-Mega-Y", "").replace("-Mega-D", "").replace("-Mega-O", "").replace("-Mega", "")
-        }
-        
-        let setInfo = JSON.stringify(customSets[set]).toLowerCase()
-        let nickname = getBoxSetNickname(customSets[set]["My Box"]).toLowerCase()
-        let pokedexInfo = JSON.stringify(pokedex[set]).toLowerCase()
-            
-        let backupDataInfo = ""
-        if (backup_data && backup_data.poks && backup_data.poks[set]) {
-            backupDataInfo = JSON.stringify(backup_data.poks[set]).toLowerCase()
-        }
-
-        let set_id = `${set} (My Box)`
-
-        let learnset = null
-
-
-
-        try {
-            if (TITLE.includes("Imperium")) {
-                 learnset = JSON.stringify(learnsets[baseSet.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()]).toLowerCase()
-            }
-        } catch {
-            
-        }        
-
-
-        const lowerCasePokName = set.toLowerCase()
-        if (nickname.includes(search_string) || setInfo.includes(search_string) || lowerCasePokName.includes(search_string) || pokedexInfo.includes(search_string) || backupDataInfo.includes(search_string)) {
-            findBoxPokemonBySetId(containers, set_id).addClass('active')
-        }
-
-        if (learnset) {
-            if (learnset.includes(search_string)) {
-                findBoxPokemonBySetId(containers, set_id).addClass('active')
-            }
+    for (const speciesName of Object.keys(customSets || {})) {
+        const setData = customSets[speciesName]?.["My Box"]
+        if (setData && buildBoxSearchText(speciesName, setData).includes(search_string)) {
+            findBoxPokemonBySetId(containers, speciesName + " (My Box)").addClass('active')
         }
     }
 }
@@ -2104,34 +2116,11 @@ function mobileBoxShortcutCardMatchesSearch(card, searchString) {
 
     var setId = $(card).attr('data-set-id') || $(card).find('.trainer-pok').attr('data-id') || ""
     var speciesName = getBoxSpeciesNameFromSetId(setId)
-    var baseSpeciesName = speciesName
-
-    if (baseSpeciesName.includes("-Mega")) {
-        baseSpeciesName = baseSpeciesName.replace("-Mega-X", "").replace("-Mega-Y", "").replace("-Mega-D", "").replace("-Mega-O", "").replace("-Mega", "")
-    }
-
-    var chunks = [
-        setId,
-        speciesName,
-        getBoxSetNickname(customSets?.[speciesName]?.["My Box"]),
-        customSets && customSets[speciesName] ? JSON.stringify(customSets[speciesName]) : "",
-        pokedex && pokedex[speciesName] ? JSON.stringify(pokedex[speciesName]) : "",
-        backup_data && backup_data.poks && backup_data.poks[speciesName] ? JSON.stringify(backup_data.poks[speciesName]) : ""
-    ]
-
-    try {
-        if (TITLE.includes("Imperium") && learnsets && learnsets[baseSpeciesName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()]) {
-            chunks.push(JSON.stringify(learnsets[baseSpeciesName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()]))
-        }
-    } catch {
-
-    }
-
-    return chunks.join(" ").toLowerCase().includes(searchString)
+    return buildBoxSearchText(speciesName, customSets?.[speciesName]?.["My Box"]).includes(searchString)
 }
 
 function filterMobileBoxShortcut() {
-    var searchString = ($('#mobile-box-shortcut-search').val() || "").toLowerCase()
+    var searchString = ($('#mobile-box-shortcut-search').val() || "").trim().toLowerCase()
     var statThreshold = getBoxStatSearchThreshold(searchString)
 
     $('.mobile-box-shortcut-poks .box-sort-card, .mobile-box-shortcut-megas .box-sort-card').each(function() {

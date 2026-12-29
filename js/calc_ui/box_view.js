@@ -566,43 +566,6 @@
         `;
     }
 
-    function getLearnsetSearchInfo(speciesName) {
-        const baseSpecies = String(speciesName || "")
-            .replace(/-Mega-X|-Mega-Y|-Mega-D|-Mega-O|-Mega/gi, "");
-        const key = baseSpecies.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-        const learnsetMap = typeof window.learnsets !== "undefined" ? window.learnsets : (typeof learnsets !== "undefined" ? learnsets : null);
-
-        if (!learnsetMap || typeof learnsetMap !== "object") {
-            return "";
-        }
-
-        if (learnsetMap[key]) {
-            return JSON.stringify(learnsetMap[key]).toLowerCase();
-        }
-        if (learnsetMap[baseSpecies]) {
-            return JSON.stringify(learnsetMap[baseSpecies]).toLowerCase();
-        }
-        return "";
-    }
-
-    function buildEntrySearchBlob(speciesName, speciesSets, encountersMap) {
-        const pokedexInfo = window.pokedex && window.pokedex[speciesName] ? window.pokedex[speciesName] : {};
-        const encounterInfo = encountersMap && encountersMap[speciesName] ? encountersMap[speciesName] : {};
-        const backupInfo = window.backup_data && window.backup_data.poks && window.backup_data.poks[speciesName]
-            ? window.backup_data.poks[speciesName]
-            : {};
-
-        return [
-            speciesName,
-            getBoxSetNickname(speciesSets?.["My Box"]),
-            JSON.stringify(speciesSets || {}),
-            JSON.stringify(pokedexInfo),
-            JSON.stringify(encounterInfo),
-            JSON.stringify(backupInfo),
-            getLearnsetSearchInfo(speciesName)
-        ].join(" ").toLowerCase();
-    }
-
     function buildBoxMetaEntries() {
         const customSetsMap = getCustomSetsMap();
         const encountersMap = getEncountersMap();
@@ -644,7 +607,7 @@
                 battleCount: Number(battleCountMap[speciesName]) || 0,
                 offensiveIvPercent: getIvTopPercent(setData, OFFENSIVE_IV_KEYS, OFFENSIVE_IV_DISTRIBUTION),
                 defensiveIvPercent: getIvTopPercent(setData, DEFENSIVE_IV_KEYS, DEFENSIVE_IV_DISTRIBUTION),
-                searchBlob: buildEntrySearchBlob(speciesName, speciesSets, encountersMap),
+                searchBlob: buildBoxSearchText(speciesName, setData),
                 dexNumber: window.pokedex && window.pokedex[speciesName] ? Number(window.pokedex[speciesName].num) || Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER
             });
         });
