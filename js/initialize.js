@@ -1133,7 +1133,7 @@ function getCurrentBackupFileName() {
 }
 
 const trainerOrderFileCacheKeys = {
-    hardlove: "beta-d743973b",
+    hardlove: "beta-2f51cc49",
     frd: "20261028",
     frdnormal: "20261028",
     pkv5h: "pk-pumpkin-clamberclaw",
