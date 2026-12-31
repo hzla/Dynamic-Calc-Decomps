@@ -29,6 +29,8 @@ exports.__esModule = true;
 var items_1 = require("../items");
 var result_1 = require("../result");
 var util_1 = require("./util");
+var advProfiles = require("./romhacks");
+var advHooks = require("./romhacks/helpers");
 var ADV_SPECIAL_TYPES = ['Water', 'Grass', 'Fire', 'Ice', 'Electric', 'Psychic', 'Dragon', 'Dark', 'Fairy'];
 function isFireRedDeluxeWeatherBall(move) {
     return typeof TITLE === 'string' &&
@@ -108,7 +110,11 @@ function calculateADV(gen, attacker, defender, move, field) {
         field.defenderSide.isReflect = false;
         field.defenderSide.isLightScreen = false;
     }
-    var typeEffectivenessPrecedenceRules = [
+    // The data generation may differ from the engine (Gaia uses Gen 8 data).
+    var profile = advProfiles.getMechanicsProfile(typeof TITLE === "string" ? TITLE : "", 3);
+    var ctx = { profile, attacker, defender, field, move, desc, state: {} };
+    advHooks.runHooks(profile, "afterMoveType", ctx);
+    var typeEffectivenessPrecedenceRules = ctx.state.typeOrder || [
         'Normal',
         'Fire',
         'Water',
@@ -136,10 +142,10 @@ function calculateADV(gen, attacker, defender, move, field) {
             _a = __read([secondDefenderType, firstDefenderType], 2), firstDefenderType = _a[0], secondDefenderType = _a[1];
         }
     }
-    var ctx = { field: field };
-    var type1Effectiveness = (0, util_1.getMoveEffectiveness)(gen, move, firstDefenderType, field.defenderSide.isForesight, false, false, false, false, false, null, ctx);
+    var revealed = field.defenderSide.isForesight || ctx.state.scrappy;
+    var type1Effectiveness = (0, util_1.getMoveEffectiveness)(gen, move, firstDefenderType, revealed, false, false, false, false, false, null, ctx);
     var type2Effectiveness = secondDefenderType
-        ? (0, util_1.getMoveEffectiveness)(gen, move, secondDefenderType, field.defenderSide.isForesight, false, false, false, false, false, null, ctx)
+        ? (0, util_1.getMoveEffectiveness)(gen, move, secondDefenderType, revealed, false, false, false, false, false, null, ctx)
         : 1;
     var typeEffectiveness = type1Effectiveness * type2Effectiveness;
     if (typeEffectiveness === 0) {
@@ -171,17 +177,22 @@ function calculateADV(gen, attacker, defender, move, field) {
         }
         bp = calculateBPModsADV(attacker, move, desc, bp);
         var isCritical = move.isCrit && !defender.hasAbility('Battle Armor', 'Shell Armor');
-        var at = calculateAttackADV(gen, attacker, defender, move, desc, isCritical, field);
-        var df = calculateDefenseADV(gen, defender, move, desc, isCritical, field);
+        ctx.hit = hitCount;
+        ctx.isCritical = isCritical;
+        bp = ctx.state.bp = advHooks.applyValueHooks(profile, "moveBasePower", ctx, bp);
+        var at = calculateAttackADV(gen, attacker, defender, move, desc, isCritical, field, ctx);
+        var df = calculateDefenseADV(gen, defender, move, desc, isCritical, field, ctx);
         var lv = attacker.level;
 
         var baseDamage = Math.floor(Math.floor((Math.floor((2 * lv) / 5 + 2) * at * bp) / df) / 50);
-        baseDamage = calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritical, gen);
+        baseDamage = calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritical, gen, ctx);
         baseDamage = Math.floor(baseDamage * type1Effectiveness);
         baseDamage = Math.floor(baseDamage * type2Effectiveness);
         var damage = [];
         for (var i = 85; i <= 100; i++) {
-            damage[i - 85] = Math.max(1, Math.floor((baseDamage * i) / 100));
+            var roll = Math.floor((baseDamage * i) / 100);
+            if (profile.hooks.finalMods.length) roll = advHooks.applyValueHooks(profile, "finalMods", ctx, roll);
+            damage[i - 85] = Math.max(1, roll);
         }
         return { damage: damage };
     };
@@ -272,13 +283,14 @@ function calculateBPModsADV(attacker, move, desc, basePower) {
     return basePower;
 }
 exports.calculateBPModsADV = calculateBPModsADV;
-function calculateAttackADV(gen, attacker, defender, move, desc, isCritical, field) {
+function calculateAttackADV(gen, attacker, defender, move, desc, isCritical, field, ctx) {
     if (isCritical === void 0) { isCritical = false; }
     applyMoveCategoryADV(move);
     var isPhysical = move.category === 'Physical';
     var attackStat = isPhysical ? 'atk' : 'spa';
     desc.attackEVs = (0, util_1.getStatDescriptionText)(gen, attacker, attackStat, attacker.nature);
     var at = attacker.rawStats[attackStat];
+    if (ctx?.state.attackScale) at = Math.floor(at * ctx.state.attackScale);
     if (field.attackerSide.isBadgeAtk) {
         if (isPhysical) {
             at = Math.floor(at * 1.1);
@@ -295,7 +307,13 @@ function calculateAttackADV(gen, attacker, defender, move, desc, isCritical, fie
         at *= 2;
         desc.attackerAbility = attacker.ability;
     }
-    if (!attacker.hasItem('Sea Incense') && move.hasType((0, items_1.getItemBoostType)(attacker.item))) {
+    var typeItems = ctx?.profile.typeItems;
+    var boost = typeItems?.[attacker.item];
+    if (boost && move.hasType(boost[0])) {
+        at = Math.floor(at * (100 + boost[1]) / 100);
+        desc.attackerItem = attacker.item;
+    }
+    else if (!typeItems && !attacker.hasItem('Sea Incense') && move.hasType((0, items_1.getItemBoostType)(attacker.item))) {
         if (TITLE == "Autumn Red" || TITLE.includes("Colors")) {
            at = Math.floor(at * 1.2);
         } else {
@@ -330,6 +348,7 @@ function calculateAttackADV(gen, attacker, defender, move, desc, isCritical, fie
         desc.attackerAbility = attacker.ability;
     }
     var attackBoost = attacker.boosts[attackStat];
+    if (ctx) at = advHooks.applyValueHooks(ctx.profile, "attackMods", ctx, at);
     if (attackBoost > 0 || (!isCritical && attackBoost < 0)) {
         at = (0, util_1.getModifiedStat)(at, attackBoost);
         desc.attackBoost = attackBoost;
@@ -337,7 +356,7 @@ function calculateAttackADV(gen, attacker, defender, move, desc, isCritical, fie
     return at;
 }
 exports.calculateAttackADV = calculateAttackADV;
-function calculateDefenseADV(gen, defender, move, desc, isCritical, field) {
+function calculateDefenseADV(gen, defender, move, desc, isCritical, field, ctx) {
     if (isCritical === void 0) { isCritical = false; }
     var isPhysical = move.category === 'Physical';
     var defenseStat = isPhysical ? 'def' : 'spd';
@@ -366,9 +385,10 @@ function calculateDefenseADV(gen, defender, move, desc, isCritical, field) {
         df = Math.floor(df * 1.5);
         desc.defenderAbility = defender.ability;
     }
-    if (move.named('Explosion', 'Self-Destruct', 'Misty Explosion')) {
+    if (!ctx?.state.fullExplosionDefense && move.named('Explosion', 'Self-Destruct', 'Misty Explosion')) {
         df = Math.floor(df / 2);
     }
+    if (ctx) df = advHooks.applyValueHooks(ctx.profile, "defenseMods", ctx, df);
     var defenseBoost = defender.boosts[defenseStat];
     if (defenseBoost < 0 || (!isCritical && defenseBoost > 0)) {
         df = (0, util_1.getModifiedStat)(df, defenseBoost);
@@ -377,25 +397,25 @@ function calculateDefenseADV(gen, defender, move, desc, isCritical, field) {
     return df;
 }
 exports.calculateDefenseADV = calculateDefenseADV;
-function calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritical, gen) {
+function calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritical, gen, ctx) {
     if (isCritical === void 0) { isCritical = false; }
     var isPhysical = move.category === 'Physical';
-    if (attacker.hasStatus('brn') && isPhysical && !attacker.hasAbility('Guts')) {
+    if (!ctx.state.burnAttack && attacker.hasStatus('brn') && isPhysical && !attacker.hasAbility('Guts')) {
         baseDamage = Math.floor(baseDamage / 2);
         desc.isBurned = true;
     }
-    if (!isCritical) {
-        var screenMultiplier = field.gameType !== 'Singles' ? 2 / 3 : 1 / 2;
-        if (isPhysical && field.defenderSide.isReflect) {
-            baseDamage = Math.floor(baseDamage * screenMultiplier);
-            desc.isReflect = true;
-        }
-        else if (!isPhysical && field.defenderSide.isLightScreen) {
-            baseDamage = Math.floor(baseDamage * screenMultiplier);
-            desc.isLightScreen = true;
-        }
+    var screen = isPhysical ? 'isReflect' : 'isLightScreen';
+    if (!isCritical && !ctx.state.ignoreScreens && field.defenderSide[screen]) {
+        var doubles = field.gameType !== 'Singles';
+        baseDamage = doubles && ctx.state.floorBeforeDoublingScreen
+            ? Math.floor(baseDamage / 3) * 2
+            : Math.floor(baseDamage * (doubles ? 2 / 3 : 1 / 2));
+        desc[screen] = true;
     }
-    if (field.gameType !== 'Singles' && move.target === 'allAdjacentFoes') {
+    if (ctx.profile.hooks.baseDamage.length) {
+        baseDamage = advHooks.applyValueHooks(ctx.profile, "baseDamage", ctx, baseDamage);
+    }
+    else if (field.gameType !== 'Singles' && move.target === 'allAdjacentFoes') {
         baseDamage = Math.floor(baseDamage / 2);
     }
     if ((field.hasWeather('Sun') && move.hasType('Fire')) ||
@@ -413,7 +433,7 @@ function calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritic
         baseDamage = Math.floor(baseDamage * 1.5);
         desc.attackerAbility = 'Flash Fire';
     }
-    baseDamage = (move.category === 'Physical' ? Math.max(1, baseDamage) : baseDamage) + 2;
+    baseDamage = (isPhysical && !ctx.state.noPhysicalMinimum ? Math.max(1, baseDamage) : baseDamage) + 2;
     if (isCritical) {
         baseDamage = Math.floor(baseDamage * (0, util_1.getCriticalHitMultiplier)(gen));
         desc.isCritical = true;

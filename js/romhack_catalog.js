@@ -419,6 +419,21 @@
                 }
             ]
         },
+        "gaia": {
+            id: "gaia",
+            title: "Pokemon Gaia 3.2",
+            coverImage: "",
+            description: "",
+            sourceTitle: "Pokemon Gaia 3.2",
+            variants: [
+                {
+                    label: "Pokemon Gaia 3.2",
+                    source: "https://hzla.github.io/Dynamic-Calc-Decomps/?data=gaia&view=calculator",
+                    coverImage: "",
+                    description: ""
+                }
+            ]
+        },
         "meissa-moon": {
             id: "meissa-moon",
             title: "Meissa Moon",
@@ -908,6 +923,7 @@
                 "little-emerald",
                 "luminescent-platinum",
                 "maximum-platinum",
+                "gaia",
                 "meissa-moon",
                 "navy-sapphire",
                 "pitch-black-2",

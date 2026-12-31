@@ -1657,6 +1657,16 @@
         var title = typeof TITLE === "string" ? TITLE : "";
         var profile = calc.getMechanicsProfile(title, dataGen).id;
         var platinumRedux = damageGen === 4 && profile === "platinum-redux";
+        if (damageGen === 3) {
+            var typeItems = calc.getMechanicsProfile(title, damageGen).typeItems;
+            if (typeItems) {
+                var boostInfo = typeItems[name];
+                if (boostInfo) return (100 + boostInfo[1]) / 100 + "× for " + boostInfo[0] + " moves";
+                if (calc.getItemBoostType(name)) return "No damage boost in this calc";
+                if (name === "Assault Vest") return "2× Sp. Def";
+                if (name === "Eviolite") return "2× Defense and Sp. Def for eligible Pokémon";
+            }
+        }
         if (platinumRedux) {
             if (name === "Choice Band") return "1.25× Attack";
             if (name === "Choice Specs") return "1.25× Sp. Atk";

@@ -31,6 +31,7 @@ backupFiles = {
 	"Cascade White": "casc",
 	"Cascade White Dev": "casc2",
 	"Photonic Sun/Prismatic Moon": "pspm",
+	"Pokemon Gaia 3.2": "gaia",
 	"Meissa Moon": "meissamoon",
 	"Pitch Black 2": "pitch",
 	"Fire Red Omega": "fro",

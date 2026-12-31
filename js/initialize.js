@@ -77,6 +77,7 @@ const WISHY_WASHY_WHITE_2_REDUX_TITLE = "Wishy Washy White 2 Redux";
 const MEISSA_MOON_TITLE = "Meissa Moon";
 const FIRE_RED_OMEGA_SYMBOL_TITLE = "FireRed ω";
 const EMERALD_BLITZ_TITLE = "Emerald Blitz";
+const GAIA_TITLE = "Pokemon Gaia 3.2";
 const POKEMON_COLORS_NORMAL_TITLE = "Pokemon Colors Normal";
 const POKEMON_COLORS_CLASSIC_TITLE = "Pokemon Colors Classic";
 const CHALLENGE_MODE_LEVEL_POPUP = "There is a bug in BW2 Challenge mode where the stats of a pokemon do not match it's displayed level. The calc will adjust the level to show it's true stats. However, the damage formula in this game uses Pokemon level as one of the inputs and this formula uses the incorrect displayed level. So the true power level of a pokemon is somewhere between the bugged displayed level, and the non challenge mode level. The challenge mode version of this calc takes into account this bug and adjusts the calculations accordingly.";
@@ -254,7 +255,7 @@ function isPokemonColorsTitle(title) {
 }
 
 function requiresPhysSpecSplit(title) {
-    return title === "Renegade Platinum";
+    return title === "Renegade Platinum" || title === GAIA_TITLE;
 }
 
 function getDefaultMoveCategoryForName(moveName) {
@@ -319,7 +320,7 @@ function canUseChallengeModeSetting(title) {
 function getSwitchPreviewEnabled(title, options) {
     var resolvedTitle = typeof title === "string" ? title : getRuntimeTitle();
     var respectUrlNoSwitch = !options || options.respectUrlNoSwitch !== false;
-    if (resolvedTitle === EMERALD_BLITZ_TITLE || (respectUrlNoSwitch && params.get("noSwitch") === "1")) {
+    if (resolvedTitle === EMERALD_BLITZ_TITLE || resolvedTitle === GAIA_TITLE || (respectUrlNoSwitch && params.get("noSwitch") === "1")) {
         return false;
     }
 
@@ -1555,6 +1556,16 @@ function setGameSettings(title, { fullNpoint = false } = {}) {
     showDex = false
     showAI = false
     $('label[for="snow"]').hide()
+  } else if (title === GAIA_TITLE) {
+    gameGen = settings.damageGen = 3
+    settings.gen = 8
+    settings.typeChart = settings.type_chart = settings.critGen = 6
+    settings.customPoks = true
+    settings.sourceType = "full"
+    settings.hasMastersheet = false
+    save_expansion = false
+    showDex = showAI = false
+    $('label[for="snow"]').hide()
   } else if (title === "Fire Red Deluxe Hard Mode" || title === "Fire Red Deluxe Normal Mode") {
     gameGen = 3
     settings.gen = 8
@@ -1797,7 +1808,8 @@ function setBaseGame(title) {
         setCascadeFieldEffectsEnabled(false)
     }
 
-    if (!window.baseGame && settings.damageGen == 3) {
+    // Gaia's expanded species and move IDs don't match the vanilla GBA reader.
+    if (!window.baseGame && settings.damageGen == 3 && title !== GAIA_TITLE) {
         window.baseGame = "g3"
     } else if (!window.baseGame && settings.damageGen == 6) {
         window.baseGame = "g6"
@@ -2084,10 +2096,11 @@ function loadPoksData() {
         
         if (jsonPok.hasOwnProperty("abilities")) {
             pokedex[pok]["abilities"] = jsonPok["abilities"]
-            if (TITLE === "Hardlove Gold" || TITLE === EMERALD_BLITZ_TITLE) speciesEntry.abilities = jsonPok.abilities
+            if (TITLE === "Hardlove Gold" || TITLE === EMERALD_BLITZ_TITLE || TITLE === GAIA_TITLE) speciesEntry.abilities = jsonPok.abilities
         }
         
 
+        if (TITLE === GAIA_TITLE) speciesEntry.gaiaEvolution = jsonPok.gaiaEvolution
         speciesEntry.types = jsonPok["types"]
         speciesEntry.baseStats = toImportedBaseStats(jsonPok["bs"])
         applyImportedSpeciesFormData(speciesEntry, jsonPok)
@@ -2355,7 +2368,7 @@ function loadMovesData() {
         exportedMove["flags"] = exportedMove["flags"] || {}
         exportedMove["name"] = move
 
-        if (settings.damageGen == 3) {
+        if (settings.damageGen == 3 && TITLE !== GAIA_TITLE) {
             if (['Normal', 'Fighting', 'Flying', 'Ground', 'Rock', 'Bug', 'Ghost', 'Poison', 'Steel'].includes(exportedMove.type)) {
                 exportedMove["category"] = "Physical"
             } else {
@@ -2561,7 +2574,7 @@ function applyCalcDataSource(data) {
     if (settings.sourceType == "full") {
       poksData = data["poks"]
       if (!isBlankSlateData) loadPoksData()
-      if (TITLE === EMERALD_BLITZ_TITLE) registerImportedAbilityOptions(poksData)
+      if (TITLE === EMERALD_BLITZ_TITLE || TITLE === GAIA_TITLE) registerImportedAbilityOptions(poksData)
 
       moveData = data["moves"]
       backup_moves = data["moves"]
