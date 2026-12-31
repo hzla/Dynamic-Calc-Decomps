@@ -64740,7 +64740,7 @@ backup_data = {
                     "(No Move)"
                 ],
                 "tr_id": 577,
-                "nature": "Modest",
+                "nature": "Serious",
                 "ability": "Sturdy",
                 "sub_index": 2,
                 "battle_type": "Singles"
@@ -65590,7 +65590,7 @@ backup_data = {
                 "level": 57,
                 "moves": [
                     "Secret Power",
-                    "Zen Headbutt",
+                    "Quick Attack",
                     "Knock Off",
                     "Swords Dance"
                 ],
@@ -66030,7 +66030,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Ground Gem",
+                "item": "Rock Gem",
                 "level": 66,
                 "moves": [
                     "Earthquake",
@@ -68400,8 +68400,8 @@ backup_data = {
                 "level": 74,
                 "moves": [
                     "Expanding Force",
+                    "Dazzling Gleam",
                     "Hyper Voice",
-                    "Reflect",
                     "Memento"
                 ],
                 "tr_id": 111,
@@ -70346,7 +70346,7 @@ backup_data = {
                     "Roost"
                 ],
                 "tr_id": 32,
-                "nature": "Timid",
+                "nature": "Modest",
                 "ability": "Snow Cloak",
                 "sub_index": 4,
                 "battle_type": "Doubles"
@@ -70483,7 +70483,7 @@ backup_data = {
             }
         },
         "Gholdengo": {
-            "Lvl 51 Leader Jasmine": {
+            "Lvl 53 Leader Jasmine": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -70501,7 +70501,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "White Herb",
-                "level": 51,
+                "level": 53,
                 "moves": [
                     "Make It Rain",
                     "Shadow Ball",
@@ -71849,7 +71849,7 @@ backup_data = {
                 ],
                 "tr_id": 499,
                 "nature": "Adamant",
-                "ability": "Oblivious",
+                "ability": "Unburden",
                 "sub_index": 2,
                 "battle_type": "Doubles",
                 "partner": 479,
@@ -72768,7 +72768,7 @@ backup_data = {
                 "level": 50,
                 "moves": [
                     "Zing Zap",
-                    "Muddy Water",
+                    "Scald",
                     "Charge",
                     "Spikes"
                 ],
@@ -74273,7 +74273,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Doubles"
             },
-            "Lvl 71 Ace Trainer M Ryan": {
+            "Lvl 72 Ace Trainer M Ryan": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -74291,7 +74291,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Weakness Policy",
-                "level": 71,
+                "level": 72,
                 "moves": [
                     "Liquidation",
                     "Icicle Spear",
@@ -76201,7 +76201,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Lum Berry",
+                "item": "Water Gem",
                 "level": 16,
                 "moves": [
                     "Water Pulse",
@@ -76601,7 +76601,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 16 Bird Keeper Gs Peter": {
+            "Lvl 17 Bird Keeper Gs Peter": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -76619,7 +76619,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Salac Berry",
-                "level": 16,
+                "level": 17,
                 "moves": [
                     "Air Slash",
                     "Natural Gift",
@@ -77297,7 +77297,7 @@ backup_data = {
                 "sub_index": 1,
                 "battle_type": "Singles"
             },
-            "Lvl 41 Swimmer M Randall": {
+            "Lvl 42 Swimmer M Randall": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -77315,7 +77315,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Lum Berry",
-                "level": 41,
+                "level": 42,
                 "moves": [
                     "Hurricane",
                     "Bug Buzz",
@@ -80251,7 +80251,7 @@ backup_data = {
                     "Leer"
                 ],
                 "tr_id": 108,
-                "nature": "Bold",
+                "nature": "Adamant",
                 "ability": "Sap Sipper",
                 "sub_index": 0,
                 "battle_type": "Doubles"
@@ -80346,7 +80346,7 @@ backup_data = {
                     "Fake Out"
                 ],
                 "tr_id": 300,
-                "nature": "Timid",
+                "nature": "Hasty",
                 "ability": "Thick Fat",
                 "sub_index": 4,
                 "battle_type": "Doubles"
@@ -80694,7 +80694,7 @@ backup_data = {
                     "Thunder Wave"
                 ],
                 "tr_id": 228,
-                "nature": "Jolly",
+                "nature": "Adamant",
                 "ability": "Guts",
                 "sub_index": 4,
                 "battle_type": "Singles"
@@ -81850,8 +81850,8 @@ backup_data = {
                     "at": 31,
                     "df": 31,
                     "sp": 31,
-                    "sa": 30,
-                    "sd": 30
+                    "sa": 31,
+                    "sd": 31
                 },
                 "evs": {
                     "hp": 0,
@@ -81861,12 +81861,12 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Ground Gem",
+                "item": "Grass Gem",
                 "level": 45,
                 "moves": [
                     "Hurricane",
                     "Struggle Bug",
-                    "Hidden Power",
+                    "Giga Drain",
                     "U-turn"
                 ],
                 "tr_id": 572,
@@ -82288,7 +82288,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 60 Boarder Patton": {
+            "Lvl 61 Boarder Patton": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -82306,7 +82306,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Black Sludge",
-                "level": 60,
+                "level": 61,
                 "moves": [
                     "Scald",
                     "Acid Spray",
@@ -82400,7 +82400,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Life Orb",
+                "item": "Colbur Berry",
                 "level": 51,
                 "moves": [
                     "Gyro Ball",
@@ -82695,7 +82695,7 @@ backup_data = {
                 ],
                 "tr_id": 89,
                 "nature": "Sassy",
-                "ability": "Iron Fist",
+                "ability": "Wandering Spirit",
                 "sub_index": 3,
                 "battle_type": "Singles"
             }
@@ -82789,7 +82789,7 @@ backup_data = {
                     "Substitute"
                 ],
                 "tr_id": 154,
-                "nature": "Jolly",
+                "nature": "Timid",
                 "ability": "Swift Swim",
                 "sub_index": 3,
                 "battle_type": "Singles"
@@ -86642,7 +86642,7 @@ backup_data = {
             }
         },
         "Sylveon": {
-            "Lvl 72 Ace Trainer M Paulo": {
+            "Lvl 74 Ace Trainer M Paulo": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -86660,7 +86660,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Choice Scarf",
-                "level": 72,
+                "level": 74,
                 "moves": [
                     "Copycat",
                     "(No Move)",
@@ -89070,7 +89070,7 @@ backup_data = {
                     "U-turn"
                 ],
                 "tr_id": 119,
-                "nature": "Bold",
+                "nature": "Jolly",
                 "ability": "Sheer Force",
                 "sub_index": 3,
                 "battle_type": "Singles"
@@ -89223,7 +89223,7 @@ backup_data = {
                 "item": "Rock Gem",
                 "level": 79,
                 "moves": [
-                    "Explosion",
+                    "Earthquake",
                     "Rock Blast",
                     "Explosion",
                     "(No Move)"
@@ -89421,8 +89421,8 @@ backup_data = {
                     "Swords Dance"
                 ],
                 "tr_id": 121,
-                "nature": "Timid",
-                "ability": "Tinted Lens",
+                "nature": "Jolly",
+                "ability": "Inner Focus",
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
@@ -90532,7 +90532,7 @@ backup_data = {
                     "Swords Dance"
                 ],
                 "tr_id": 487,
-                "nature": "Naive",
+                "nature": "Jolly",
                 "ability": "Tough Claws",
                 "sub_index": 5,
                 "battle_type": "Doubles"
@@ -90729,7 +90729,7 @@ backup_data = {
             }
         },
         "Corviknight": {
-            "Lvl 56 Fisherman Andre": {
+            "Lvl 55 Fisherman Andre": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -90747,7 +90747,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Sitrus Berry",
-                "level": 56,
+                "level": 55,
                 "moves": [
                     "Iron Head",
                     "Dual Wingbeat",
@@ -91130,7 +91130,7 @@ backup_data = {
                     "Thunder",
                     "Weather Ball",
                     "Dragon Pulse",
-                    "Rest"
+                    "Acid Armor"
                 ],
                 "tr_id": 127,
                 "nature": "Timid",
@@ -91628,7 +91628,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Sitrus Berry",
+                "item": "Assault Vest",
                 "level": 50,
                 "moves": [
                     "Flare Blitz",
@@ -92745,7 +92745,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Leftovers",
+                "item": "Safety Goggles",
                 "level": 79,
                 "moves": [
                     "Steam Eruption",
@@ -93586,7 +93586,7 @@ backup_data = {
                 ],
                 "tr_id": 144,
                 "nature": "Jolly",
-                "ability": "Huge Power",
+                "ability": "Pure Power",
                 "sub_index": 1,
                 "battle_type": "Doubles",
                 "partner": 146
@@ -96173,7 +96173,7 @@ backup_data = {
                     "Coaching"
                 ],
                 "tr_id": 730,
-                "nature": "Adamant",
+                "nature": "Naive",
                 "ability": "Inner Focus",
                 "sub_index": 3,
                 "battle_type": "Doubles"
@@ -96788,7 +96788,7 @@ backup_data = {
                 ],
                 "tr_id": 195,
                 "nature": "Calm",
-                "ability": "Flame Body",
+                "ability": "Weak Armor",
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
@@ -97572,7 +97572,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Silk Scarf",
+                "item": "Protective Pads",
                 "level": 57,
                 "moves": [
                     "Fake Out",
@@ -97612,7 +97612,7 @@ backup_data = {
                     "Bite"
                 ],
                 "tr_id": 573,
-                "nature": "Adamant",
+                "nature": "Jolly",
                 "ability": "Technician",
                 "sub_index": 0,
                 "battle_type": "Singles"
@@ -100031,7 +100031,7 @@ backup_data = {
                 "sub_index": 2,
                 "battle_type": "Doubles"
             },
-            "Lvl 57 Scientist Gs Ross": {
+            "Lvl 58 Scientist Gs Ross": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -100049,7 +100049,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Bright Powder",
-                "level": 57,
+                "level": 58,
                 "moves": [
                     "Body Slam",
                     "Aqua Tail",
@@ -102112,7 +102112,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 48 Executive Ariana": {
+            "Lvl 49 Executive Ariana": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -102130,7 +102130,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Focus Sash",
-                "level": 48,
+                "level": 49,
                 "moves": [
                     "Dragon Claw",
                     "Dual Wingbeat",
@@ -102817,7 +102817,7 @@ backup_data = {
                     "First Impression",
                     "Sucker Punch",
                     "Axe Kick",
-                    "Agility"
+                    "Swords Dance"
                 ],
                 "tr_id": 224,
                 "nature": "Adamant",
@@ -102950,7 +102950,7 @@ backup_data = {
                     "Will-O-Wisp"
                 ],
                 "tr_id": 247,
-                "nature": "Timid",
+                "nature": "Naive",
                 "ability": "Illusion",
                 "sub_index": 4,
                 "battle_type": "Singles"
@@ -103087,7 +103087,7 @@ backup_data = {
             }
         },
         "Qwilfish-Hisui": {
-            "Lvl 28 Hiker Schorsch": {
+            "Lvl 29 Hiker Schorsch": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103105,11 +103105,11 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Eviolite",
-                "level": 28,
+                "level": 29,
                 "moves": [
                     "Crunch",
                     "Poison Jab",
-                    "Waterfall",
+                    "Barb Barrage",
                     "Self-Destruct"
                 ],
                 "tr_id": 233,
@@ -103539,7 +103539,7 @@ backup_data = {
                 "sub_index": 3,
                 "battle_type": "Singles"
             },
-            "Lvl 52 Leader Misty": {
+            "Lvl 51 Leader Misty": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -103557,7 +103557,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Psychic Gem",
-                "level": 52,
+                "level": 51,
                 "moves": [
                     "Hydro Pump",
                     "Psychic",
@@ -104276,7 +104276,7 @@ backup_data = {
             }
         },
         "Floette-Eternal": {
-            "Lvl 81 Elite Four Karen": {
+            "Lvl 82 Elite Four Karen": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104294,7 +104294,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Floettite",
-                "level": 81,
+                "level": 82,
                 "moves": [
                     "Moonblast",
                     "Dazzling Gleam",
@@ -104307,7 +104307,7 @@ backup_data = {
                 "sub_index": 5,
                 "battle_type": "Singles"
             },
-            "Lvl 81 Elite Four Karen2": {
+            "Lvl 82 Elite Four Karen2": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104325,7 +104325,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Floettite",
-                "level": 81,
+                "level": 82,
                 "moves": [
                     "Moonblast",
                     "Dazzling Gleam",
@@ -104439,7 +104439,7 @@ backup_data = {
             }
         },
         "Spectrier": {
-            "Lvl 81 Elite Four Koga": {
+            "Lvl 82 Elite Four Koga": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -104457,7 +104457,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Colbur Berry",
-                "level": 81,
+                "level": 82,
                 "moves": [
                     "Shadow Ball",
                     "Psychic",
@@ -105240,7 +105240,7 @@ backup_data = {
                     "Low Kick"
                 ],
                 "tr_id": 260,
-                "nature": "Timid",
+                "nature": "Hasty",
                 "ability": "Battle Bond",
                 "sub_index": 3,
                 "battle_type": "Doubles"
@@ -105425,7 +105425,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Leftovers",
+                "item": "Sitrus Berry",
                 "level": 37,
                 "moves": [
                     "Spirit Break",
@@ -106324,7 +106324,7 @@ backup_data = {
                 "sub_index": 0,
                 "battle_type": "Singles"
             },
-            "Lvl 67 Executive Petrel": {
+            "Lvl 66 Executive Petrel": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -106341,8 +106341,8 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Quick Claw",
-                "level": 67,
+                "item": "Shuca Berry",
+                "level": 66,
                 "moves": [
                     "Eruption",
                     "Flamethrower",
@@ -106837,7 +106837,7 @@ backup_data = {
                     "Trick Room"
                 ],
                 "tr_id": 271,
-                "nature": "Quiet",
+                "nature": "Brave",
                 "ability": "Clear Body",
                 "sub_index": 4,
                 "battle_type": "Doubles"
@@ -106934,7 +106934,7 @@ backup_data = {
                     "Scorching Sands"
                 ],
                 "tr_id": 282,
-                "nature": "Hasty",
+                "nature": "Timid",
                 "ability": "Flame Body",
                 "sub_index": 1,
                 "battle_type": "Singles"
@@ -107709,7 +107709,7 @@ backup_data = {
             }
         },
         "Kirlia": {
-            "Lvl 13 Team Rocket Grunt South": {
+            "Lvl 14 Team Rocket Grunt South": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -107727,7 +107727,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Throat Spray",
-                "level": 13,
+                "level": 14,
                 "moves": [
                     "Disarming Voice",
                     "Snarl",
@@ -108089,7 +108089,7 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Yache Berry",
+                "item": "Ground Gem",
                 "level": 46,
                 "moves": [
                     "Strength Sap",
@@ -109658,7 +109658,7 @@ backup_data = {
                 "moves": [
                     "Comet Punch",
                     "Arm Thrust",
-                    "Beat Up",
+                    "(No Move)",
                     "(No Move)"
                 ],
                 "tr_id": 371,
@@ -111385,8 +111385,8 @@ backup_data = {
                 "moves": [
                     "Flamethrower",
                     "Solar Beam",
-                    "Growth",
-                    "Substitute"
+                    "Substitute",
+                    "(No Move)"
                 ],
                 "tr_id": 420,
                 "nature": "Timid",
@@ -111953,7 +111953,7 @@ backup_data = {
             }
         },
         "Barbaracle-Mega": {
-            "Lvl 70 Executive Brianna": {
+            "Lvl 71 Executive Brianna": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -111971,7 +111971,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "Barbaracite",
-                "level": 70,
+                "level": 71,
                 "moves": [
                     "Rock Slide",
                     "Close Combat",
@@ -112403,7 +112403,7 @@ backup_data = {
                     "Heat Wave",
                     "Sludge Bomb",
                     "Solar Beam",
-                    "Toxic"
+                    "Psychic"
                 ],
                 "tr_id": 485,
                 "nature": "Timid",
@@ -112708,7 +112708,7 @@ backup_data = {
             }
         },
         "Scolipede": {
-            "Lvl 47 Team Rocket Grunt 4": {
+            "Lvl 48 Team Rocket Grunt 4": {
                 "ivs": {
                     "hp": 31,
                     "at": 31,
@@ -112726,7 +112726,7 @@ backup_data = {
                     "sd": 0
                 },
                 "item": "King's Rock",
-                "level": 47,
+                "level": 48,
                 "moves": [
                     "Pin Missile",
                     "Rock Slide",
@@ -112991,7 +112991,7 @@ backup_data = {
                 ],
                 "tr_id": 561,
                 "nature": "Jolly",
-                "ability": "Clear Body",
+                "ability": "Plus",
                 "sub_index": 5,
                 "battle_type": "Doubles"
             }
@@ -113382,7 +113382,7 @@ backup_data = {
                     "Encore"
                 ],
                 "tr_id": 538,
-                "nature": "Adamant",
+                "nature": "Jolly",
                 "ability": "Defiant",
                 "sub_index": 2,
                 "battle_type": "Doubles"
@@ -113975,7 +113975,7 @@ backup_data = {
                 ],
                 "tr_id": 675,
                 "nature": "Naive",
-                "ability": "Pressure",
+                "ability": "Telepathy",
                 "sub_index": 4,
                 "battle_type": "Singles"
             },
@@ -134139,16 +134139,16 @@ backup_data = {
                     "Outrage"
                 ],
                 [
-                    65,
+                    56,
                     "Overheat"
+                ],
+                [
+                    60,
+                    "Scorching Sands"
                 ],
                 [
                     66,
                     "Burn Up"
-                ],
-                [
-                    70,
-                    "Scorching Sands"
                 ]
             ],
             "tms": [
@@ -274853,6 +274853,14 @@ backup_data = {
             "ls": [
                 [
                     1,
+                    "Double-Edge"
+                ],
+                [
+                    1,
+                    "Close Combat"
+                ],
+                [
+                    1,
                     "Rock Throw"
                 ],
                 [
@@ -274896,12 +274904,16 @@ backup_data = {
                     "Crunch"
                 ],
                 [
-                    48,
+                    45,
                     "Stone Edge"
                 ],
                 [
-                    51,
+                    48,
                     "Close Combat"
+                ],
+                [
+                    51,
+                    "Flare Blitz"
                 ],
                 [
                     55,
@@ -274909,10 +274921,6 @@ backup_data = {
                 ],
                 [
                     65,
-                    "Flare Blitz"
-                ],
-                [
-                    67,
                     "Head Smash"
                 ],
                 [
@@ -295531,7 +295539,7 @@ backup_data = {
             "egg": []
         }
     },
-    "sourceRevision": "2f51cc49c061f3e1b0967d07c283574b26d2dadb",
+    "sourceRevision": "b6989573dabade74e71104fa2c47d33ebbc49e26",
     "hardloveOpenings": {
         "9": {
             "weather": "rain"
