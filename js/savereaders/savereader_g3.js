@@ -1,5 +1,7 @@
 const G3_SECTOR_SIZE = 0x1000;
 const G3_SECTOR_DATA_SIZE = 0x0F80;
+// Gaia 3.2's save layout at 0x3fec94 extends each full section to 4080 bytes.
+const G3_GAIA_SECTOR_DATA_SIZE = 0x0FF0;
 const G3_MAIN_SECTION_COUNT = 14;
 const G3_SLOT_SIZE = G3_SECTOR_SIZE * G3_MAIN_SECTION_COUNT;
 const G3_FULL_SAVE_SIZE = 0x20000;
@@ -94,6 +96,9 @@ $(document).ready(function () {
                         source: 'save-file',
                         replaceDeadMons: true
                     });
+                    if (g3IsGaia() && shouldImportPartyPreview()) {
+                        restorePartyPreviewSnapshot({ speciesList: result.partyMons.map(mon => mon.speciesName) });
+                    }
                 } else {
                     if (typeof importShowdownTextIntoImporter === 'function') {
                         importShowdownTextIntoImporter(result.showdownImport, false, { applyRomReplacements: true });
@@ -103,8 +108,9 @@ $(document).ready(function () {
                     }
                 }
             } catch (err) {
-                console.error('Failed to parse vanilla Gen 3 save file.', err);
-                alert('Unable to parse this save. Use a raw Ruby, Sapphire, Emerald, FireRed, or LeafGreen .sav/.srm file.');
+                console.error('Failed to parse Gen 3 save file.', err);
+                alert(g3IsGaia() ? 'Unable to read this save. Use a raw Pokemon Gaia 3.2 .sav/.srm file.'
+                    : 'Unable to parse this save. Use a raw Ruby, Sapphire, Emerald, FireRed, or LeafGreen .sav/.srm file.');
             }
         };
 
@@ -125,6 +131,10 @@ function g3ShouldHandleSaveUpload() {
     return true;
 }
 
+function g3IsGaia() {
+    return typeof TITLE === 'string' && TITLE === 'Pokemon Gaia 3.2';
+}
+
 function parseGen3SaveFile(arrayBuffer) {
     const rawBytes = new Uint8Array(arrayBuffer || 0);
     if (rawBytes.length < G3_HALF_SAVE_SIZE) {
@@ -134,8 +144,12 @@ function parseGen3SaveFile(arrayBuffer) {
     const bytes = rawBytes.slice(0, targetSize);
 
     const activeSlot = g3DetermineActiveSlot(bytes);
-    const buffers = g3RebuildLogicalBuffers(bytes, activeSlot);
-    const variant = g3DetectGameVariant(buffers);
+    const gaia = g3IsGaia();
+    const buffers = g3RebuildLogicalBuffers(bytes, activeSlot, gaia ? G3_GAIA_SECTOR_DATA_SIZE : G3_SECTOR_DATA_SIZE);
+    if (gaia && !window.gaiaSaveConstants) throw new Error('Missing Gaia save tables.');
+    // Gaia always uses FRLG sectors. An egg in slot one is not a layout error.
+    const variant = gaia ? G3_VARIANT_FRLG : g3DetectGameVariant(buffers);
+    if (gaia && buffers.largeBuffer[variant.partyCountOffset] > 6) throw new Error('Invalid Gaia party size.');
     const parsedParty = [];
     const parsedBoxes = [];
 
@@ -172,16 +186,14 @@ function parseGen3SaveFile(arrayBuffer) {
         }
     }
 
-    let showdownImport = '';
-    for (const mon of parsedParty) {
-        showdownImport += g3MonToShowdown(mon);
-    }
-    for (const mon of parsedBoxes) {
-        showdownImport += g3MonToShowdown(mon);
-    }
+    if (gaia && !parsedParty.length && !parsedBoxes.length) throw new Error('No usable Gaia Pokemon found.');
+    // The importer keeps the last set for a species. Prefer Gaia's party over PC duplicates.
+    const living = parsedParty.concat(parsedBoxes);
+    if (gaia) living.reverse();
+    const showdownImport = living.map(g3MonToShowdown).join('');
 
     return {
-        detectedGame: variant.key,
+        detectedGame: gaia ? 'Gaia' : variant.key,
         partyMons: parsedParty,
         boxMons: parsedBoxes,
         deadMons,
@@ -264,20 +276,20 @@ function g3CompareCounters(counterA, counterB) {
     return 0;
 }
 
-function g3RebuildLogicalBuffers(bytes, slotInfo) {
-    const smallBuffer = new Uint8Array(G3_SECTOR_DATA_SIZE);
-    const largeBuffer = new Uint8Array(4 * G3_SECTOR_DATA_SIZE);
-    const storageBuffer = new Uint8Array(9 * G3_SECTOR_DATA_SIZE);
+function g3RebuildLogicalBuffers(bytes, slotInfo, sectionSize = G3_SECTOR_DATA_SIZE) {
+    const smallBuffer = new Uint8Array(sectionSize);
+    const largeBuffer = new Uint8Array(4 * sectionSize);
+    const storageBuffer = new Uint8Array(9 * sectionSize);
 
     for (let sectionId = 0; sectionId < G3_MAIN_SECTION_COUNT; sectionId++) {
         const sectorOffset = slotInfo.sectorOffsets[sectionId];
-        const data = bytes.slice(sectorOffset, sectorOffset + G3_SECTOR_DATA_SIZE);
+        const data = bytes.subarray(sectorOffset, sectorOffset + sectionSize);
         if (sectionId === 0) {
             smallBuffer.set(data, 0);
         } else if (sectionId >= 1 && sectionId <= 4) {
-            largeBuffer.set(data, (sectionId - 1) * G3_SECTOR_DATA_SIZE);
+            largeBuffer.set(data, (sectionId - 1) * sectionSize);
         } else {
-            storageBuffer.set(data, (sectionId - 5) * G3_SECTOR_DATA_SIZE);
+            storageBuffer.set(data, (sectionId - 5) * sectionSize);
         }
     }
 
@@ -353,7 +365,8 @@ function g3ParseMonChunk(chunk, isParty, slot) {
 
     const pid = g3ReadU32LE(chunk, 0x00);
     const otId = g3ReadU32LE(chunk, 0x04);
-    if (!pid) {
+    const gaia = g3IsGaia();
+    if (!pid && !gaia) {
         return null;
     }
 
@@ -362,12 +375,13 @@ function g3ParseMonChunk(chunk, isParty, slot) {
         return null;
     }
 
-    const suborder = orderFormats[pid % 24];
+    // Gaia stores Growth, Attacks, EVs and Misc in fixed order, in plain text.
+    const suborder = gaia ? [1, 2, 3, 4] : orderFormats[pid % 24];
     if (!suborder) {
         return null;
     }
 
-    const key = (pid ^ otId) >>> 0;
+    const key = gaia ? 0 : (pid ^ otId) >>> 0;
     const decrypted = [];
     for (let i = 0; i < 12; i++) {
         decrypted.push((g3ReadU32LE(chunk, 0x20 + (i * 4)) ^ key) >>> 0);
@@ -384,16 +398,19 @@ function g3ParseMonChunk(chunk, isParty, slot) {
     const growthWord0 = decrypted[growthIndex * 3] >>> 0;
     const growthWord1 = decrypted[(growthIndex * 3) + 1] >>> 0;
     const speciesInternalId = growthWord0 & 0xFFFF;
-    const speciesId = g3GetNationalSpeciesId(speciesInternalId);
-    const romTables = g3GetFireRedDeluxeTables();
-    const speciesName = romTables ? romTables.species[speciesInternalId] : sav_pok_names[speciesId];
+    const romTables = gaia ? window.gaiaSaveConstants : g3GetFireRedDeluxeTables();
+    const record = gaia && romTables.species[speciesInternalId];
+    if (gaia && (!record || (flags & 1))) return null;
+    const speciesId = gaia ? record.dex : g3GetNationalSpeciesId(speciesInternalId);
+    const speciesName = gaia ? record.name : romTables ? romTables.species[speciesInternalId] : sav_pok_names[speciesId];
     if (!g3IsValidSpeciesName(speciesName)) {
         return null;
     }
 
     const itemId = (growthWord0 >>> 16) & 0xFFFF;
-    const itemName = g3NormalizeItemName(romTables ? romTables.items[itemId] : emImpItems[itemId]);
-    const nickname = g3DecodeText(chunk, 0x08, 10);
+    const itemName = gaia ? romTables.items[itemId] || '' : g3NormalizeItemName(romTables ? romTables.items[itemId] : emImpItems[itemId]);
+    const storedName = g3DecodeText(chunk, 0x08, 10);
+    const nickname = gaia && record.defaultName === storedName ? '' : storedName;
     const natureName = natures[pid % 25] || null;
 
     const moveWord0 = decrypted[movesIndex * 3] >>> 0;
@@ -405,6 +422,7 @@ function g3ParseMonChunk(chunk, isParty, slot) {
         (moveWord1 >>> 16) & 0xFFFF
     ];
     const moveTable = romTables ? romTables.moves : pokeemeraldMoves;
+    if (gaia && (itemId >= romTables.items.length || moveIds.some(id => id >= moveTable.length))) return null;
     const moveNames = moveIds
         .filter((id) => id > 0 && moveTable[id] && moveTable[id] !== 'None')
         .map((id) => moveTable[id]);
@@ -430,7 +448,7 @@ function g3ParseMonChunk(chunk, isParty, slot) {
         (ivWord >>> 25) & 0x1F
     ];
     const abilityBit = (ivWord >>> 31) & 0x1;
-    const abilityName = g3ResolveAbilityName(speciesName, abilityBit);
+    const abilityName = gaia ? record.abilities[abilityBit] : g3ResolveAbilityName(speciesName, abilityBit);
     const isEgg = ((ivWord >>> 30) & 0x1) === 1 || ((flags >> 2) & 0x1) === 1;
     if (isEgg) {
         return null;
@@ -444,14 +462,16 @@ function g3ParseMonChunk(chunk, isParty, slot) {
         }
     }
     if (!Number.isFinite(level)) {
-        level = g3ResolveLevel(speciesName, growthWord1 >>> 0);
+        level = g3ResolveLevel(speciesName, growthWord1 >>> 0, gaia ? record.growth : undefined);
     }
+    if (gaia && !level) return null;
 
     return {
         slot,
         isParty,
         pid,
         otId,
+        gender: gaia ? g3GaiaGender(record.gender, pid) : undefined,
         speciesId,
         speciesName,
         nickname,
@@ -466,8 +486,12 @@ function g3ParseMonChunk(chunk, isParty, slot) {
     };
 }
 
-function g3ResolveLevel(speciesName, exp) {
-    const growthRate = g3ResolveGrowthRate(speciesName);
+function g3GaiaGender(ratio, pid) {
+    if (ratio === 255) return 'N';
+    return ratio === 254 || (pid & 255) < ratio ? 'F' : 'M';
+}
+
+function g3ResolveLevel(speciesName, exp, growthRate = g3ResolveGrowthRate(speciesName)) {
     if (!Number.isFinite(growthRate) || typeof expTables === 'undefined' || !expTables[growthRate] || typeof get_level !== 'function') {
         return null;
     }
@@ -607,6 +631,7 @@ function g3MonToShowdown(mon) {
         lead = `${nickname} (${speciesName})`;
     }
 
+    if (mon.gender === 'M' || mon.gender === 'F') lead += ` (${mon.gender})`;
     if (mon.itemId && mon.itemName) {
         lead += ` @ ${mon.itemName}`;
     }
@@ -641,12 +666,10 @@ function g3ShowLoadSuccess(fileName, detectedGame) {
         hour12: true
     });
 
-    let changelogText = '<h4>Changelog:</h4>';
-    changelogText += `<p>${fileName} loaded at ${timeString} (${detectedGame})</p>`;
     if ($('#changelog').length == 0) {
         $('#clearSets').after("<p id='changelog'></p>");
     }
-    $('#changelog').html(changelogText).show();
+    $('#changelog').empty().append('<h4>Changelog:</h4>', $('<p>').text(`${fileName} loaded at ${timeString} (${detectedGame})`)).show();
 }
 
 function g3ReadU8(bytes, offset) {

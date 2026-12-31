@@ -44,6 +44,7 @@ function loadCalcAssets() {
     const base = window.baseGame
     const scripts = []
     const reader = (...names) => names.forEach(name => scripts.push("./js/savereaders/" + name))
+    if (TITLE === GAIA_TITLE) reader("save_constants/gaia.js?v32")
     if (dynamic || base === "imp" || base === "inc_em") {
         reader("save_constants/em_imp_primary_mons.js?7804d395")
     }

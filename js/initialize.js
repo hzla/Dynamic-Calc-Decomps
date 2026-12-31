@@ -1740,7 +1740,7 @@ function setBaseGame(title) {
         ? getBaseVersionForBaseGameValue(activeBlankDevConfig.baseGame)
         : ""
     if (!isBlankDevMode) {
-        if (title === FIRE_RED_OMEGA_SYMBOL_TITLE || title === "Fire Red Deluxe Hard Mode" || title === "Fire Red Deluxe Normal Mode") {
+        if (title === GAIA_TITLE || title === FIRE_RED_OMEGA_SYMBOL_TITLE || title === "Fire Red Deluxe Hard Mode" || title === "Fire Red Deluxe Normal Mode") {
             window.baseGame = "g3"
             window.requestedBaseGame = "FRLG"
         } else if (title.includes("Radical Red")) {
@@ -1808,8 +1808,7 @@ function setBaseGame(title) {
         setCascadeFieldEffectsEnabled(false)
     }
 
-    // Gaia's expanded species and move IDs don't match the vanilla GBA reader.
-    if (!window.baseGame && settings.damageGen == 3 && title !== GAIA_TITLE) {
+    if (!window.baseGame && settings.damageGen == 3) {
         window.baseGame = "g3"
     } else if (!window.baseGame && settings.damageGen == 6) {
         window.baseGame = "g6"
