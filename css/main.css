@@ -1400,6 +1400,99 @@ input[type="file"] {
     display: none;
 }
 
+.run-counter-slot {
+    display: none;
+    flex: 1 1 0;
+    min-width: 0;
+    container: run-slot / inline-size;
+}
+
+@media (min-width: 961px) {
+    html:not(.gen5ui) .header-settings.app-header-shell #rom-title {
+        flex: 0 1 auto;
+    }
+    html:not(.gen5ui) #main-view-tabs {
+        flex-grow: 1;
+    }
+    html:not(.gen5ui) .main-view-tabs-primary {
+        flex-grow: 0;
+    }
+    html:not(.gen5ui) #main-view-tabs > .run-counter-slot,
+    html.gen5ui .app-header-shell > .run-counter-slot {
+        display: block;
+        order: 2;
+    }
+}
+
+.run-counter {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-right: 4px;
+    color: #f1f1f1;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@container run-slot (min-width: 166px) {
+    .run-counter { display: flex; }
+}
+
+.run-counter output {
+    min-width: 7ch;
+    text-align: center;
+}
+
+.run-counter button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: inherit;
+    border: 1px solid #686868;
+    border-radius: 6px;
+    background: #303030;
+    cursor: pointer;
+}
+
+.run-counter button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.run-counter button:enabled:is(:hover, :focus-visible) {
+    background: #40334e;
+    border-color: #bb86fc;
+}
+
+.run-counter svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+html.gen5ui .run-counter {
+    font: 600 16px/1 var(--g5-font);
+    color: var(--g5-text);
+    padding-right: 0;
+}
+
+html.gen5ui .run-counter button {
+    background: var(--g5-menu);
+    border: 2px solid var(--g5-menu-edge);
+    border-radius: 2px;
+}
+
+html.gen5ui .run-counter button:enabled:is(:hover, :focus-visible) {
+    color: var(--g5-selected);
+    border-color: currentColor;
+}
+
 .romhack-modal-label-short {
     display: none;
 }

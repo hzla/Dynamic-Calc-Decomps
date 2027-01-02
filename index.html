@@ -38,7 +38,7 @@
         }
     </script>
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css?01" />
-    <link type="text/css" rel="stylesheet" href="./css/main.css?preview-width1" />
+    <link type="text/css" rel="stylesheet" href="./css/main.css?run-counter1" />
     <link id="fragsheet-theme" rel="stylesheet" data-href="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/styles/ag-theme-alpine-dark.css">
     <link type="text/css" rel="stylesheet" href="./css/frags.css?splitcolors1" />
     <link type="text/css" rel="stylesheet" href="./css/encounters.css?2b1e290b" />
@@ -435,6 +435,18 @@
                 <button type="button" class="main-view-tab" id="dev-clear-data">Clear Data</button>
                 <button type="button" class="main-view-tab" id="open-publish-calc" aria-haspopup="dialog" aria-controls="publish-calc-dialog" hidden>Publish Calc</button>
                 <input id="dev-data-upload" type="file" accept=".js,application/javascript,text/javascript,.json,application/json" hidden>
+            </div>
+            <div class="run-counter-slot">
+                <div class="run-counter" role="group" aria-label="Run counter">
+                    <!-- Lucide minus and plus -->
+                    <button type="button" data-run-step="-1" aria-label="Decrease run number" title="Decrease run number" disabled>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+                    </button>
+                    <output>Run 1</output>
+                    <button type="button" data-run-step="1" aria-label="Increase run number" title="Increase run number">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
         <button type="button" id="main-view-menu-toggle" class="main-view-menu-toggle" aria-label="Open view menu" aria-expanded="false" aria-controls="main-view-tabs">
@@ -2730,7 +2742,7 @@
     <script type="text/javascript" src="./js/calc_ui/dev_data_override.js?json-upload1"></script>
     <script type="text/javascript" src="./js/calc_ui/custom_opponent_teams.js?4"></script>
     <script type="text/javascript" src="./js/calc_ui/vanilla_defaults.js?tarnished-platinum2"></script>
-    <script type="text/javascript" src="./js/calc_ui/main_nav.js?startup1"></script>
+    <script type="text/javascript" src="./js/calc_ui/main_nav.js?run-counter1"></script>
     <script type="text/javascript" src="./js/romhack_modal.js?77b29801"></script>
     <script type="text/javascript" src="./js/calc_ui/dex_box_bridge.js"></script>
     <script type="text/javascript" src="./js/calc_ui/dex.js?startup1"></script>
@@ -2767,7 +2779,7 @@
     <script type="text/javascript" src="./js/savereaders/save_constants/g67_growths.js?f44de0d0"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/g67_pkhex_names.js?d195ce2f"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/orders.js?1007"></script>
-    <script type="text/javascript" src="./js/savereaders/savereader.js?hge-ability-exp"></script>
+    <script type="text/javascript" src="./js/savereaders/savereader.js?hge-nature"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/tarnished_platinum.js?2"></script>
     <script type="text/javascript" src="./js/savereaders/savereader_tarnished_platinum.js?2"></script>
     <script type="text/javascript" src="./js/savereaders/save_constants/fire_red_deluxe.js?frd-mega-sprites-20261108"></script>

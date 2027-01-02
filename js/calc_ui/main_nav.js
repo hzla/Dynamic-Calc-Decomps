@@ -1,6 +1,8 @@
 (function () {
     let currentMainPageView = "calculator";
     let mainNavInitialized = false;
+    let runStorageKey = "";
+    let runNumber = 1;
     const MAIN_PAGE_VIEW_QUERY_PARAM = "view";
     const usageStatsBaseUrl = window.USAGE_STATS_BASE_URL || "https://hzla.github.io/romhack-usage-statistics";
     const dashboardRoutes = {
@@ -27,6 +29,40 @@
         titleEl.style.display = title ? "block" : "none";
         renderGameVersionTabs(title);
         updateDashboardLink(title);
+        const params = new URLSearchParams(window.location.search);
+        const share = params.get("share");
+        const data = params.get("data");
+        // Bundled titles can change with patches. Only local uploads need a title key.
+        runStorageKey = "calcRun:" + (share ? "share:" + share : data ? "data:" + data : "local:" + title);
+        renderRunNumber(localStorage.getItem(runStorageKey));
+    }
+
+    function renderRunNumber(value) {
+        const number = Number(value);
+        runNumber = Number.isSafeInteger(number) && number > 0 ? number : 1;
+        document.querySelectorAll(".run-counter").forEach(counter => {
+            counter.querySelector("output").textContent = "Run " + runNumber;
+            counter.querySelector('[data-run-step="-1"]').disabled = runNumber === 1;
+        });
+    }
+
+    function initializeRunCounter() {
+        const slot = document.querySelector("#main-view-tabs .run-counter-slot");
+        const more = document.getElementById("open-romhack-modal");
+        if (!slot || !more) return;
+        // CSS selects the correct slot even when switching layouts without a reload.
+        more.before(slot.cloneNode(true));
+        document.querySelectorAll("[data-run-step]").forEach(button => {
+            button.addEventListener("click", () => {
+                const next = runNumber + Number(button.dataset.runStep);
+                if (!runStorageKey || next < 1 || !Number.isSafeInteger(next)) return;
+                localStorage.setItem(runStorageKey, String(next));
+                renderRunNumber(next);
+            });
+        });
+        window.addEventListener("storage", event => {
+            if (event.key === runStorageKey) renderRunNumber(event.newValue);
+        });
     }
 
     function getDashboardRoute(title) {
@@ -372,6 +408,7 @@
             return;
         }
         mainNavInitialized = true;
+        initializeRunCounter();
 
         document.querySelectorAll(".main-view-tab[data-view]").forEach((tab) => {
             tab.addEventListener("click", function () {

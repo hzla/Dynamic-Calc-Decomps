@@ -1438,12 +1438,15 @@ function parsePKM(chunk, is_party=false, offset=0, parseContext=null) {
     }
 
 
-    if (baseGame != "BW") {
-        var nature = natures[Math.abs(pv) % 25]
-    } else {
-        var natureIndex = decryptedData[move_data_offset + 12] >> 8  
-        var nature = natures[natureIndex]
+    var natureIndex = Math.abs(pv) % 25
+    if (baseGame === "BW") {
+        natureIndex = gender_forme_word >>> 8
+    } else if (isHgeSaveReaderMode()) {
+        // HG-Engine stores nature + 1 in bits 1-5 of block B's reserved word (0x1A).
+        const override = (decryptedData[move_data_offset + 13] >>> 1) & 0x1F
+        if (override >= 1 && override <= 25) natureIndex = override - 1
     }
+    var nature = natures[natureIndex]
 
     var exp = readDsSaveExperience(decryptedData, mon_data_offset + 4)
     var ability = getDsSaveEntry(sav_abilities, readDsSaveAbilityId(decryptedData, mon_data_offset + 4), unmapped?.abilities)
