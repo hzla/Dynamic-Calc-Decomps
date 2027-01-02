@@ -35855,7 +35855,7 @@ backup_data = {
             "bs": {
                 "hp": 85,
                 "at": 160,
-                "df": 100,
+                "df": 125,
                 "sp": 78,
                 "sa": 89,
                 "sd": 93
@@ -35879,7 +35879,7 @@ backup_data = {
         "skarmorymega": {
             "name": "Skarmory-Mega",
             "bs": {
-                "hp": 85,
+                "hp": 65,
                 "at": 140,
                 "df": 110,
                 "sp": 110,
@@ -35985,7 +35985,7 @@ backup_data = {
             "bs": {
                 "hp": 108,
                 "at": 130,
-                "df": 95,
+                "df": 85,
                 "sp": 151,
                 "sa": 141,
                 "sd": 85
@@ -52476,7 +52476,7 @@ backup_data = {
                 "moves": [
                     "Earthquake",
                     "Crabhammer",
-                    "Stealth Rock",
+                    "Protect",
                     "Swords Dance"
                 ],
                 "tr_id": 231,
@@ -65781,7 +65781,7 @@ backup_data = {
                 "moves": [
                     "Earthquake",
                     "Iron Head",
-                    "Stealth Rock",
+                    "Glare",
                     "Minimize"
                 ],
                 "tr_id": 414,
@@ -68496,7 +68496,7 @@ backup_data = {
                 "moves": [
                     "Earth Power",
                     "Flamethrower",
-                    "Stealth Rock",
+                    "Spikes",
                     "Toxic"
                 ],
                 "tr_id": 228,
@@ -69304,10 +69304,10 @@ backup_data = {
         "Pyroar": {
             "Lvl 33 Leader Whitney": {
                 "ivs": {
-                    "hp": 31,
+                    "hp": 30,
                     "at": 31,
                     "df": 31,
-                    "sp": 30,
+                    "sp": 31,
                     "sa": 30,
                     "sd": 31
                 },
@@ -70143,13 +70143,13 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Lum Berry",
+                "item": "Water Gem",
                 "level": 77,
                 "moves": [
                     "Throat Chop",
-                    "Explosion",
-                    "Spikes",
-                    "Toxic Spikes"
+                    "Aqua Jet",
+                    "Destiny Bond",
+                    "Acupressure"
                 ],
                 "tr_id": 501,
                 "nature": "Jolly",
@@ -70696,7 +70696,7 @@ backup_data = {
                     "Head Smash",
                     "Body Press",
                     "Iron Head",
-                    "Stealth Rock"
+                    "Counter"
                 ],
                 "tr_id": 36,
                 "nature": "Adamant",
@@ -71304,7 +71304,7 @@ backup_data = {
                     "Flash Cannon",
                     "Dragon Pulse",
                     "Electro Shot",
-                    "Stealth Rock"
+                    "Stomping Tantrum"
                 ],
                 "tr_id": 35,
                 "nature": "Timid",
@@ -73396,13 +73396,13 @@ backup_data = {
                     "sa": 0,
                     "sd": 0
                 },
-                "item": "Leftovers",
+                "item": "Rock Gem",
                 "level": 79,
                 "moves": [
                     "Body Press",
                     "Ancient Power",
                     "Protect",
-                    "Stealth Rock"
+                    "Counter"
                 ],
                 "tr_id": 41,
                 "nature": "Bold",
@@ -76142,7 +76142,7 @@ backup_data = {
                 "moves": [
                     "Gunk Shot",
                     "Aqua Tail",
-                    "Toxic Spikes",
+                    "Protect",
                     "Coil"
                 ],
                 "tr_id": 200,
@@ -76173,8 +76173,8 @@ backup_data = {
                 "moves": [
                     "Gunk Shot",
                     "Leech Life",
-                    "Coil",
-                    "Toxic Spikes"
+                    "Lash Out",
+                    "Swords Dance"
                 ],
                 "tr_id": 405,
                 "nature": "Jolly",
@@ -78407,8 +78407,8 @@ backup_data = {
                 "moves": [
                     "Moonblast",
                     "Future Sight",
-                    "Soft-Boiled",
-                    "Stealth Rock"
+                    "Thunder Wave",
+                    "Flamethrower"
                 ],
                 "tr_id": 113,
                 "nature": "Bold",
@@ -79517,7 +79517,7 @@ backup_data = {
                     "Brave Bird",
                     "Body Press",
                     "Roost",
-                    "Stealth Rock"
+                    "Swords Dance"
                 ],
                 "tr_id": 115,
                 "nature": "Jolly",
@@ -81105,10 +81105,10 @@ backup_data = {
                 "item": "Lum Berry",
                 "level": 79,
                 "moves": [
-                    "Stealth Rock",
                     "Stone Edge",
                     "Explosion",
-                    "Earthquake"
+                    "Earthquake",
+                    "(No Move)"
                 ],
                 "tr_id": 150,
                 "nature": "Careful",
@@ -84118,10 +84118,10 @@ backup_data = {
                 "item": "Focus Sash",
                 "level": 76,
                 "moves": [
-                    "Mega Drain",
                     "Sludge Bomb",
-                    "Grass Whistle",
-                    "Spikes"
+                    "Leaf Storm",
+                    "Laser Focus",
+                    "(No Move)"
                 ],
                 "tr_id": 103,
                 "nature": "Timid",
@@ -84152,7 +84152,7 @@ backup_data = {
                     "Mega Drain",
                     "Sludge Bomb",
                     "Sleep Powder",
-                    "Toxic Spikes"
+                    "Extrasensory"
                 ],
                 "tr_id": 117,
                 "nature": "Timid",
@@ -85867,8 +85867,8 @@ backup_data = {
                 "moves": [
                     "Lunge",
                     "Body Press",
-                    "Explosion",
-                    "Spikes"
+                    "Gyro Ball",
+                    "Volt Switch"
                 ],
                 "tr_id": 104,
                 "nature": "Impish",
@@ -86215,7 +86215,7 @@ backup_data = {
                     "Knock Off",
                     "Poison Jab",
                     "Earthquake",
-                    "Toxic Spikes"
+                    "Toxic"
                 ],
                 "tr_id": 706,
                 "nature": "Jolly",
@@ -88230,9 +88230,9 @@ backup_data = {
                 "level": 71,
                 "moves": [
                     "Earth Power",
+                    "Psychic",
                     "Ice Beam",
-                    "Calm Mind",
-                    "Stealth Rock"
+                    "Calm Mind"
                 ],
                 "tr_id": 408,
                 "nature": "Timid",
@@ -89928,7 +89928,7 @@ backup_data = {
                     "Bonemerang",
                     "Stone Edge",
                     "Throat Chop",
-                    "Stealth Rock"
+                    "Laser Focus"
                 ],
                 "tr_id": 124,
                 "nature": "Adamant",
@@ -93356,7 +93356,7 @@ backup_data = {
                     "Head Smash",
                     "Wood Hammer",
                     "Sucker Punch",
-                    "Stealth Rock"
+                    "(No Move)"
                 ],
                 "tr_id": 499,
                 "nature": "Adamant",
@@ -95411,7 +95411,7 @@ backup_data = {
                 "moves": [
                     "Rock Slide",
                     "X-Scissor",
-                    "Stealth Rock",
+                    "Shell Smash",
                     "Spikes"
                 ],
                 "tr_id": 154,
@@ -95442,8 +95442,8 @@ backup_data = {
                 "moves": [
                     "Rock Slide",
                     "Body Press",
-                    "Spikes",
-                    "Stealth Rock"
+                    "X-Scissor",
+                    "Spikes"
                 ],
                 "tr_id": 196,
                 "nature": "Careful",
@@ -95697,7 +95697,7 @@ backup_data = {
                     "Earthquake",
                     "Iron Head",
                     "Explosion",
-                    "Stealth Rock"
+                    "Screech"
                 ],
                 "tr_id": 187,
                 "nature": "Adamant",
@@ -97132,7 +97132,7 @@ backup_data = {
                     "Shadow Bone",
                     "Flare Blitz",
                     "Will-O-Wisp",
-                    "Stealth Rock"
+                    "Laser Focus"
                 ],
                 "tr_id": 406,
                 "nature": "Adamant",
@@ -97642,7 +97642,7 @@ backup_data = {
                     "Gunk Shot",
                     "Explosion",
                     "Seed Bomb",
-                    "Toxic Spikes"
+                    "Toxic"
                 ],
                 "tr_id": 186,
                 "nature": "Adamant",
@@ -98814,7 +98814,7 @@ backup_data = {
                     "Sludge Bomb",
                     "Pain Split",
                     "Explosion",
-                    "Toxic Spikes"
+                    "Toxic"
                 ],
                 "tr_id": 190,
                 "nature": "Naive",
@@ -99739,7 +99739,7 @@ backup_data = {
                 "moves": [
                     "Earthquake",
                     "Body Press",
-                    "Stealth Rock",
+                    "Protect",
                     "Toxic"
                 ],
                 "tr_id": 197,
@@ -99771,7 +99771,7 @@ backup_data = {
                     "High Horsepower",
                     "Body Press",
                     "Supercell Slam",
-                    "Stealth Rock"
+                    "Scary Face"
                 ],
                 "tr_id": 234,
                 "nature": "Impish",
@@ -102849,7 +102849,7 @@ backup_data = {
                 "moves": [
                     "Heavy Slam",
                     "Dragon Pulse",
-                    "Stealth Rock",
+                    "Mirror Coat",
                     "Thunder Wave"
                 ],
                 "tr_id": 227,
@@ -103141,7 +103141,7 @@ backup_data = {
                     "Poison Jab",
                     "Throat Chop",
                     "Explosion",
-                    "Spikes"
+                    "Pain Split"
                 ],
                 "tr_id": 406,
                 "nature": "Jolly",
@@ -106347,7 +106347,7 @@ backup_data = {
                     "Eruption",
                     "Flamethrower",
                     "Solar Beam",
-                    "Stealth Rock"
+                    "Spikes"
                 ],
                 "tr_id": 487,
                 "nature": "Calm",
@@ -110509,7 +110509,7 @@ backup_data = {
                     "Discharge",
                     "Body Press",
                     "Helping Hand",
-                    "Stealth Rock"
+                    "Heavy Slam"
                 ],
                 "tr_id": 403,
                 "nature": "Modest",
@@ -111090,9 +111090,9 @@ backup_data = {
                 "item": "Leftovers",
                 "level": 78,
                 "moves": [
-                    "Stone Edge",
-                    "Explosion",
-                    "Stealth Rock",
+                    "Rock Slide",
+                    "Sleep Talk",
+                    "Rest",
                     "Thunder Wave"
                 ],
                 "tr_id": 413,
@@ -113117,7 +113117,7 @@ backup_data = {
                     "Flash Cannon",
                     "Body Press",
                     "Volt Switch",
-                    "Stealth Rock"
+                    "Future Sight"
                 ],
                 "tr_id": 500,
                 "nature": "Timid",
@@ -127876,7 +127876,7 @@ backup_data = {
                     "Flame Burst"
                 ],
                 [
-                    42,
+                    39,
                     "Scary Face"
                 ],
                 [
@@ -127988,7 +127988,7 @@ backup_data = {
                     "Flame Burst"
                 ],
                 [
-                    42,
+                    40,
                     "Dual Wingbeat"
                 ],
                 [
@@ -127996,11 +127996,11 @@ backup_data = {
                     "Flamethrower"
                 ],
                 [
-                    55,
+                    54,
                     "Dragon Pulse"
                 ],
                 [
-                    61,
+                    55,
                     "Flare Blitz"
                 ],
                 [
@@ -128357,8 +128357,8 @@ backup_data = {
                     "Ice Beam"
                 ],
                 [
-                    54,
-                    "Surf"
+                    50,
+                    "Scald"
                 ],
                 [
                     55,
@@ -128412,7 +128412,8 @@ backup_data = {
                 "Waterfall",
                 "Rock Climb",
                 "Dive",
-                "Hydro Pump"
+                "Hydro Pump",
+                "Scald"
             ],
             "tutors": [
                 "Brick Break",
@@ -142405,6 +142406,10 @@ backup_data = {
             "ls": [
                 [
                     1,
+                    "U-turn"
+                ],
+                [
+                    1,
                     "Quick Attack"
                 ],
                 [
@@ -142456,11 +142461,11 @@ backup_data = {
                     "Acrobatics"
                 ],
                 [
-                    48,
+                    47,
                     "Slash"
                 ],
                 [
-                    51,
+                    50,
                     "X-Scissor"
                 ],
                 [
@@ -142468,7 +142473,7 @@ backup_data = {
                     "Night Slash"
                 ],
                 [
-                    55,
+                    54,
                     "Thrash"
                 ],
                 [
@@ -142949,7 +142954,7 @@ backup_data = {
                     "Me First"
                 ],
                 [
-                    51,
+                    50,
                     "Superpower"
                 ],
                 [
@@ -146270,15 +146275,15 @@ backup_data = {
                     "Safeguard"
                 ],
                 [
-                    39,
+                    36,
                     "Energy Ball"
                 ],
                 [
-                    42,
+                    38,
                     "Aromatherapy"
                 ],
                 [
-                    45,
+                    40,
                     "Grass Whistle"
                 ],
                 [
@@ -146368,27 +146373,27 @@ backup_data = {
                     "Seed Bomb"
                 ],
                 [
-                    34,
+                    33,
                     "Light Screen"
                 ],
                 [
-                    34,
+                    33,
                     "Reflect"
                 ],
                 [
-                    38,
+                    36,
                     "Safeguard"
                 ],
                 [
-                    42,
+                    39,
                     "Energy Ball"
                 ],
                 [
-                    46,
+                    43,
                     "Aromatherapy"
                 ],
                 [
-                    50,
+                    47,
                     "Grass Whistle"
                 ],
                 [
@@ -146489,19 +146494,19 @@ backup_data = {
                     "Reflect"
                 ],
                 [
-                    40,
+                    36,
                     "Safeguard"
                 ],
                 [
-                    44,
+                    39,
                     "Energy Ball"
                 ],
                 [
-                    48,
+                    43,
                     "Aromatherapy"
                 ],
                 [
-                    51,
+                    47,
                     "Grass Whistle"
                 ],
                 [
@@ -153046,7 +153051,7 @@ backup_data = {
                     "Gyro Ball"
                 ],
                 [
-                    51,
+                    50,
                     "Explosion"
                 ],
                 [
@@ -153614,7 +153619,7 @@ backup_data = {
                     "Iron Head"
                 ],
                 [
-                    51,
+                    50,
                     "X-Scissor"
                 ],
                 [
@@ -169955,11 +169960,11 @@ backup_data = {
                     "Power Gem"
                 ],
                 [
-                    51,
+                    50,
                     "Energy Ball"
                 ],
                 [
-                    55,
+                    54,
                     "Power Whip"
                 ],
                 [
@@ -170568,23 +170573,23 @@ backup_data = {
                     "Knock Off"
                 ],
                 [
-                    51,
+                    50,
                     "Body Slam"
                 ],
                 [
-                    55,
+                    54,
                     "Recover"
                 ],
                 [
-                    58,
+                    55,
                     "Drain Punch"
                 ],
                 [
-                    61,
+                    60,
                     "Sucker Punch"
                 ],
                 [
-                    65,
+                    64,
                     "Double-Edge"
                 ]
             ],
@@ -170821,10 +170826,6 @@ backup_data = {
                 [
                     34,
                     "Shadow Sneak"
-                ],
-                [
-                    39,
-                    "Snatch"
                 ],
                 [
                     44,
@@ -171394,7 +171395,7 @@ backup_data = {
                     "Safeguard"
                 ],
                 [
-                    40,
+                    39,
                     "Hyper Voice"
                 ],
                 [
@@ -171851,11 +171852,11 @@ backup_data = {
                     "Blizzard"
                 ],
                 [
-                    55,
+                    54,
                     "Double-Edge"
                 ],
                 [
-                    66,
+                    64,
                     "Laser Focus"
                 ]
             ],
@@ -179417,26 +179418,26 @@ backup_data = {
                 ],
                 [
                     36,
+                    "Air Slash"
+                ],
+                [
+                    39,
                     "Drill Peck"
                 ],
                 [
                     40,
-                    "Air Slash"
-                ],
-                [
-                    45,
                     "Sucker Punch"
                 ],
                 [
-                    48,
+                    47,
                     "Whirlwind"
                 ],
                 [
-                    51,
+                    48,
                     "Brave Bird"
                 ],
                 [
-                    55,
+                    54,
                     "Superpower"
                 ],
                 [
@@ -179444,11 +179445,11 @@ backup_data = {
                     "Psycho Shift"
                 ],
                 [
-                    65,
+                    60,
                     "Acrobatics"
                 ],
                 [
-                    66,
+                    65,
                     "Perish Song"
                 ]
             ],
@@ -181574,14 +181575,14 @@ backup_data = {
                 ],
                 [
                     40,
-                    "Iron Tail"
+                    "Iron Head"
                 ],
                 [
                     44,
                     "Sky Uppercut"
                 ],
                 [
-                    48,
+                    47,
                     "Extreme Speed"
                 ],
                 [
@@ -181593,7 +181594,7 @@ backup_data = {
                     "Meteor Mash"
                 ],
                 [
-                    65,
+                    60,
                     "Close Combat"
                 ],
                 [
@@ -181635,6 +181636,7 @@ backup_data = {
                 "Rock Smash",
                 "Rock Climb",
                 "Mega Punch",
+                "Iron Head",
                 "Confide",
                 "Substitute",
                 "Iron Defense",
@@ -191801,11 +191803,15 @@ backup_data = {
                     "Dazzling Gleam"
                 ],
                 [
-                    36,
+                    33,
+                    "Life Dew"
+                ],
+                [
+                    35,
                     "Follow Me"
                 ],
                 [
-                    40,
+                    39,
                     "Return"
                 ],
                 [
@@ -191813,11 +191819,11 @@ backup_data = {
                     "Wish"
                 ],
                 [
-                    48,
+                    47,
                     "Heal Pulse"
                 ],
                 [
-                    51,
+                    50,
                     "Moonblast"
                 ],
                 [
@@ -191829,8 +191835,12 @@ backup_data = {
                     "Last Resort"
                 ],
                 [
+                    60,
+                    "Healing Wish"
+                ],
+                [
                     61,
-                    "Lucky Chant"
+                    "Role Play"
                 ]
             ],
             "tms": [
@@ -195926,7 +195936,7 @@ backup_data = {
                 ],
                 [
                     5,
-                    "Rock Throw"
+                    "Roar"
                 ],
                 [
                     10,
@@ -197581,7 +197591,7 @@ backup_data = {
                     "Pain Split"
                 ],
                 [
-                    48,
+                    47,
                     "Shadow Ball"
                 ],
                 [
@@ -198751,19 +198761,19 @@ backup_data = {
                     "Struggle Bug"
                 ],
                 [
-                    40,
+                    39,
                     "X-Scissor"
                 ],
                 [
-                    48,
+                    47,
                     "Night Slash"
                 ],
                 [
-                    51,
+                    50,
                     "Drill Run"
                 ],
                 [
-                    55,
+                    54,
                     "Iron Head"
                 ],
                 [
@@ -198967,7 +198977,7 @@ backup_data = {
                     "Energy Ball"
                 ],
                 [
-                    51,
+                    50,
                     "Toxic"
                 ],
                 [
@@ -198975,11 +198985,11 @@ backup_data = {
                     "Spore"
                 ],
                 [
-                    65,
+                    60,
                     "Pollen Puff"
                 ],
                 [
-                    72,
+                    71,
                     "Rage Powder"
                 ]
             ],
@@ -202133,7 +202143,7 @@ backup_data = {
                     "Earth Power"
                 ],
                 [
-                    40,
+                    39,
                     "Thunderbolt"
                 ],
                 [
@@ -202141,7 +202151,7 @@ backup_data = {
                     "Bounce"
                 ],
                 [
-                    48,
+                    47,
                     "Sucker Punch"
                 ],
                 [
@@ -208970,7 +208980,7 @@ backup_data = {
                 ],
                 [
                     44,
-                    "Beat Up"
+                    "Darkest Lariat"
                 ],
                 [
                     50,
@@ -208981,15 +208991,15 @@ backup_data = {
                     "Sky Uppercut"
                 ],
                 [
-                    60,
+                    55,
                     "Knock Off"
                 ],
                 [
-                    67,
+                    60,
                     "Close Combat"
                 ],
                 [
-                    68,
+                    65,
                     "Headlong Rush"
                 ]
             ],
@@ -211631,7 +211641,7 @@ backup_data = {
                     "Dragon Claw"
                 ],
                 [
-                    52,
+                    51,
                     "Earthquake"
                 ],
                 [
@@ -211639,7 +211649,7 @@ backup_data = {
                     "Outrage"
                 ],
                 [
-                    66,
+                    65,
                     "Head Smash"
                 ]
             ],
@@ -211749,19 +211759,19 @@ backup_data = {
                     "Ice Beam"
                 ],
                 [
-                    48,
+                    47,
                     "Freeze-Dry"
                 ],
                 [
-                    51,
+                    50,
                     "Power Gem"
                 ],
                 [
-                    55,
+                    54,
                     "Hyper Voice"
                 ],
                 [
-                    61,
+                    60,
                     "Double-Edge"
                 ]
             ],
@@ -213768,7 +213778,7 @@ backup_data = {
                     "Hurricane"
                 ],
                 [
-                    61,
+                    60,
                     "Boomburst"
                 ],
                 [
@@ -215563,20 +215573,20 @@ backup_data = {
                     "Perish Song"
                 ],
                 [
-                    51,
+                    50,
                     "Hyper Voice"
                 ],
                 [
-                    56,
+                    55,
                     "Flip Turn"
                 ],
                 [
-                    64,
+                    61,
                     "Moonblast"
                 ],
                 [
-                    70,
-                    "Hydro Pump"
+                    65,
+                    "Misty Explosion"
                 ]
             ],
             "tms": [
@@ -215606,7 +215616,6 @@ backup_data = {
                 "Whirlpool",
                 "Waterfall",
                 "Encore",
-                "Hydro Pump",
                 "Flip Turn"
             ],
             "tutors": [
@@ -216540,6 +216549,10 @@ backup_data = {
                 [
                     55,
                     "Close Combat"
+                ],
+                [
+                    82,
+                    "Mach Punch"
                 ]
             ],
             "tms": [
@@ -216837,7 +216850,7 @@ backup_data = {
                     "Moonblast"
                 ],
                 [
-                    51,
+                    50,
                     "Tailwind"
                 ],
                 [
@@ -216845,7 +216858,7 @@ backup_data = {
                     "Pollen Puff"
                 ],
                 [
-                    61,
+                    60,
                     "Magic Room"
                 ]
             ],
@@ -228043,11 +228056,11 @@ backup_data = {
                     "Healing Wish"
                 ],
                 [
-                    61,
+                    55,
                     "Psychic"
                 ],
                 [
-                    65,
+                    61,
                     "Future Sight"
                 ]
             ],
@@ -232128,12 +232141,16 @@ backup_data = {
                     "Close Combat"
                 ],
                 [
-                    55,
+                    54,
                     "Accelerock"
                 ],
                 [
                     60,
                     "Defog"
+                ],
+                [
+                    85,
+                    "Stone Axe"
                 ]
             ],
             "tms": [
@@ -245064,7 +245081,7 @@ backup_data = {
                     "Flame Burst"
                 ],
                 [
-                    42,
+                    40,
                     "Dual Wingbeat"
                 ],
                 [
@@ -245072,11 +245089,11 @@ backup_data = {
                     "Flamethrower"
                 ],
                 [
-                    55,
+                    54,
                     "Dragon Pulse"
                 ],
                 [
-                    61,
+                    55,
                     "Flare Blitz"
                 ],
                 [
@@ -245197,7 +245214,7 @@ backup_data = {
                     "Flame Burst"
                 ],
                 [
-                    42,
+                    40,
                     "Dual Wingbeat"
                 ],
                 [
@@ -245205,11 +245222,11 @@ backup_data = {
                     "Flamethrower"
                 ],
                 [
-                    55,
+                    54,
                     "Dragon Pulse"
                 ],
                 [
-                    61,
+                    55,
                     "Flare Blitz"
                 ],
                 [
@@ -245350,8 +245367,8 @@ backup_data = {
                     "Ice Beam"
                 ],
                 [
-                    54,
-                    "Surf"
+                    50,
+                    "Scald"
                 ],
                 [
                     55,
@@ -245405,7 +245422,8 @@ backup_data = {
                 "Waterfall",
                 "Rock Climb",
                 "Dive",
-                "Hydro Pump"
+                "Hydro Pump",
+                "Scald"
             ],
             "tutors": [
                 "Brick Break",
@@ -246328,7 +246346,7 @@ backup_data = {
                     "Me First"
                 ],
                 [
-                    51,
+                    50,
                     "Superpower"
                 ],
                 [
@@ -247310,7 +247328,7 @@ backup_data = {
                     "Gyro Ball"
                 ],
                 [
-                    51,
+                    50,
                     "Explosion"
                 ],
                 [
@@ -247453,7 +247471,7 @@ backup_data = {
                     "Iron Head"
                 ],
                 [
-                    51,
+                    50,
                     "X-Scissor"
                 ],
                 [
@@ -249807,10 +249825,6 @@ backup_data = {
                     "Shadow Sneak"
                 ],
                 [
-                    39,
-                    "Snatch"
-                ],
-                [
                     44,
                     "Will-O-Wisp"
                 ],
@@ -250115,11 +250129,11 @@ backup_data = {
                     "Blizzard"
                 ],
                 [
-                    55,
+                    54,
                     "Double-Edge"
                 ],
                 [
-                    66,
+                    64,
                     "Laser Focus"
                 ]
             ],
@@ -251283,14 +251297,14 @@ backup_data = {
                 ],
                 [
                     40,
-                    "Iron Tail"
+                    "Iron Head"
                 ],
                 [
                     44,
                     "Sky Uppercut"
                 ],
                 [
-                    48,
+                    47,
                     "Extreme Speed"
                 ],
                 [
@@ -251302,7 +251316,7 @@ backup_data = {
                     "Meteor Mash"
                 ],
                 [
-                    65,
+                    60,
                     "Close Combat"
                 ],
                 [
@@ -251344,6 +251358,7 @@ backup_data = {
                 "Rock Smash",
                 "Rock Climb",
                 "Mega Punch",
+                "Iron Head",
                 "Confide",
                 "Substitute",
                 "Iron Defense",
@@ -251713,11 +251728,15 @@ backup_data = {
                     "Dazzling Gleam"
                 ],
                 [
-                    36,
+                    33,
+                    "Life Dew"
+                ],
+                [
+                    35,
                     "Follow Me"
                 ],
                 [
-                    40,
+                    39,
                     "Return"
                 ],
                 [
@@ -251725,11 +251744,11 @@ backup_data = {
                     "Wish"
                 ],
                 [
-                    48,
+                    47,
                     "Heal Pulse"
                 ],
                 [
-                    51,
+                    50,
                     "Moonblast"
                 ],
                 [
@@ -251741,8 +251760,12 @@ backup_data = {
                     "Last Resort"
                 ],
                 [
+                    60,
+                    "Healing Wish"
+                ],
+                [
                     61,
-                    "Lucky Chant"
+                    "Role Play"
                 ]
             ],
             "tms": [
@@ -255126,7 +255149,7 @@ backup_data = {
                     "Moonblast"
                 ],
                 [
-                    51,
+                    50,
                     "Tailwind"
                 ],
                 [
@@ -255134,7 +255157,7 @@ backup_data = {
                     "Pollen Puff"
                 ],
                 [
-                    61,
+                    60,
                     "Magic Room"
                 ]
             ],
@@ -281670,7 +281693,7 @@ backup_data = {
                     "Flame Burst"
                 ],
                 [
-                    42,
+                    40,
                     "Dual Wingbeat"
                 ],
                 [
@@ -281678,11 +281701,11 @@ backup_data = {
                     "Flamethrower"
                 ],
                 [
-                    55,
+                    54,
                     "Dragon Pulse"
                 ],
                 [
-                    61,
+                    55,
                     "Flare Blitz"
                 ],
                 [
@@ -281773,8 +281796,8 @@ backup_data = {
                     "Ice Beam"
                 ],
                 [
-                    54,
-                    "Surf"
+                    50,
+                    "Scald"
                 ],
                 [
                     55,
@@ -283816,11 +283839,11 @@ backup_data = {
                     "Healing Wish"
                 ],
                 [
-                    61,
+                    55,
                     "Psychic"
                 ],
                 [
-                    65,
+                    61,
                     "Future Sight"
                 ]
             ],
@@ -285071,19 +285094,19 @@ backup_data = {
                     "Reflect"
                 ],
                 [
-                    40,
+                    36,
                     "Safeguard"
                 ],
                 [
-                    44,
+                    39,
                     "Energy Ball"
                 ],
                 [
-                    48,
+                    43,
                     "Aromatherapy"
                 ],
                 [
-                    51,
+                    47,
                     "Grass Whistle"
                 ],
                 [
@@ -285491,7 +285514,7 @@ backup_data = {
                     "Safeguard"
                 ],
                 [
-                    40,
+                    39,
                     "Hyper Voice"
                 ],
                 [
@@ -286026,14 +286049,14 @@ backup_data = {
                 ],
                 [
                     40,
-                    "Iron Tail"
+                    "Iron Head"
                 ],
                 [
                     44,
                     "Sky Uppercut"
                 ],
                 [
-                    48,
+                    47,
                     "Extreme Speed"
                 ],
                 [
@@ -286045,7 +286068,7 @@ backup_data = {
                     "Meteor Mash"
                 ],
                 [
-                    65,
+                    60,
                     "Close Combat"
                 ],
                 [
@@ -286087,6 +286110,7 @@ backup_data = {
                 "Rock Smash",
                 "Rock Climb",
                 "Mega Punch",
+                "Iron Head",
                 "Confide",
                 "Substitute",
                 "Iron Defense",
@@ -289263,6 +289287,10 @@ backup_data = {
                 [
                     55,
                     "Close Combat"
+                ],
+                [
+                    82,
+                    "Mach Punch"
                 ]
             ],
             "tms": [
@@ -295539,7 +295567,7 @@ backup_data = {
             "egg": []
         }
     },
-    "sourceRevision": "b6989573dabade74e71104fa2c47d33ebbc49e26",
+    "sourceRevision": "02f1b87c91de9135534308f3b76db5b87241a5cd",
     "hardloveOpenings": {
         "9": {
             "weather": "rain"

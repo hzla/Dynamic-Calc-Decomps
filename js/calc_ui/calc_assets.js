@@ -1,6 +1,6 @@
 const backupFileCacheKeys = {
     emeraldblitz: "20261219",
-    hardlove: "beta-b6989573",
+    hardlove: "beta-02f1b87c",
     wishywashywhite2redux: "20261219",
     vw: "original-20261101",
     vwplus: "deoxys-defense",
